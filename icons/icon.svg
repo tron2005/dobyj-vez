@@ -1,37 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Zdroj ikony hry Dobyj věž (verze 2, vektorový vesmír). PNG verze vznikají skriptem icons/make-icons.sh -->
+  <!-- Zdroj ikony hry Dobyj věž (od verze 2.3.1): flotila útočí na vesmírnou citadelu. PNG vznikají skriptem icons/make-icons.sh -->
   <defs>
-    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="7" result="b1"/>
-      <feGaussianBlur stdDeviation="16" in="SourceGraphic" result="b2"/>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6" result="b1"/>
+      <feGaussianBlur stdDeviation="15" in="SourceGraphic" result="b2"/>
       <feMerge><feMergeNode in="b2"/><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
+    <radialGradient id="bg" cx="50%" cy="50%" r="60%">
+      <stop offset="0" stop-color="#140a1c"/><stop offset="1" stop-color="#000"/>
+    </radialGradient>
   </defs>
-  <rect width="512" height="512" fill="#000"/>
-  <g fill="#e9f1ff" opacity=".7">
-    <rect x="70" y="92" width="4" height="4"/><rect x="420" y="70" width="5" height="5"/><rect x="452" y="210" width="3" height="3"/>
-    <rect x="58" y="300" width="3" height="3"/><rect x="120" y="440" width="4" height="4"/><rect x="380" y="452" width="3" height="3"/>
-    <rect x="200" y="56" width="3" height="3"/><rect x="300" y="470" width="3" height="3"/><rect x="460" y="360" width="4" height="4"/>
-  </g>
-  <g fill="none" stroke="#e9f1ff" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
-    <circle cx="256" cy="256" r="178" stroke-width="5" stroke-dasharray="14 22" opacity=".45"/>
-    <g stroke-width="15">
-      <path d="M256 160 A96 96 0 0 1 323.9 188.1"/>
-      <path d="M337.6 204.1 A96 96 0 0 1 351.4 247.6"/>
-      <path d="M350.4 272.6 A96 96 0 0 1 323.9 323.9"/>
-      <path d="M307.9 337.6 A96 96 0 0 1 256 352"/>
-      <path d="M231 349.4 A96 96 0 0 1 188.1 323.9"/>
-      <path d="M174.4 307.9 A96 96 0 0 1 160 256"/>
-      <path d="M162.6 231 A96 96 0 0 1 188.1 188.1"/>
-      <path d="M204.1 174.4 A96 96 0 0 1 231 162.6"/>
-    </g>
-    <circle cx="256" cy="256" r="74" stroke-width="5"/>
-    <path d="M256 202 302.8 229 302.8 283 256 310 209.2 283 209.2 229Z" stroke-width="9"/>
-    <path d="M256 228 280.2 242 280.2 270 256 284 231.8 270 231.8 242Z" stroke-width="7"/>
-    <circle cx="256" cy="256" r="9" fill="#e9f1ff" stroke="none"/>
-    <path d="M128 386 L84 352 L95 382 L66 398 Z" stroke-width="8"/>
-    <path d="M105 375 L180 318" stroke-width="5" stroke-dasharray="18 14"/>
-    <path d="M412 128 L389 92 L388 118 L357 124 Z" stroke-width="7"/>
-    <path d="M383 120 L330 182" stroke-width="5" stroke-dasharray="16 14"/>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <g fill="#e9f1ff" opacity=".75"><rect x="92" y="96" width="5" height="5"/><rect x="410" y="84" width="6" height="6"/><rect x="446" y="214" width="4" height="4"/><rect x="70" y="318" width="4" height="4"/><rect x="150" y="438" width="5" height="5"/><rect x="392" y="440" width="4" height="4"/><rect x="206" y="62" width="4" height="4"/><rect x="318" y="462" width="4" height="4"/><rect x="452" y="352" width="5" height="5"/><rect x="120" y="190" width="3" height="3"/><rect x="360" y="170" width="3" height="3"/></g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
+    <circle cx="256" cy="256" r="150" stroke="#ff2b4b" stroke-width="4" stroke-dasharray="8 16" opacity=".55"/>
+    <g stroke="#ff2b4b" stroke-width="20"><path d="M263.8 144.3A112 112 0 0 1 305.1 155.3"/><path d="M318.6 163.1A112 112 0 0 1 348.9 193.4"/><path d="M305.1 356.7A112 112 0 0 1 263.8 367.7"/><path d="M248.2 367.7A112 112 0 0 1 206.9 356.7"/><path d="M193.4 348.9A112 112 0 0 1 163.1 318.6"/><path d="M155.3 305.1A112 112 0 0 1 144.3 263.8"/><path d="M144.3 248.2A112 112 0 0 1 155.3 206.9"/><path d="M163.1 193.4A112 112 0 0 1 193.4 163.1"/><path d="M206.9 155.3A112 112 0 0 1 248.2 144.3"/></g>
+    <circle cx="256" cy="256" r="86" stroke="#ff2b4b" stroke-width="5"/>
+    <path d="M256.0 198.0L306.2 227.0L306.2 285.0L256.0 314.0L205.8 285.0L205.8 227.0Z" stroke="#ff2b4b" stroke-width="12"/>
+    <path d="M286.0 256.0L271.0 282.0L241.0 282.0L226.0 256.0L241.0 230.0L271.0 230.0Z" stroke="#ff2b4b" stroke-width="9"/>
+    <circle cx="256" cy="256" r="11" fill="#fff" stroke="none"/>
+    <g stroke="#00e5ff" stroke-width="7" stroke-dasharray="10 9"><path d="M124.6 194.7L141.8 202.8"/><path d="M381.6 183.5L365.1 193.0"/><path d="M243.4 400.4L245.0 381.5"/></g>
+    <g stroke="#ffee00" stroke-width="6"><path d="M138.1 206.1H160.1M149.1 195.1V217.1"/><path d="M347.2 197.0H369.2M358.2 186.0V208.0"/><path d="M234.7 373.6H256.7M245.7 362.6V384.6"/></g>
+    <g stroke="#00e5ff" stroke-width="10"><g transform="translate(100.1 183.3) rotate(385)"><path d="M30 0L-22 -21L-11 0L-22 21Z"/><path d="M-24 0H-38" opacity=".75"/></g><g transform="translate(405.0 170.0) rotate(510)"><path d="M30 0L-22 -21L-11 0L-22 21Z"/><path d="M-24 0H-38" opacity=".75"/></g><g transform="translate(241.0 427.3) rotate(275)"><path d="M30 0L-22 -21L-11 0L-22 21Z"/><path d="M-24 0H-38" opacity=".75"/></g></g>
   </g>
 </svg>

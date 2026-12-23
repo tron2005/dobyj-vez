@@ -14,14 +14,14 @@ src = Image.open(sys.argv[1]).convert('RGB').resize((1024, 1024))
 def save(img, size, name):
     img.resize((size, size), Image.LANCZOS).save(name, optimize=True)
 # celoplošné: maskable pro Android, apple-touch-icon pro iPhone (iOS si rohy zaoblí sám)
-save(src, 512, 'maskable-512.png')
-save(src, 180, 'apple-touch-icon.png')
+save(src, 512, 'app-maskable-512.png')
+save(src, 180, 'app-apple-180.png')
 # běžné ikony se zaoblenými rohy
 mask = Image.new('L', (1024, 1024), 0)
 ImageDraw.Draw(mask).rounded_rectangle((0, 0, 1023, 1023), radius=225, fill=255)
 rounded = src.copy().convert('RGBA'); rounded.putalpha(mask)
-save(rounded, 512, 'icon-512.png')
-save(rounded, 192, 'icon-192.png')
+save(rounded, 512, 'app-512.png')
+save(rounded, 192, 'app-192.png')
 EOF
 rm -rf "$TMP"
 echo "Ikony hotové."

@@ -1,5 +1,11 @@
 # Co je nového
 
+## 2.3.1 — 23. 12. 2026
+
+- Nová ikona aplikace ve stylu hry: tři lodě flotily útočí na červenou vesmírnou citadelu.
+- Novinky ve Volbách ukazují poslední dvě verze.
+- V dlouhých oknech (novinky, návod, konec útoku) už pod tlačítkem neprosvítá text.
+
 ## 2.3.0 — 23. 12. 2026
 
 - Trofeje: v každém sektoru šest. Hlídkový odznak, Pancéřový plát, Strážní maják a Jádro strážce za zničení strážní lodi 10., 20., 30. a 60. patra, Hvězdný kompas a Koruna věže za milník 50. a 100. patra.

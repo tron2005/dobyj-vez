@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#000000">
 <meta name="description" content="Obrácená tower defense ve vesmíru: vaše flotila dobývá věž patro po patru.">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/app-192.png">
+<link rel="apple-touch-icon" href="icons/app-apple-180.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Dobyj věž">
@@ -74,9 +74,11 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 #help{position:fixed;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
 #help .card,#end .card,#info .card{padding-bottom:0}
 #i-t p{margin:0 0 10px}
-.stk{position:sticky;bottom:0;background:var(--bg);padding:2px 0 16px;margin-top:6px}
+.stk{position:sticky;bottom:-14px;background:var(--bg);padding:2px 0 30px;margin-top:6px}
+#help .stk{bottom:calc(-1*max(12px,env(safe-area-inset-bottom)));padding-bottom:calc(16px + max(12px,env(safe-area-inset-bottom)))}
 .stk .pri{margin-top:6px}
 .card{margin:auto;background:var(--bg);border:1.5px solid var(--ink);padding:16px 18px;max-width:400px;width:100%;box-shadow:0 0 0 4px var(--bg),0 0 0 5.5px var(--ln),0 0 26px var(--glow)}
+.card h3{font:10px/1.6 "Press Start 2P",monospace;margin:4px 0 6px;color:var(--acc)}
 .card h2{font:15px/1.5 "Press Start 2P",monospace;margin:0 0 12px;color:var(--acc)}
 .card p{margin:0 0 10px}
 .card ul,.card ol{padding-left:18px;margin:0 0 12px}
@@ -293,7 +295,7 @@ aside{background:var(--bg);height:42%;max-height:400px;display:flex;flex-directi
 const $=i=>document.getElementById(i);
 const cv=$('cv'),cx=cv.getContext('2d'),field=$('field');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const KP='dobyj-vez-p2',KR='dobyj-vez-r2',KOLD='dobyj-vez-p1',VER='2.3.0';
+const KP='dobyj-vez-p2',KR='dobyj-vez-r2',KOLD='dobyj-vez-p1',VER='2.3.1';
 const pl=(n,a,b,c)=>n===1?a:(n>=2&&n<=4?b:c);
 const nf=new Intl.NumberFormat('cs-CZ');
 const dec=(x,d=1)=>String(+x.toFixed(d)).replace('.',',');
@@ -365,12 +367,14 @@ const towerRate=f=>Math.max(.3,.982**(f-1));
 const towerRng=f=>190+Math.min(60,f*3);
 const guns=f=>f>=20?3:f>=3?2:1;
 
-const NEWS=[
+const NEWS=[{v:'2.3.1',l:[
+  'Nová ikona aplikace: flotila útočí na vesmírnou citadelu. Telefon ji vymění sám, nejpozději do jednoho dne. Možná se zeptá, jestli novou ikonu přijmout.'
+]},{v:'2.3.0',l:[
   'Trofeje: šest v každém sektoru, za strážní lodě a za milníky. Každá dává trvalý bonus, třeba silnější lodě nebo víc krystalů.',
   'Sbírku trofejí najdeš na Základně v části Trofeje (dřív Milníky). Je tam i přehled milníků.',
   'Nejbližší trofej vidíš během útoku vpravo nahoře.',
   'Ve Volbách je nahoře verze hry a tlačítko Novinky.'
-];
+]}];
 const ST0=()=>({dmg:0,ln:0,lost:0,guards:0,sw:0,gold:0,cr:0,time:0,runs:0,floors:0});
 let P={cr:0,crf:0,best:0,bs:{},lv:{},un:{},ms:{},tr:{},help:0,skin:'vektor',crt:1,auto:1,sec:1,rkt:'trist',st:ST0()};
 let S=null;
@@ -1149,7 +1153,7 @@ function buy(id){
 }
 function setTab(t,s){if(s)sub[t]=s;tab=t;buildList()}
 function setPause(p){paused=p;$('pause').innerHTML=p?ICO.play:ICO.pause;$('pause').setAttribute('aria-label',p?'Pokračovat':'Pozastavit')}
-function showNews(pre){$('i-h').textContent='NOVINKY VE VERZI '+VER;$('i-t').innerHTML=(pre||'')+'<ul>'+NEWS.map(n=>'<li>'+n+'</li>').join('')+'</ul>';infoOpen=true;$('info').hidden=false}
+function showNews(pre){$('i-h').textContent='NOVINKY VE VERZI '+VER;$('i-t').innerHTML=(pre||'')+NEWS.map(n=>'<h3>VERZE '+n.v+'</h3><ul>'+n.l.map(x=>'<li>'+x+'</li>').join('')+'</ul>').join('');infoOpen=true;$('info').hidden=false}
 function showHelp(){helpOpen=true;$('help').hidden=false}
 function showEnd(){
   const R=S.st;
