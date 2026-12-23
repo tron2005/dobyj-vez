@@ -1,5 +1,15 @@
 # Co je nového
 
+## 2.2.0 — 23. 12. 2026
+
+- Věž s každým patrem sílí pomaleji, takže se v jednom sektoru dá dojít na 50, 100 i víc pater.
+- Deset sektorů místo pěti. Vyšší sektor je znatelně těžší, ale dává víc krystalů.
+- Milníky: za dobytí 10., 25., 50., 75., 100., 150., 200., 250. a 300. patra dostaneš jednou hodně krystalů, ve vyšším sektoru víc.
+- Na Základně je nová část Milníky: co už máš, co tě čeká a kolik pater chybí. Nejbližší milník je vidět i během útoku vpravo nahoře.
+- Za patra, která už máš z dřívějška, dostaneš odměny z milníků hned po spuštění.
+- Dílna: od začátku jsou odemčená jen základní vylepšení. Ostatní odemkneš natrvalo za krystaly přímo v dílně. Co jsi měl v posledním útoku, zůstalo odemčené.
+- Strop dílny: každé vylepšení v dílně má nejvyšší úroveň. Zvedneš ji na Základně vylepšením Pokročilá dílna.
+
 ## 2.1.0 — 23. 12. 2026
 
 - Nová loď: raketový křižník (na Základně za 28 krystalů). Vypálí salvu čtyř raket, které věž zasáhnou ze všech stran.
