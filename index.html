@@ -71,6 +71,10 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 .ab i:empty{display:none}
 .over{position:absolute;inset:0;display:flex;padding:14px;background:color-mix(in srgb,var(--bg) 55%,transparent);overflow:auto;z-index:5}
 .over[hidden]{display:none}
+#help{position:fixed;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+#help .card{padding-bottom:0}
+.stk{position:sticky;bottom:0;background:var(--bg);padding:2px 0 16px;margin-top:6px}
+.stk .pri{margin-top:6px}
 .card{margin:auto;background:var(--bg);border:1.5px solid var(--ink);padding:16px 18px;max-width:400px;width:100%;box-shadow:0 0 0 4px var(--bg),0 0 0 5.5px var(--ln),0 0 26px var(--glow)}
 .card h2{font:15px/1.5 "Press Start 2P",monospace;margin:0 0 12px;color:var(--acc)}
 .card p{margin:0 0 10px}
@@ -179,7 +183,7 @@ aside{background:var(--bg);height:42%;max-height:400px;display:flex;flex-directi
           <li>Při zavřené hře flotila sbírá dál, nejvýš 8 hodin.</li>
         </ul>
         <p class="mut">Vzhled obrazovky změníš ve <b>Volbách</b>.</p>
-        <button class="pri" id="h-go">Do útoku</button>
+        <div class="stk"><button class="pri" id="h-go">Do útoku</button></div>
       </div>
     </div>
     <div class="over" id="end" hidden>
@@ -228,7 +232,7 @@ aside{background:var(--bg);height:42%;max-height:400px;display:flex;flex-directi
 const $=i=>document.getElementById(i);
 const cv=$('cv'),cx=cv.getContext('2d'),field=$('field');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const KP='dobyj-vez-p2',KR='dobyj-vez-r2',KOLD='dobyj-vez-p1',VER='2.0.0';
+const KP='dobyj-vez-p2',KR='dobyj-vez-r2',KOLD='dobyj-vez-p1',VER='2.0.1';
 const pl=(n,a,b,c)=>n===1?a:(n>=2&&n<=4?b:c);
 const nf=new Intl.NumberFormat('cs-CZ');
 const dec=(x,d=1)=>String(+x.toFixed(d)).replace('.',',');
@@ -1009,7 +1013,11 @@ function start(d){
   if(S.over)showEnd();
   if(P.help&&P.ts&&!migB)away((Date.now()-P.ts)/1000);
   requestAnimationFrame(frame);
-  if('serviceWorker' in navigator&&inTop&&!window.claude&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+  if('serviceWorker' in navigator&&inTop&&!window.claude&&/^https?:$/.test(location.protocol)){
+    const had=!!navigator.serviceWorker.controller;let rel=0;
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rel){rel=1;saveRun();location.reload()}});
+    navigator.serviceWorker.register('sw.js').catch(()=>{});
+  }
   if(standalone&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 }
 const hot=window.claude&&window.claude.hot;

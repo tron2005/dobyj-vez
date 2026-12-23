@@ -1,5 +1,10 @@
 # Co je nového
 
+## 2.0.1 — 23. 12. 2026
+
+- Návod přes celou obrazovku, tlačítko Do útoku je vidět bez posouvání.
+- Nová verze hry se ukáže hned po spuštění: hra si ji stáhne a sama se jednou znovu načte.
+
 ## 2.0.0 — 23. 12. 2026
 
 - Nový vzhled: vesmír v retro stylu starých vektorových automatů. Bílé zářící čáry na černé, hvězdy, planeta a dosvit obrazu jako na staré obrazovce.

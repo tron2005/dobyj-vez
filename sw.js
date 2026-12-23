@@ -1,7 +1,7 @@
 // Offline režim hry Dobyj věž.
 // Hra se načítá z mezipaměti hned (i bez internetu) a na pozadí si stáhne novější verzi,
-// která se ukáže při dalším spuštění. Při vydání nové verze stačí zvýšit číslo v CACHE.
-const CACHE = 'dobyj-vez-2.0.0';
+// a jakmile ji má, hra se sama jednou znovu načte (od verze 2.0.1). Při vydání nové verze stačí zvýšit číslo v CACHE.
+const CACHE = 'dobyj-vez-2.0.1';
 const CORE = [
   './',
   'index.html',
@@ -14,7 +14,8 @@ const CORE = [
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+  // cache: 'reload' obejde mezipaměť prohlížeče, ať se stáhne opravdu nová verze
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
