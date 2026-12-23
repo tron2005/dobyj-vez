@@ -1,7 +1,7 @@
 // Offline režim hry Dobyj věž.
 // Hra se načítá z mezipaměti hned (i bez internetu) a na pozadí si stáhne novější verzi,
 // která se ukáže při dalším spuštění. Při vydání nové verze stačí zvýšit číslo v CACHE.
-const CACHE = 'dobyj-vez-1.0.0';
+const CACHE = 'dobyj-vez-2.0.0';
 const CORE = [
   './',
   'index.html',

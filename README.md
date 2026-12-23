@@ -1,23 +1,26 @@
 # Dobyj věž
 
-Obrácená tower defense hra. Věž se nebrání před vámi, vy ji dobýváte: posíláte na ni vojsko a patro po patru ji bouráte.
+Obrácená tower defense hra ve vesmíru, v retro stylu starých vektorových automatů. Věž se nebrání před vámi, vy ji dobýváte: posíláte na ni flotilu a patro po patru ji bouráte.
 
 Hra běží v prohlížeči a dá se přidat na plochu telefonu jako aplikace (PWA). Funguje na Androidu i na iPhonu a po prvním spuštění i bez internetu.
 
 ## Jak hrát
 
-- Vojsko vyráží samo a míří k věži. Věž po něm střílí.
-- Každá rána do věže přinese **zlato**. Ve **Výcviku** za něj posílíte vojsko, ale jen do konce útoku.
-- Každé dobyté patro přinese **krystaly**. V **Táboře** za ně koupíte trvalá vylepšení, nové vojáky (běžce, lučištníky, obry) a kouzla.
-- Padlí vojáci berou **morálku**. Když klesne na nulu, vojsko ustoupí a útok začne znovu od 1. patra. Krystaly a tábor zůstávají.
-- Každé 10. patro brání **strážce**. Dokud žije, věž dostává jen slabší zásahy.
-- Když hru zavřete, vojsko dál plení okolí. Po návratu dostanete zlato a krystaly, nejvýš za 8 hodin.
+- Flotila letí k věži sama, krouží kolem ní a střílí. Věž se brání.
+- Každý zásah věže přinese **kredity**. V **Dílně** (Útok, Odolnost, Hospodaření) za ně posílíte flotilu, ale jen do konce útoku.
+- Každé dobyté patro přinese **krystaly**. Na **Základně** za ně koupíte nové lodě (drony, fregaty, bombardéry, mateřské lodě), trvalá vylepšení a superzbraně.
+- Ztracené lodě berou **morálku**. Když klesne na nulu, flotila ustoupí a útok začne znovu od 1. patra. Krystaly a vše ze základny zůstávají.
+- **Superzbraně** (Orbitální úder, EMP, Turbo, Opravná vlna) se nabíjejí a samy vystřelí. Jde je spustit i klepnutím.
+- Každé 10. patro hlídá **strážní loď**. Dokud létá, věž dostává jen slabší zásahy.
+- Po dobytí 25. patra se otevře další **sektor**: silnější věž, víc kreditů a krystalů.
+- Když hru zavřete, flotila dál sbírá kredity a krystaly, nejvýš za 8 hodin.
+- Ve **Volbách** si vyberete vzhled (bílý vektor, zelený monitor, jantarový monitor, osmibitové barvy) a zapnete nebo vypnete zvuk, vibrace a efekt starého monitoru.
 
 ## Instalace na telefon
 
 Otevřete adresu hry v telefonu (po zveřejnění na GitHub Pages: `https://tron2005.github.io/dobyj-vez/`).
 
-**Android (Chrome):** ve hře klepněte na **Přidat na plochu** (záložka Výcvik), nebo v nabídce Chromu ⋮ zvolte **Přidat na plochu** / **Nainstalovat aplikaci**.
+**Android (Chrome):** ve hře v záložce **Volby** klepněte na **Přidat**, nebo v nabídce Chromu ⋮ zvolte **Přidat na plochu** / **Nainstalovat aplikaci**.
 
 **iPhone (Safari):** otevřete nabídku **Sdílet** (čtvereček se šipkou, v novějším Safari pod tlačítkem •••), zvolte **Přidat na plochu** a potvrďte **Přidat**.
 
@@ -45,5 +48,5 @@ Pak otevřete `http://localhost:8000/`. Offline režim funguje jen přes `http:/
 ## Nová verze
 
 1. Do `CHANGELOG.md` připište nahoru sekci s novinkami.
-2. Zvyšte číslo verze v `sw.js` (`CACHE`) a v `index.html` (text „Verze …“ v nápovědě).
+2. Zvyšte číslo verze v `sw.js` (`CACHE`) a v `index.html` (`VER`, ukazuje se ve Volbách).
 3. Nahrajte změny na GitHub. Hráči dostanou novou verzi při druhém spuštění hry po nahrání.
