@@ -81,6 +81,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 .card h3{font:10px/1.6 "Press Start 2P",monospace;margin:4px 0 6px;color:var(--acc)}
 .card h2{font:15px/1.5 "Press Start 2P",monospace;margin:0 0 12px;color:var(--acc)}
 .card p{margin:0 0 10px}
+#x-c{display:block;width:100%;box-sizing:border-box;background:var(--bg);color:var(--ink);border:1.5px solid var(--ln);font:16px/1.3 monospace;padding:8px;word-break:break-all;resize:vertical;margin:0 0 8px}
+#x-n:empty{display:none}
 .card ul,.card ol{padding-left:18px;margin:0 0 12px}
 .card li{margin-bottom:4px;font-size:19px;line-height:1.12}
 .card li::marker{color:var(--acc)}
@@ -270,6 +272,16 @@ aside{background:var(--bg);height:42%;max-height:400px;display:flex;flex-directi
         <div class="stk"><button class="pri" id="i-go">Rozumím</button></div>
       </div>
     </div>
+    <div class="over" id="xfer" hidden>
+      <div class="card">
+        <h2 id="x-h"></h2>
+        <p id="x-t"></p>
+        <textarea id="x-c" rows="5" spellcheck="false" autocomplete="off" aria-label="Kód postupu"></textarea>
+        <p class="mut" id="x-n"></p>
+        <button class="pri" id="x-a"></button>
+        <button class="sec" id="x-z">Zavřít</button>
+      </div>
+    </div>
     <div class="over" id="away" hidden>
       <div class="card">
         <h2>VÍTEJ ZPÁTKY</h2>
@@ -295,7 +307,7 @@ aside{background:var(--bg);height:42%;max-height:400px;display:flex;flex-directi
 const $=i=>document.getElementById(i);
 const cv=$('cv'),cx=cv.getContext('2d'),field=$('field');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const KP='dobyj-vez-p2',KR='dobyj-vez-r2',KOLD='dobyj-vez-p1',VER='2.3.1';
+const KP='dobyj-vez-p2',KR='dobyj-vez-r2',KOLD='dobyj-vez-p1',VER='2.3.2';
 const pl=(n,a,b,c)=>n===1?a:(n>=2&&n<=4?b:c);
 const nf=new Intl.NumberFormat('cs-CZ');
 const dec=(x,d=1)=>String(+x.toFixed(d)).replace('.',',');
@@ -367,7 +379,9 @@ const towerRate=f=>Math.max(.3,.982**(f-1));
 const towerRng=f=>190+Math.min(60,f*3);
 const guns=f=>f>=20?3:f>=3?2:1;
 
-const NEWS=[{v:'2.3.1',l:[
+const NEWS=[{v:'2.3.2',l:[
+  'Upřesnění k nové ikoně: telefon si ji stáhne sám, obvykle během dne či dvou, když se nabíjí na Wi-Fi a hra zrovna neběží.'
+]},{v:'2.3.1',l:[
   'Nová ikona aplikace: flotila útočí na vesmírnou citadelu. Telefon ji vymění sám, nejpozději do jednoho dne. Možná se zeptá, jestli novou ikonu přijmout.'
 ]},{v:'2.3.0',l:[
   'Trofeje: šest v každém sektoru, za strážní lodě a za milníky. Každá dává trvalý bonus, třeba silnější lodě nebo víc krystalů.',
@@ -573,8 +587,9 @@ function newRun(s){
 }
 
 /* ---------- uložení ---------- */
-function saveP(){P.ts=Date.now();try{localStorage.setItem(KP,JSON.stringify(P))}catch(e){}}
-function saveRun(){saveP();try{localStorage.setItem(KR,JSON.stringify(S))}catch(e){}}
+let noSave=0;
+function saveP(){if(noSave)return;P.ts=Date.now();try{localStorage.setItem(KP,JSON.stringify(P))}catch(e){}}
+function saveRun(){if(noSave)return;saveP();try{localStorage.setItem(KR,JSON.stringify(S))}catch(e){}}
 function loadLS(){const o={};try{o.p=JSON.parse(localStorage.getItem(KP)||'null');o.r=JSON.parse(localStorage.getItem(KR)||'null')}catch(e){}return o}
 const okRun=r=>r&&typeof r.f==='number'&&typeof r.s==='number'&&Array.isArray(r.u)&&r.cd&&r.fx&&r.r&&r.got&&Array.isArray(r.ga);
 
@@ -1057,14 +1072,17 @@ function buildList(){
   }else if(sub.opt==='stat'){
     h=seg('opt')+'<div id="stv"></div>';
   }else{
-    h=seg('opt')+'<div class="opt"><span><b>Verze hry '+VER+'</b><small>Co přinesla poslední verze.</small></span><button class="tg" id="o-new">Novinky</button></div>'+'<h3>VZHLED</h3><div class="skins">'+Object.keys(SK).map(k=>'<button class="skin" data-skin="'+k+'" aria-pressed="'+(P.skin===k)+'">'+swatch(k)+'<span>'+SK[k].n+'</span></button>').join('')+'</div>'
+    h=seg('opt')+'<div class="opt"><span id="o-ver"><b>Verze hry '+VER+'</b><small id="o-vn">Co přinesla poslední verze.</small></span><button class="tg" id="o-new">Novinky</button></div>'+'<h3>VZHLED</h3><div class="skins">'+Object.keys(SK).map(k=>'<button class="skin" data-skin="'+k+'" aria-pressed="'+(P.skin===k)+'">'+swatch(k)+'<span>'+SK[k].n+'</span></button>').join('')+'</div>'
      +opt('o-crt','Efekt starého monitoru','Záře, řádky a dosvit obrazu. Na pomalejším telefonu ho vypněte.')
      +'<h3>HRA</h3>'+opt('o-auto','Superzbraně samy','Nabitá superzbraň vystřelí sama. Klepnutím ji spustíš i tak.')
      +'<div class="opt"><span><b>Sektor dalšího útoku</b><small id="o-sn"></small></span><span class="secs" id="o-sec"></span></div>'
      +opt('o-quit','Ukončit útok','Flotila ustoupí a začne znovu od 1. patra. Krystaly zůstanou.')
      +'<h3>ZVUK</h3>'+opt('o-snd','Zvuk','Osmibitové zvuky střelby a výbuchů.')+(navigator.vibrate?opt('o-vib','Vibrace','Telefon zavibruje při dobytí patra.'):'')
      +'<h3>DALŠÍ</h3>'+opt('howto','Jak se hraje','Krátký návod ke hře.','Otevřít')
-     +'<div class="opt" id="o-insrow" hidden><span><b>Hra na plochu</b><small>Otevírá se jako aplikace a funguje i bez internetu.</small></span><button class="tg" id="o-ins">Přidat</button></div>';
+     +'<div class="opt" id="o-insrow" hidden><span><b>Hra na plochu</b><small>Otevírá se jako aplikace a funguje i bez internetu.</small></span><button class="tg" id="o-ins">Přidat</button></div>'
+     +(P.dev?'<h3>TESTOVACÍ REŽIM</h3>'+opt('o-exp','Kód postupu','Celý postup jako text: krystaly, vylepšení, trofeje i rozehraný útok. Pošli si ho do druhého zařízení.','Kopírovat')
+       +opt('o-imp','Vložit kód','Nahradí postup na tomhle zařízení postupem z kódu.','Vložit')
+       +opt('o-dev','Testovací režim','Skryje tuhle část. Znovu ji zapneš 7 klepnutími na řádek Verze hry.','Vypnout'):'');
   }
   $('list').innerHTML=h;opts();
   $('t-run').setAttribute('aria-selected',tab==='run');$('t-base').setAttribute('aria-selected',tab==='base');$('t-opt').setAttribute('aria-selected',tab==='opt');
@@ -1153,7 +1171,7 @@ function buy(id){
 }
 function setTab(t,s){if(s)sub[t]=s;tab=t;buildList()}
 function setPause(p){paused=p;$('pause').innerHTML=p?ICO.play:ICO.pause;$('pause').setAttribute('aria-label',p?'Pokračovat':'Pozastavit')}
-function showNews(pre){$('i-h').textContent='NOVINKY VE VERZI '+VER;$('i-t').innerHTML=(pre||'')+NEWS.map(n=>'<h3>VERZE '+n.v+'</h3><ul>'+n.l.map(x=>'<li>'+x+'</li>').join('')+'</ul>').join('');infoOpen=true;$('info').hidden=false}
+function showNews(pre){$('i-h').textContent='NOVINKY VE VERZI '+VER;$('i-t').innerHTML=(pre||'')+NEWS.slice(0,2).map(n=>'<h3>VERZE '+n.v+'</h3><ul>'+n.l.map(x=>'<li>'+x+'</li>').join('')+'</ul>').join('');infoOpen=true;$('info').hidden=false}
 function showHelp(){helpOpen=true;$('help').hidden=false}
 function showEnd(){
   const R=S.st;
@@ -1178,6 +1196,10 @@ $('list').addEventListener('click',e=>{
   if(t.closest('#o-quit')){if(S.over)return;if(quitArm){endRun()}else{quitArm=1;opts();setTimeout(()=>{quitArm=0;opts()},3000)}return}
   if(t.closest('#howto')){showHelp();return}
   if(t.closest('#o-new')){showNews();return}
+  if(t.closest('#o-ver')){verTap();return}
+  if(t.closest('#o-exp')){xferOpen(1);return}
+  if(t.closest('#o-imp')){xferOpen(0);return}
+  if(t.closest('#o-dev')){P.dev=0;saveP();buildList();return}
   if(t.closest('#o-ins')){if(insEv){insEv.prompt();insEv.userChoice.finally(()=>{insEv=null;opts()})}else $('ios').hidden=false;return}
   if(t.closest('#o-snd')){P.snd=P.snd===0?1:0;if(P.snd)audioOn();opts();saveP();setTimeout(()=>snd('buy'),60);return}
   if(t.closest('#o-vib')){P.vib=P.vib===0?1:0;opts();saveP();vib(40);return}
@@ -1199,6 +1221,51 @@ $('h-go').addEventListener('click',()=>{helpOpen=false;$('help').hidden=true;$('
 $('e-go').addEventListener('click',()=>{newRun(P.sec);lastF='';$('end').hidden=true;hud();opts();saveRun()});
 $('e-camp').addEventListener('click',()=>setTab('base'));
 $('i-go').addEventListener('click',()=>{infoOpen=false;$('info').hidden=true;snd('coin')});
+let verN=0,verTm=0,xMode=0,xArm=0;
+function verTap(){
+  const n=$('o-vn');clearTimeout(verTm);verTm=setTimeout(()=>{verN=0;if($('o-vn'))$('o-vn').textContent='Co přinesla poslední verze.'},2500);
+  if(P.dev){n.textContent='Testovací režim je zapnutý, najdeš ho dole.';return}
+  verN++;
+  if(verN>=7){verN=0;P.dev=1;saveP();snd('buy');buildList();const e=$('o-vn');if(e)e.textContent='Testovací režim zapnutý, najdeš ho dole.';return}
+  if(verN>=3)n.textContent='Ještě '+(7-verN)+'× klepni pro testovací režim.';
+}
+const xCode=()=>{saveRun();const j=JSON.stringify({v:VER,P,S});return 'DV1:'+btoa(String.fromCharCode(...new TextEncoder().encode(j)))};
+function xRead(c){
+  c=(c||'').replace(/\s+/g,'');if(c.slice(0,4)!=='DV1:')return null;
+  try{const b=atob(c.slice(4)),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+    const d=JSON.parse(new TextDecoder().decode(u));return d&&d.P&&typeof d.P.cr==='number'&&d.P.bs?d:null}catch(e){return null}
+}
+function xCopy(){
+  const c=$('x-c');c.select();
+  const ok=()=>{$('x-n').textContent='Zkopírováno ('+fmt(c.value.length)+' znaků).'},bad=()=>{$('x-n').textContent='Kopírování se nepovedlo. Označ kód a zkopíruj ho ručně.'};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(c.value).then(ok,()=>{try{document.execCommand('copy')?ok():bad()}catch(e){bad()}});
+  else{try{document.execCommand('copy')?ok():bad()}catch(e){bad()}}
+}
+function xferOpen(exp){
+  xMode=exp;xArm=0;const c=$('x-c');$('x-n').textContent='';
+  if(exp){
+    $('x-h').textContent='KÓD POSTUPU';
+    $('x-t').innerHTML='Pošli si kód do druhého zařízení, třeba zprávou nebo e-mailem. Tam ve Volbách zapni testovací režim a dej <b>Vložit kód</b>.';
+    c.value=xCode();c.readOnly=true;$('x-a').textContent='Zkopírovat';
+  }else{
+    $('x-h').textContent='VLOŽIT KÓD';
+    $('x-t').innerHTML='Vlož kód z druhého zařízení. <b>Postup na tomhle zařízení se nahradí.</b>';
+    c.value='';c.readOnly=false;$('x-a').textContent='Načíst postup';
+  }
+  infoOpen=true;$('xfer').hidden=false;
+  if(exp)xCopy();
+}
+$('x-z').addEventListener('click',()=>{infoOpen=false;$('xfer').hidden=true});
+$('x-a').addEventListener('click',()=>{
+  if(xMode){xCopy();return}
+  const d=xRead($('x-c').value);
+  if(!d){$('x-n').textContent='Tohle není platný kód. Zkopíruj ho celý, začíná DV1:';return}
+  const r=d.P.bs||{};let b=0;for(const k in r)b=Math.max(b,r[k]||0);
+  if(!xArm){xArm=1;$('x-a').textContent='Opravdu nahradit?';$('x-n').textContent='V kódu je '+fmt(d.P.cr)+' krystalů a rekord '+b+'. patro.';return}
+  d.P.ts=Date.now();d.P.dev=1;
+  try{localStorage.setItem(KP,JSON.stringify(d.P));if(d.S)localStorage.setItem(KR,JSON.stringify(d.S));else localStorage.removeItem(KR)}catch(e){$('x-n').textContent='Uložit se nepovedlo.';return}
+  noSave=1;location.reload();
+});
 addEventListener('visibilitychange',()=>{if(document.hidden){saveRun();return}if(P.ts)away((Date.now()-P.ts)/1000);if(navigator.serviceWorker)navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})});
 $('ios-ok').addEventListener('click',()=>{$('ios').hidden=true});
 $('w-go').addEventListener('click',()=>{awayOpen=false;$('away').hidden=true;snd('coin')});

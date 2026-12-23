@@ -1,5 +1,10 @@
 # Co je nového
 
+## 2.3.2 — 23. 12. 2026
+
+- Skrytý testovací režim: ve Volbách 7× klepni na řádek Verze hry. Přibude v něm přenos postupu mezi zařízeními: na jednom zkopíruješ kód postupu, na druhém ho vložíš. Bez účtu a bez internetu.
+- Upřesněno, kdy telefon vymění ikonu aplikace.
+
 ## 2.3.1 — 23. 12. 2026
 
 - Nová ikona aplikace ve stylu hry: tři lodě flotily útočí na červenou vesmírnou citadelu.
