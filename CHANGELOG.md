@@ -1,5 +1,9 @@
 # Co je nového
 
+## 2.2.1 — 23. 12. 2026
+
+- Nová verze hry se načte i ve chvíli, kdy se do hry jen vrátíš, není potřeba ji úplně zavírat.
+
 ## 2.2.0 — 23. 12. 2026
 
 - Věž s každým patrem sílí pomaleji, takže se v jednom sektoru dá dojít na 50, 100 i víc pater.

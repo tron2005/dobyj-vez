@@ -280,7 +280,7 @@ aside{background:var(--bg);height:42%;max-height:400px;display:flex;flex-directi
 const $=i=>document.getElementById(i);
 const cv=$('cv'),cx=cv.getContext('2d'),field=$('field');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const KP='dobyj-vez-p2',KR='dobyj-vez-r2',KOLD='dobyj-vez-p1',VER='2.2.0';
+const KP='dobyj-vez-p2',KR='dobyj-vez-r2',KOLD='dobyj-vez-p1',VER='2.2.1';
 const pl=(n,a,b,c)=>n===1?a:(n>=2&&n<=4?b:c);
 const nf=new Intl.NumberFormat('cs-CZ');
 const dec=(x,d=1)=>String(+x.toFixed(d)).replace('.',',');
@@ -1147,7 +1147,7 @@ $('h-go').addEventListener('click',()=>{helpOpen=false;$('help').hidden=true;$('
 $('e-go').addEventListener('click',()=>{newRun(P.sec);lastF='';$('end').hidden=true;hud();opts();saveRun()});
 $('e-camp').addEventListener('click',()=>setTab('base'));
 $('i-go').addEventListener('click',()=>{infoOpen=false;$('info').hidden=true;snd('coin')});
-addEventListener('visibilitychange',()=>{if(document.hidden)saveRun();else if(P.ts)away((Date.now()-P.ts)/1000)});
+addEventListener('visibilitychange',()=>{if(document.hidden){saveRun();return}if(P.ts)away((Date.now()-P.ts)/1000);if(navigator.serviceWorker)navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})});
 $('ios-ok').addEventListener('click',()=>{$('ios').hidden=true});
 $('w-go').addEventListener('click',()=>{awayOpen=false;$('away').hidden=true;snd('coin')});
 addEventListener('pagehide',()=>{saveRun();saveP()});
