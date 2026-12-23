@@ -13,7 +13,9 @@ Hra běží v prohlížeči a dá se přidat na plochu telefonu jako aplikace (P
 - **Superzbraně** (Orbitální úder, EMP, Turbo, Opravná vlna) se nabíjejí a samy vystřelí. Jde je spustit i klepnutím.
 - Každé 10. patro hlídá **strážní loď**. Dokud létá, věž dostává jen slabší zásahy.
 - Po dobytí 25. patra se otevře další **sektor**: silnější věž, víc kreditů a krystalů. Sektorů je deset.
-- **Milníky** (10., 25., 50. patro a dál) dají jednou hodně krystalů. Přehled je na Základně.
+- **Milníky** (10., 25., 50. patro a dál) dají jednou hodně krystalů.
+- **Trofeje:** v každém sektoru šest, za strážní lodě a milníky. Každá dává trvalý bonus. Sbírka i milníky jsou na Základně v části Trofeje.
+- Verzi hry a novinky najdete ve Volbách nahoře.
 - V **Dílně** jsou od začátku jen základní vylepšení, ostatní se odemykají natrvalo za krystaly. Nejvyšší úroveň vylepšení zvedne Pokročilá dílna na Základně.
 - Když hru zavřete, flotila dál sbírá kredity a krystaly, nejvýš za 8 hodin.
 - Ve **Volbách** si vyberete vzhled (bílý vektor, zelený monitor, jantarový monitor, osmibitové barvy) a zapnete nebo vypnete zvuk, vibrace a efekt starého monitoru.

@@ -13,7 +13,7 @@ Domluveno 23. 12. 2026. Inspirace žánrem idle tower defense, ale vlastní jmé
 - Co jsi v dílně používal v posledním útoku, zůstane odemčené zdarma.
 - **Strop dílny:** každé vylepšení v dílně má nejvyšší úroveň. Zvýšíš ji na Základně trvalým vylepšením Pokročilá dílna.
 
-## 2.3 – Trofeje
+## 2.3 – Trofeje (hotovo ve verzi 2.3.0)
 
 - Trofeje za zničené strážní lodě a za milníky. Nejsou náhodné: vždy víš, kde kterou dostaneš.
 - Každá dává malý trvalý bonus (poškození, krystaly, morálka, kredity…).

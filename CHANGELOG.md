@@ -1,5 +1,14 @@
 # Co je nového
 
+## 2.3.0 — 23. 12. 2026
+
+- Trofeje: v každém sektoru šest. Hlídkový odznak, Pancéřový plát, Strážní maják a Jádro strážce za zničení strážní lodi 10., 20., 30. a 60. patra, Hvězdný kompas a Koruna věže za milník 50. a 100. patra.
+- Každá trofej dává trvalý bonus: silnější nebo odolnější lodě, víc kreditů, víc krystalů, rychlejší nabíjení superzbraní nebo víc morálky.
+- Na Základně je část Trofeje (dřív Milníky): sbírka trofejí s tím, co dávají a kde je získáš, a pod ní milníky.
+- Nejbližší trofej je vidět během útoku vpravo nahoře, získané trofeje jsou ve shrnutí po útoku a ve statistikách.
+- Za patra, která už máš z dřívějška, dostaneš trofeje hned po spuštění.
+- Ve Volbách je nahoře verze hry a tlačítko Novinky. Po každé aktualizaci se novinky ukážou samy.
+
 ## 2.2.1 — 23. 12. 2026
 
 - Nová verze hry se načte i ve chvíli, kdy se do hry jen vrátíš, není potřeba ji úplně zavírat.

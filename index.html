@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dobyj věž</title>
-<meta name="claude:search" content="Dobyj věž je obrácená idle tower defense ve vesmíru v retro vektorovém stylu: místo obrany věže na ni posíláš vlastní flotilu. Stíhačky, drony, fregaty, bombardéry, raketové křižníky a mateřské lodě krouží kolem věže a střílí. Každá loď má svá čísla (útok, odolnost, rychlost, dosah, nabíjení) a vlastní vylepšení, křižníky střílí tříštivé, naváděné nebo rušivé rakety. Za kredity vylepšuješ flotilu v dílně (útok, odolnost, hospodaření), za krystaly kupuješ nové lodě, superzbraně a trvalá vylepšení. Každé desáté patro hlídá strážní loď, za milníky (10., 25., 50. patro a dál) jsou krystaly, po 25. patru se otevře další sektor (celkem deset). Méně běžná vylepšení dílny se odemykají za krystaly, flotila vydělává i při zavřené hře. Ve Volbách jsou statistiky útoku i celé hry. Vzhledy: bílý vektor, zelený a jantarový monitor, osmibitové barvy.">
+<meta name="claude:search" content="Dobyj věž je obrácená idle tower defense ve vesmíru v retro vektorovém stylu: místo obrany věže na ni posíláš vlastní flotilu. Stíhačky, drony, fregaty, bombardéry, raketové křižníky a mateřské lodě krouží kolem věže a střílí. Každá loď má svá čísla (útok, odolnost, rychlost, dosah, nabíjení) a vlastní vylepšení, křižníky střílí tříštivé, naváděné nebo rušivé rakety. Za kredity vylepšuješ flotilu v dílně (útok, odolnost, hospodaření), za krystaly kupuješ nové lodě, superzbraně a trvalá vylepšení. Každé desáté patro hlídá strážní loď, za milníky (10., 25., 50. patro a dál) jsou krystaly, po 25. patru se otevře další sektor (celkem deset). Za strážní lodě a milníky jsou trofeje s trvalými bonusy. Méně běžná vylepšení dílny se odemykají za krystaly, flotila vydělává i při zavřené hře. Ve Volbách jsou statistiky útoku i celé hry. Vzhledy: bílý vektor, zelený a jantarový monitor, osmibitové barvy.">
 <meta name="theme-color" content="#000000">
 <meta name="description" content="Obrácená tower defense ve vesmíru: vaše flotila dobývá věž patro po patru.">
 <link rel="manifest" href="manifest.webmanifest">
@@ -143,6 +143,19 @@ aside{background:var(--bg);height:42%;max-height:400px;display:flex;flex-directi
 .msr em svg{width:15px;height:15px}
 .msr.got{border-style:dashed}
 .msr.got b,.msr.got em{color:var(--dim)}
+.trsum{border:1.5px solid var(--gold);padding:7px 10px;font-size:19px;line-height:1.15;color:var(--gold)}
+.trsum b{font-weight:400;display:block;font-size:21px}
+.trsum span{color:var(--ink)}
+.trs{display:grid;grid-template-columns:1fr;gap:7px}
+.tro .src{margin-top:1px}
+.tro{display:flex;gap:10px;align-items:center;border:1.5px dashed var(--ln);padding:7px 10px;min-height:62px;color:var(--dim)}
+.tro>svg{flex:none;width:30px;height:30px;margin-top:2px;opacity:.5}
+.tro b{font-weight:400;font-size:20px;line-height:1.05;display:block}
+.tro small{display:block;font-size:16px;line-height:1.1}
+.tro.got{border:1.5px solid var(--gold);color:var(--ink);box-shadow:inset 0 0 10px color-mix(in srgb,var(--gold) 25%,transparent)}
+.tro.got>svg{color:var(--gold);opacity:1;filter:drop-shadow(0 0 3px var(--glow))}
+.tro.got b{color:var(--gold)}
+.tro.got .src{color:var(--dim)}
 .kv{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:20px;line-height:1.15;border-bottom:1px dashed var(--ln);padding:3px 0}
 .kv b{font-weight:400;font-variant-numeric:tabular-nums;text-align:right}
 .kv small{color:var(--dim);font-size:17px}
@@ -280,7 +293,7 @@ aside{background:var(--bg);height:42%;max-height:400px;display:flex;flex-directi
 const $=i=>document.getElementById(i);
 const cv=$('cv'),cx=cv.getContext('2d'),field=$('field');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const KP='dobyj-vez-p2',KR='dobyj-vez-r2',KOLD='dobyj-vez-p1',VER='2.2.1';
+const KP='dobyj-vez-p2',KR='dobyj-vez-r2',KOLD='dobyj-vez-p1',VER='2.3.0';
 const pl=(n,a,b,c)=>n===1?a:(n>=2&&n<=4?b:c);
 const nf=new Intl.NumberFormat('cs-CZ');
 const dec=(x,d=1)=>String(+x.toFixed(d)).replace('.',',');
@@ -352,22 +365,29 @@ const towerRate=f=>Math.max(.3,.982**(f-1));
 const towerRng=f=>190+Math.min(60,f*3);
 const guns=f=>f>=20?3:f>=3?2:1;
 
+const NEWS=[
+  'Trofeje: šest v každém sektoru, za strážní lodě a za milníky. Každá dává trvalý bonus, třeba silnější lodě nebo víc krystalů.',
+  'Sbírku trofejí najdeš na Základně v části Trofeje (dřív Milníky). Je tam i přehled milníků.',
+  'Nejbližší trofej vidíš během útoku vpravo nahoře.',
+  'Ve Volbách je nahoře verze hry a tlačítko Novinky.'
+];
 const ST0=()=>({dmg:0,ln:0,lost:0,guards:0,sw:0,gold:0,cr:0,time:0,runs:0,floors:0});
-let P={cr:0,crf:0,best:0,bs:{},lv:{},un:{},ms:{},help:0,skin:'vektor',crt:1,auto:1,sec:1,rkt:'trist',st:ST0()};
+let P={cr:0,crf:0,best:0,bs:{},lv:{},un:{},ms:{},tr:{},help:0,skin:'vektor',crt:1,auto:1,sec:1,rkt:'trist',st:ST0()};
 let S=null;
 const lv=id=>S.r[id]||0,pv=id=>P.lv[id]||0;
 const secMax=()=>{let m=1;while(m<SECN&&(P.bs[m]||0)>=25)m++;return m};
-const dmgMul=()=>(1+.15*lv('sila'))*(1+.1*pv('p_sila'));
-const hpMul=()=>(1+.15*lv('zbroj'))*(1+.1*pv('p_zbroj'));
+let TRB={dmg:0,hp:0,gold:0,cr:0,sw:0,mor:0};
+const dmgMul=()=>(1+.15*lv('sila'))*(1+.1*pv('p_sila'))*(1+TRB.dmg/100);
+const hpMul=()=>(1+.15*lv('zbroj'))*(1+.1*pv('p_zbroj'))*(1+TRB.hp/100);
 const critCh=(l=lv('krit'))=>.03*l;
 const critMul=(l=lv('kritsila'))=>2+.2*l;
 const shieldMul=(l=lv('stit'))=>.97**l;
 const spawnInt=(a=lv('verb'),b=pv('p_kas'))=>Math.max(.25,1.4*.9**a*.94**b);
 const spdMul=()=>(1+.08*lv('pochod'))*(S.fx.turbo>0?1.3:1);
-const maxMor=(a=lv('odvaha'))=>100+20*a;
+const maxMor=(a=lv('odvaha'))=>Math.round((100+20*a)*(1+TRB.mor/100));
 const morReg=(a=lv('obnova'))=>1.5+.5*a;
 const cashUp=(a=lv('korist'))=>1+.15*a;
-const goldMul=()=>cashUp()*secCash(S.s);
+const goldMul=()=>cashUp()*secCash(S.s)*(1+TRB.gold/100);
 const morLoss=()=>1-.05*pv('p_prap');
 const crMul=(a=pv('p_mapa'))=>1+.15*a;
 const startGold=(a=pv('p_pokl'))=>30+40*a;
@@ -423,10 +443,30 @@ const ruOk=o=>!o.u||!!P.un['r_'+o.id];
 const rMax=o=>{const m0=o.max?Math.ceil(o.max/2):15,ms=o.max?Math.max(1,Math.round(o.max/10)):5;return Math.min(o.max||1e9,m0+ms*pv('p_strop'))};
 const MSF=[10,25,50,75,100,150,200,250,300],MSC=[15,40,100,180,300,550,900,1300,1800];
 const msCr=(i,s)=>MSC[i]*secCr(s),msGot=(s,m)=>!!P.ms[s+'-'+m];
+const TK=[
+  {k:'odz',n:'Hlídkový odznak',g:10,b:'dmg',v:4,ic:'<path d="M12 2.5l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.5l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>'},
+  {k:'pan',n:'Pancéřový plát',g:20,b:'hp',v:4,ic:'<path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z"/><path d="M8 10h8M8 14h8"/><circle cx="12" cy="6.8" r=".6"/><circle cx="12" cy="17.2" r=".6"/>'},
+  {k:'maj',n:'Strážní maják',g:30,b:'gold',v:6,ic:'<path d="M9 21.5h6L13.6 10h-3.2z"/><path d="M10.4 10V7h3.2v3M12 3v1.5M5 4.5l3.2 2M19 4.5l-3.2 2M7.5 21.5h9"/>'},
+  {k:'kom',n:'Hvězdný kompas',m:50,b:'cr',v:8,ic:'<circle cx="12" cy="12" r="9.3"/><path d="M15.8 8.2 13.3 13.3 8.2 15.8 10.7 10.7z"/><path d="M12 2.7v2M12 19.3v2M2.7 12h2M19.3 12h2"/>'},
+  {k:'jad',n:'Jádro strážce',g:60,b:'sw',v:5,ic:'<circle cx="12" cy="12" r="2.8"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(35 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-35 12 12)"/>'},
+  {k:'kor',n:'Koruna věže',m:100,b:'mor',v:10,ic:'<path d="M3.5 19h17M4.5 16.5 3.2 7l5.1 4.2L12 4.5l3.7 6.7L20.8 7l-1.3 9.5z"/>'}
+];
+const TBN={dmg:v=>'síla lodí +'+v+' %',hp:v=>'odolnost lodí +'+v+' %',gold:v=>'kredity +'+v+' %',cr:v=>'krystaly +'+v+' %',sw:v=>'nabíjení superzbraní −'+v+' %',mor:v=>'morálka +'+v+' %'};
+const ROM=['I','II','III','IV','V','VI','VII','VIII','IX','X'];
+const trN=(t,s)=>t.n+' '+ROM[s-1],trGot=(s,k)=>!!P.tr[s+'-'+k],trSrc=t=>t.g?'Znič strážní loď '+t.g+'. patra':'Dobij '+t.m+'. patro (milník)';
+const trIco=t=>svg('0 0 24 24',t.ic);
+function trCalc(){TRB={dmg:0,hp:0,gold:0,cr:0,sw:0,mor:0};for(const key in P.tr){const t=TK.find(x=>x.k===key.split('-')[1]);if(t)TRB[t.b]+=t.v}}
+function trGive(s,k,quiet){
+  if(trGot(s,k))return 0;
+  P.tr[s+'-'+k]=1;trCalc();const t=TK.find(x=>x.k===k);
+  if(!quiet){S.got.tr=(S.got.tr||0)+1;text(TX,CY+118,'TROFEJ: '+trN(t,s),C.gold,4,23);text(TX,CY+140,TBN[t.b](t.v),C.gold,4,20);tape();lastF=''}
+  return 1;
+}
 function msCheck(s,f,quiet){
   let sum=0;
   MSF.forEach((m,i)=>{if(m>f||msGot(s,m))return;P.ms[s+'-'+m]=1;const c=msCr(i,s);P.cr+=c;P.st.cr+=c;sum+=c;
-    if(!quiet){text(TX,CY-84,'MILNÍK '+m+'. PATRO',C.cry,3,24);text(TX,CY-62,'+'+c+' '+pl(c,'krystal','krystaly','krystalů'),C.cry,3,22);snd('coin');vib([40,30,40])}});
+    if(!quiet){text(TX,CY-84,'MILNÍK '+m+'. PATRO',C.cry,3,24);text(TX,CY-62,'+'+c+' '+pl(c,'krystal','krystaly','krystalů'),C.cry,3,22);snd('coin');vib([40,30,40])}
+    const t=TK.find(x=>x.m===m);if(t)trGive(s,t.k,quiet)});
   return sum;
 }
 const RKT=[
@@ -442,7 +482,7 @@ const swOn=w=>!w.c||!!P.un['w_'+w.id];
 const swA=id=>pv('w_'+id+'_a'),swB=id=>pv('w_'+id+'_b');
 const wOf=id=>SW.find(w=>w.id===id);
 const swPow=id=>wOf(id).pa(swA(id));
-const swCd=id=>wOf(id).cd(swB(id));
+const swCd=id=>wOf(id).cd(swB(id))*(1-TRB.sw/100);
 const rateMul=()=>(1+.06*lv('palba'))*(S.fx.turbo>0?1+swPow('turbo')/100:1)/(S.f>=30?1.15:1);
 
 /* ---------- aplikace na plochu ---------- */
@@ -562,7 +602,7 @@ function hitTower(d,x,y,k){
 }
 function floorDown(){
   const f=S.f,b=f%10?1:3,bo=10*f*goldMul()*b*(1+.25*lv('odmena'));earn(bo);S.g=null;
-  P.crf+=(1+Math.floor(f/4))*b*crMul()*secCr(S.s);const w=Math.floor(P.crf+1e-9);P.crf-=w;P.cr+=w;S.got.cr+=w;S.got.f++;P.st.cr+=w;P.st.floors++;
+  P.crf+=(1+Math.floor(f/4))*b*crMul()*(1+TRB.cr/100)*secCr(S.s);const w=Math.floor(P.crf+1e-9);P.crf-=w;P.cr+=w;S.got.cr+=w;S.got.f++;P.st.cr+=w;P.st.floors++;
   const m0=secMax();P.bs[S.s]=Math.max(P.bs[S.s]||0,f);P.best=Math.max(P.best,f);
   S.f++;S.mx=S.hp=fHp(S.f,S.s);S.mor=Math.min(maxMor(),S.mor+10);S.tc=1.2;sh=[];S.rb=.9;
   shake=RM?0:.6;ringBurst();snd('floor');vib([30,40,60]);tape();
@@ -583,6 +623,7 @@ function spawnGuard(){
 function guardDown(){
   const G=S.g,b=5*S.f*goldMul();S.g=null;earn(b);P.st.guards++;
   boom(G.x,G.y,26,C.gold,1);text(G.x,G.y-26,'Strážní loď zničena!',C.gold,2,22);snd('gdie');vib([60,40,120]);shake=RM?0:.4;
+  const t=TK.find(x=>x.g===S.f);if(t)trGive(S.s,t.k);
 }
 function guardStep(G,dt){
   G.ang+=.42*dt;G.x=TX+Math.cos(G.ang)*62;G.y=CY+Math.sin(G.ang)*57;
@@ -940,7 +981,8 @@ function hud(){
     lastF=key;
     const on=TRAITS.filter(t=>t.f<=S.f),nx=TRAITS.find(t=>t.f>S.f),nb=S.f%10?(Math.floor(S.f/10)+1)*10:0,nm=MSF.find(m=>m>=S.f&&!msGot(S.s,m)),up={};
     const add=(f,t)=>{if(f)(up[f]=up[f]||[]).push(t)};
-    if(nx)add(nx.f,nx.n.toLowerCase());add(nb,'strážní loď');add(nm,'milník');
+    const nt=TK.filter(t=>!trGot(S.s,t.k)&&(t.g||t.m)>=S.f).map(t=>t.g||t.m).sort((a,b)=>a-b)[0];
+    if(nx)add(nx.f,nx.n.toLowerCase());add(nb,'strážní loď');add(nm,'milník');add(nt,'trofej');
     $('traits').innerHTML=(on.length?'<b style="width:100%">VĚŽ UMÍ</b>':'')+on.map(t=>'<span>'+t.n+'</span>').join('')+'<small>'+Object.keys(up).sort((a,b)=>a-b).map(f=>'patro '+f+': '+up[f].join(', ')).join('<br>')+'</small>';
   }
   $('gbox').hidden=!S.g;
@@ -955,7 +997,7 @@ function hud(){
   }
   refresh();
 }
-const CATS={run:[['utok','Útok'],['obr','Odolnost'],['eko','Hospodaření']],base:[['lode','Lodě'],['vyl','Vylepšení'],['zbr','Superzbraně'],['mil','Milníky']],opt:[['nast','Nastavení'],['stat','Statistiky']]};
+const CATS={run:[['utok','Útok'],['obr','Odolnost'],['eko','Hospodaření']],base:[['lode','Lodě'],['vyl','Vylepšení'],['zbr','Superzbraně'],['mil','Trofeje']],opt:[['nast','Nastavení'],['stat','Statistiky']]};
 const num=v=>v<10?dec(v,1):v<1e3?String(Math.round(v)):fmt(v);
 function shipStats(k){
   const T=UT[k],a=T.dmg*dmgMul()*shipA(k),pr=1+.06*lv('palba');
@@ -982,7 +1024,7 @@ function statsHtml(){
     +(sh?'<p class="note">Kdo udělal nejvíc poškození</p>'+sh:'')+'<h3>REKORDY</h3>';
   for(let k=1;k<=secMax();k++){const b=P.bs[k]||0;h+=kv('Sektor '+k,b+' '+pl(b,'patro','patra','pater'))}
   return h+'<h3>CELKEM</h3>'+kv('Útoky',fmt(T.runs+(S.over?0:1)))+kv('Dobytá patra',fmt(T.floors))+kv('Zničené strážní lodě',fmt(T.guards))+kv('Poškození',fmt(T.dmg))
-    +kv('Vyslané lodě',fmt(T.ln))+kv('Ztracené lodě',fmt(T.lost))+kv('Použité superzbraně',fmt(T.sw))+kv('Získané kredity',fmt(T.gold))+kv('Získané krystaly',fmt(T.cr))+kv('Odehraný čas',dur(T.time))
+    +kv('Vyslané lodě',fmt(T.ln))+kv('Ztracené lodě',fmt(T.lost))+kv('Použité superzbraně',fmt(T.sw))+kv('Získané kredity',fmt(T.gold))+kv('Získané krystaly',fmt(T.cr))+kv('Trofeje',Object.keys(P.tr).length+' z '+TK.length*SECN)+kv('Odehraný čas',dur(T.time))
     +'<p class="note">Celkové počty se sčítají od verze 2.1.</p>';
 }
 const seg=t=>'<div class="seg'+(CATS[t].length>3?' s4':'')+'" role="group">'+CATS[t].map(([k,n])=>'<button data-sub="'+k+'" aria-pressed="'+(sub[t]===k)+'">'+n+'</button>').join('')+'</div>';
@@ -999,23 +1041,26 @@ function buildList(){
     else if(sub.base==='vyl')h+=PU.map(o=>item(o.id,o.n,o.d)).join('');
     else if(sub.base==='mil'){
       const q=Math.min(msSec||S.s,secMax()),b=P.bs[q]||0,rec='Rekord: '+b+' '+pl(b,'patro','patra','pater');
-      h+='<p class="note">Za každý milník dostaneš jednou krystaly. Ve vyšším sektoru víc.</p>'
+      const bo=Object.keys(TRB).filter(k=>TRB[k]).map(k=>TBN[k](TRB[k]));
+      h+='<p class="note">Trofeje dávají trvalé bonusy. V každém sektoru jich je šest: za strážní lodě a za milníky.</p>'
+        +'<div class="trsum"><b>'+(bo.length?'Tvoje trofeje dávají':'Zatím nemáš žádnou trofej')+'</b>'+(bo.length?'<span>'+bo.join(' · ')+'</span>':'<span>První získáš za strážní loď 10. patra.</span>')+'</div>'
         +(secMax()>1?'<div class="opt"><span><b>Sektor '+q+'</b><small>'+rec+'</small></span><span class="secs" id="ms-sec">'+secBtns(q)+'</span></div>':'<p class="note">Sektor 1 · '+rec+'</p>')
+        +'<h3>TROFEJE · SEKTOR '+q+'</h3><div class="trs">'+TK.map(t=>{const g=trGot(q,t.k);return '<div class="tro'+(g?' got':'')+'">'+trIco(t)+'<span><b>'+trN(t,q)+'</b><small>'+TBN[t.b](t.v)+'</small><small class="src">'+(g?'získáno':trSrc(t))+'</small></span></div>'}).join('')+'</div>'
+        +'<h3>MILNÍKY · SEKTOR '+q+'</h3>'
         +MSF.map((m,i)=>{const g=msGot(q,m),r=m-b;return '<div class="msr'+(g?' got':'')+'"><b>'+m+'. patro</b><span><span class="bar"><i style="width:'+(Math.min(1,b/m)*100).toFixed(1)+'%"></i></span><small>'+(g?'získáno':'chybí '+r+' '+pl(r,'patro','patra','pater'))+'</small></span><em>'+(g?'✓':'+'+fmt(msCr(i,q))+ICO.cry)+'</em></div>'}).join('');
     }
     else h+=SW.map(w=>'<h3>'+w.n.toUpperCase()+'</h3>'+(swOn(w)?item('w_'+w.id+'_a','Síla',w.ad)+item('w_'+w.id+'_b','Rychlejší nabíjení','Superzbraň je dřív zase nabitá.'):item('w_'+w.id,'Odemknout',w.d,ICO[w.id]))).join('');
   }else if(sub.opt==='stat'){
     h=seg('opt')+'<div id="stv"></div>';
   }else{
-    h=seg('opt')+'<h3>VZHLED</h3><div class="skins">'+Object.keys(SK).map(k=>'<button class="skin" data-skin="'+k+'" aria-pressed="'+(P.skin===k)+'">'+swatch(k)+'<span>'+SK[k].n+'</span></button>').join('')+'</div>'
+    h=seg('opt')+'<div class="opt"><span><b>Verze hry '+VER+'</b><small>Co přinesla poslední verze.</small></span><button class="tg" id="o-new">Novinky</button></div>'+'<h3>VZHLED</h3><div class="skins">'+Object.keys(SK).map(k=>'<button class="skin" data-skin="'+k+'" aria-pressed="'+(P.skin===k)+'">'+swatch(k)+'<span>'+SK[k].n+'</span></button>').join('')+'</div>'
      +opt('o-crt','Efekt starého monitoru','Záře, řádky a dosvit obrazu. Na pomalejším telefonu ho vypněte.')
      +'<h3>HRA</h3>'+opt('o-auto','Superzbraně samy','Nabitá superzbraň vystřelí sama. Klepnutím ji spustíš i tak.')
      +'<div class="opt"><span><b>Sektor dalšího útoku</b><small id="o-sn"></small></span><span class="secs" id="o-sec"></span></div>'
      +opt('o-quit','Ukončit útok','Flotila ustoupí a začne znovu od 1. patra. Krystaly zůstanou.')
      +'<h3>ZVUK</h3>'+opt('o-snd','Zvuk','Osmibitové zvuky střelby a výbuchů.')+(navigator.vibrate?opt('o-vib','Vibrace','Telefon zavibruje při dobytí patra.'):'')
      +'<h3>DALŠÍ</h3>'+opt('howto','Jak se hraje','Krátký návod ke hře.','Otevřít')
-     +'<div class="opt" id="o-insrow" hidden><span><b>Hra na plochu</b><small>Otevírá se jako aplikace a funguje i bez internetu.</small></span><button class="tg" id="o-ins">Přidat</button></div>'
-     +'<p class="note">Verze '+VER+'</p>';
+     +'<div class="opt" id="o-insrow" hidden><span><b>Hra na plochu</b><small>Otevírá se jako aplikace a funguje i bez internetu.</small></span><button class="tg" id="o-ins">Přidat</button></div>';
   }
   $('list').innerHTML=h;opts();
   $('t-run').setAttribute('aria-selected',tab==='run');$('t-base').setAttribute('aria-selected',tab==='base');$('t-opt').setAttribute('aria-selected',tab==='opt');
@@ -1039,7 +1084,7 @@ function away(secs){
   if(!(secs>=60)||!S)return;
   const OFF=8*3600,s=Math.min(secs,OFF),om=offMul();
   let bb=0;for(let k=1;k<=SECN;k++)bb=Math.max(bb,(P.bs[k]||0)*secCr(k));
-  const cr=Math.floor(Math.max(1,bb)*1.5*crMul()*om*s/3600);
+  const cr=Math.floor(Math.max(1,bb)*1.5*crMul()*(1+TRB.cr/100)*om*s/3600);
   const gold=S.over?0:Math.floor(S.earned/Math.max(60,S.t)*.25*om*s);
   if(cr<1&&gold<1)return;
   P.cr+=cr;S.gold+=gold;P.st.cr+=cr;P.st.gold+=gold;saveRun();
@@ -1104,11 +1149,13 @@ function buy(id){
 }
 function setTab(t,s){if(s)sub[t]=s;tab=t;buildList()}
 function setPause(p){paused=p;$('pause').innerHTML=p?ICO.play:ICO.pause;$('pause').setAttribute('aria-label',p?'Pokračovat':'Pozastavit')}
+function showNews(pre){$('i-h').textContent='NOVINKY VE VERZI '+VER;$('i-t').innerHTML=(pre||'')+'<ul>'+NEWS.map(n=>'<li>'+n+'</li>').join('')+'</ul>';infoOpen=true;$('info').hidden=false}
 function showHelp(){helpOpen=true;$('help').hidden=false}
 function showEnd(){
   const R=S.st;
   $('e-s').innerHTML='<div class="es3"><span><small>Poškození</small>'+fmt(R.dmg)+'</span><span><small>Vyslané lodě</small>'+fmt(R.ln)+'</span><span><small>Ztracené lodě</small>'+fmt(R.lost)+'</span></div>'+shares(R.by,3);
-  $('e-t').textContent='Flotila dobyla '+S.got.f+' '+pl(S.got.f,'patro','patra','pater')+' a přinesla '+S.got.cr+' '+pl(S.got.cr,'krystal','krystaly','krystalů')+'.';
+  const nt=S.got.tr||0;
+  $('e-t').textContent='Flotila dobyla '+S.got.f+' '+pl(S.got.f,'patro','patra','pater')+' a přinesla '+S.got.cr+' '+pl(S.got.cr,'krystal','krystaly','krystalů')+(nt?' a '+nt+' '+pl(nt,'trofej','trofeje','trofejí'):'')+'.';
   const b=P.bs[S.s]||0;
   $('e-r').textContent='Rekord v sektoru '+S.s+': '+b+' '+pl(b,'patro','patra','pater')+'. Za krystaly si na základně kup a vylepši lodě.';
   $('e-secrow').hidden=secMax()<2;$('e-sec').innerHTML=secBtns();
@@ -1126,6 +1173,7 @@ $('list').addEventListener('click',e=>{
   if(t.closest('#o-auto')){P.auto=P.auto?0:1;opts();saveP();return}
   if(t.closest('#o-quit')){if(S.over)return;if(quitArm){endRun()}else{quitArm=1;opts();setTimeout(()=>{quitArm=0;opts()},3000)}return}
   if(t.closest('#howto')){showHelp();return}
+  if(t.closest('#o-new')){showNews();return}
   if(t.closest('#o-ins')){if(insEv){insEv.prompt();insEv.userChoice.finally(()=>{insEv=null;opts()})}else $('ios').hidden=false;return}
   if(t.closest('#o-snd')){P.snd=P.snd===0?1:0;if(P.snd)audioOn();opts();saveP();setTimeout(()=>snd('buy'),60);return}
   if(t.closest('#o-vib')){P.vib=P.vib===0?1:0;opts();saveP();vib(40);return}
@@ -1173,18 +1221,22 @@ function start(d){
   $('i-gold').innerHTML=ICO.coin;$('i-cr').innerHTML=ICO.cry;
   applySkin();
   P.st=Object.assign(ST0(),P.st);
+  P.tr=Object.assign({},P.tr);trCalc();
   if(okRun(r))S=r;else newRun(P.sec);
   if(!S.st||!S.st.by)S.st={dmg:0,ln:0,lost:0,by:{}};
   P.ms=Object.assign({},P.ms);
+  const n0=Object.keys(P.tr).length;
   let back=0;for(let k=1;k<=SECN;k++)back+=msCheck(k,P.bs[k]||0,1);
-  let freeU=[];
-  if(!P.m22){P.m22=1;if(P.best>0)for(const o of RU)if(o.u&&(S.r[o.id]||0)>0&&!P.un['r_'+o.id]){P.un['r_'+o.id]=1;freeU.push(o.n)}}
-  if(back||freeU.length){
-    $('i-h').textContent='NOVINKY';
-    $('i-t').innerHTML=(back?'<p>Za patra, která už máš dobytá, dostáváš odměny z <b>milníků</b>: <b>'+back+' '+pl(back,'krystal','krystaly','krystalů')+'</b>. Další milníky najdeš na Základně.</p>':'')
-      +'<p>Některá vylepšení v <b>Dílně</b> se teď odemykají natrvalo za krystaly.'+(freeU.length?' Co jsi měl v posledním útoku, zůstává odemčené: '+freeU.join(', ')+'.':'')+'</p>';
-    infoOpen=true;$('info').hidden=false;saveP();
-  }
+  let freeU=[],m22=0;
+  if(!P.m22){P.m22=1;if(P.best>0){m22=1;for(const o of RU)if(o.u&&(S.r[o.id]||0)>0&&!P.un['r_'+o.id]){P.un['r_'+o.id]=1;freeU.push(o.n)}}}
+  if(!P.m23){P.m23=1;for(let k=1;k<=SECN;k++)for(const t of TK)if((t.g||t.m)<=(P.bs[k]||0))trGive(k,t.k,1)}
+  const ntr=Object.keys(P.tr).length-n0;
+  const pre=(back?'<p>Za patra, která už máš dobytá, dostáváš odměny z <b>milníků</b>: <b>'+back+' '+pl(back,'krystal','krystaly','krystalů')+'</b>.</p>':'')
+    +(ntr?'<p>Za patra, která už máš, dostáváš <b>'+ntr+' '+pl(ntr,'trofej','trofeje','trofejí')+'</b>. Najdeš je na Základně.</p>':'')
+    +(m22?'<p>Některá vylepšení v <b>Dílně</b> se teď odemykají natrvalo za krystaly.'+(freeU.length?' Co jsi měl v posledním útoku, zůstává odemčené: '+freeU.join(', ')+'.':'')+'</p>':'');
+  const upd=!!P.help&&P.nv!==VER;P.nv=VER;
+  if(upd||pre)showNews(pre);
+  saveP();
   resize();
   const ro=new ResizeObserver(resize);ro.observe(field);
   setPause(false);buildAbil();buildList();hud();
