@@ -24,3 +24,27 @@ Domluveno 23. 12. 2026. Inspirace žánrem idle tower defense, ale vlastní jmé
 - Několik velmi drahých kusů výbavy, které změní hru (velitelská loď, dvojitá loděnice, fázový štít, těžební sonda…).
 - Zapnuté můžou být jen dva nebo tři naráz.
 - Možná vlastní vzácná měna – jádra ze strážních lodí.
+
+## Účet a přenos postupu podle hráče (návrh, čeká na schválení)
+
+Cíl: postup patří hráči, ne telefonu. Hráč se přihlásí na telefonu i na počítači a na obou má stejnou hru. Účet je dobrovolný a hra jde hrát i bez něj a bez internetu.
+
+- **Kde se postup uloží:** nový projekt v Supabase „dobyj-vez“ (Evropa, Frankfurt), oddělený od ostatních projektů. Hra zůstává na GitHub Pages a ze Supabase si jen čte a ukládá postup.
+- **Přihlášení:** přes Google. Na Androidu je to jedno klepnutí, na počítači okno Googlu. Přihlášení Apple nebo e-mailem pro iPhony případně později.
+- **Co se ukládá:** jen postup hry (krystaly, vylepšení, trofeje, rozehraný útok) a čas uložení. Z účtu Google jen e-mail, kvůli přihlášení. Každý hráč vidí a mění jen svůj postup; to hlídá databáze sama.
+- **Synchronizace:**
+  - Po spuštění hra stáhne postup z účtu.
+  - Během hraní ukládá zhruba každých 30 s a při zavření hry.
+  - Bez internetu hraje dál a uloží, až se připojí.
+- **Dva různé postupy:** při prvním přihlášení na zařízení, kde už je jiný postup, se hra zeptá, který chceš. Ukáže u obou rekord a krystaly. Potom platí novější uložení. Předchozí verze postupu zůstane v účtu jako záloha a jde obnovit.
+- **Ve Volbách:**
+  - Část Účet: Přihlásit přes Google, kdo je přihlášený, kdy se naposledy ukládalo.
+  - Tlačítko Odhlásit.
+  - Tlačítko Smazat účet i s postupem.
+  - Krátké zásady ochrany osobních údajů.
+- **Co je potřeba zařídit:**
+  - Založit projekt v Supabase (zdarma).
+  - V Google Cloud vytvořit přihlašovací klíč pro Google přihlášení (zdarma, dělá vlastník účtu podle návodu).
+- **Na co dát pozor:**
+  - Bezplatný projekt Supabase se uspí, když ho týden nikdo nepoužije. Při hraní se to nestane; jinak ho jde jedním klepnutím probudit.
+  - Postup je uložený u hráče v prohlížeči, takže by šel ručně upravit. U hry pro jednoho hráče to nevadí; vadilo by to až u žebříčků.
