@@ -8,7 +8,7 @@ Hra běží v prohlížeči a dá se přidat na plochu telefonu jako aplikace (P
 
 - Flotila letí k věži sama, krouží kolem ní a střílí. Věž se brání.
 - Každý zásah věže přinese **kredity**. V **Dílně** (Útok, Odolnost, Hospodaření) za ně posílíte flotilu, ale jen do konce útoku.
-- Každé dobyté patro přinese **krystaly**. Na **Základně** za ně koupíte nové lodě (drony, fregaty, bombardéry, mateřské lodě), trvalá vylepšení a superzbraně.
+- Každé dobyté patro přinese **krystaly**. Na **Základně** za ně koupíte nové lodě (drony, fregaty, bombardéry, raketové křižníky, mateřské lodě), vylepšíte sílu a pancíř každého druhu lodi zvlášť a koupíte trvalá vylepšení a superzbraně. U každé lodi vidíte její čísla: útok, odolnost, rychlost, dosah a nabíjení.
 - Ztracené lodě berou **morálku**. Když klesne na nulu, flotila ustoupí a útok začne znovu od 1. patra. Krystaly a vše ze základny zůstávají.
 - **Superzbraně** (Orbitální úder, EMP, Turbo, Opravná vlna) se nabíjejí a samy vystřelí. Jde je spustit i klepnutím.
 - Každé 10. patro hlídá **strážní loď**. Dokud létá, věž dostává jen slabší zásahy.

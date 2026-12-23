@@ -1,5 +1,15 @@
 # Co je nového
 
+## 2.1.0 — 23. 12. 2026
+
+- Nová loď: raketový křižník (na Základně za 28 krystalů). Vypálí salvu čtyř raket, které věž zasáhnou ze všech stran.
+- Tři druhy raket na výběr: tříštivé (větší rána), naváděné (najdou strážní loď kdekoli) a rušivé (věž po zásahu chvíli střílí pomaleji).
+- Na Základně v části Lodě má každá loď kartu s čísly: útok, odolnost, rychlost, dosah a nabíjení. Čísla zahrnují všechna vylepšení.
+- Každý druh lodi jde vylepšit zvlášť: Síla a Pancíř za krystaly.
+- Ve Volbách jsou nové Statistiky: tento útok, rekordy v sektorech a součty za celou hru (poškození, lodě, strážní lodě, superzbraně, kredity, krystaly, čas).
+- Po konci útoku hra ukáže shrnutí: poškození, vyslané a ztracené lodě a které lodě udělaly nejvíc.
+- Tlačítka na konci útoku jsou vidět i na malém telefonu bez posouvání.
+
 ## 2.0.1 — 23. 12. 2026
 
 - Návod přes celou obrazovku, tlačítko Do útoku je vidět bez posouvání.
