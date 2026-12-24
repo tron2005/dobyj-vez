@@ -2,6 +2,10 @@
 
 Anglicky: [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## 3.0.1 — 24. 12. 2026
+
+- **Oprava zbytečného dotazu na dva postupy.** Když se hra přihlášenému hráči sama aktualizovala, mohla se zeptat, který postup nechat, i když byly oba stejné. Uložení z odchodu ze stránky totiž dorazilo do účtu až po novém načtení a hra ho nepoznala jako vlastní. O postup nikdo nepřišel. Komu dotaz ještě svítí, tomu po aktualizaci sám zmizí.
+
 ## 3.0.0 — 24. 12. 2026
 
 - **Laboratoř.** Nová záložka, která se otevře s druhým sektorem. Vybereš výzkum, zaplatíš ho krystaly a on běží ve skutečném čase, i když je hra zavřená. Když doběhne, platí napořád. Výzkumů je čtrnáct: silnější zbraně a trupy, víc krystalů, víc započítaných hodin, když je hra zavřená, i ochrana proti tomu, co umí věž (rázová vlna, štít, rakety, rušička, miny a otočný paprsek). Ochrana se otevře, až na danou schopnost věže narazíš.

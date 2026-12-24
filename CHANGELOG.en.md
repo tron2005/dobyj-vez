@@ -2,6 +2,10 @@
 
 Czech version with older releases: [CHANGELOG.md](CHANGELOG.md).
 
+## 3.0.1 — 24 Dec 2026
+
+- **Fixed a needless question about two saves.** When the game updated itself for a signed-in player, it could ask which progress to keep even though both were the same. The save made on leaving the page reached the account only after the page had loaded again, and the game didn’t recognize it as its own. No progress was lost. If the question is still open, it goes away by itself after the update.
+
 ## 3.0.0 — 24 Dec 2026
 
 - **The Lab.** A new tab that opens with the second sector. Pick a research, pay for it with crystals and it runs in real time, even while the game is closed. Once it finishes, it stays for good. There are fourteen: stronger weapons and hulls, more crystals, more hours counted while the game is closed, and protection against what the tower can do (shockwave, shield, missiles, jammer, mines and the sweeping beam). Protection opens once you meet that tower ability.

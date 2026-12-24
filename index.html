@@ -653,7 +653,8 @@ resume:'Pokračovat',pause:'Pozastavit','n.h':'NOVINKY VE VERZI {0}','n.v':'VERZ
 'm.30':'Za strážní lodě zničené už dřív máš <b>{0} {1}</b>. Sestavíš z nich <b>prototypy</b> v Laboratoři.',
 'm.22':'Některá vylepšení v <b>Dílně</b> se teď odemykají natrvalo za krystaly.','m.22b':' Co jsi měl v posledním útoku, zůstává odemčené: {0}.',
 'm.mig':'Vítej ve vesmírné verzi. Za postup ze starší verze dostáváš <b>{0} {1}</b>.',
-news:[{v:'3.0.0',l:[
+news:[{v:'3.0.1',l:['Oprava: když se hra sama aktualizovala, mohla se zbytečně zeptat, který postup nechat. Oba přitom byly stejné. Už se neptá.']},
+{v:'3.0.0',l:[
 'Nová záložka Laboratoř. Otevře se s druhým sektorem. Vybereš výzkum a ten běží ve skutečném čase, i když je hra zavřená.',
 'Další tři výzkumy můžou čekat ve frontě. Víc pracovišť koupíš za krystaly a čekání jde za krystaly zkrátit.',
 'Část výzkumů oslabí to, co umí věž: rakety, miny, rušičku nebo otočný paprsek.',
@@ -919,7 +920,8 @@ resume:'Resume',pause:'Pause','n.h':'WHAT’S NEW IN {0}','n.v':'VERSION {0}',
 'm.30':'For the guard ships you’ve already destroyed you have <b>{0} {1}</b>. Build <b>prototypes</b> from them in the Lab.',
 'm.22':'Some <b>Workshop</b> upgrades now unlock for good with crystals.','m.22b':' What you had in your last attack stays unlocked: {0}.',
 'm.mig':'Welcome to the space version. For your progress in the older version you get <b>{0} {1}</b>.',
-news:[{v:'3.0.0',l:[
+news:[{v:'3.0.1',l:['Fix: when the game updated itself, it could ask for no reason which progress to keep, even though both were the same. It no longer asks.']},
+{v:'3.0.0',l:[
 'A new Lab tab. It opens with the second sector. Pick a research and it runs in real time, even while the game is closed.',
 'Three more researches can wait in a queue. Crystals buy more workplaces and shorten the wait.',
 'Some researches weaken what the tower can do: missiles, mines, the jammer or the sweeping beam.',
@@ -970,7 +972,7 @@ news:[{v:'3.0.0',l:[
 const $=i=>document.getElementById(i);
 const cv=$('cv'),cx=cv.getContext('2d'),field=$('field');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const KP='dobyj-vez-p2',KR='dobyj-vez-r2',KOLD='dobyj-vez-p1',VER='3.0.0';
+const KP='dobyj-vez-p2',KR='dobyj-vez-r2',KOLD='dobyj-vez-p1',VER='3.0.1';
 /* ---------- jazyk: texty jsou ve slovnících TXT v bloku nad hrou ---------- */
 let LG='cs',D=TXT.cs,nf=new Intl.NumberFormat('cs-CZ'),PR=new Intl.PluralRules('cs-CZ');
 const t=(k,...a)=>{let s=D[k];if(s==null)s=TXT.en[k];if(s==null)s=TXT.cs[k];if(s==null)return k;return a.length?String(s).replace(/\{(\d)\}/g,(m,i)=>a[i]):s};
@@ -2537,7 +2539,7 @@ $('x-a').addEventListener('click',()=>{
 // jestli postup v účtu navazuje na ten jeho (pak ho jen převezme), nebo jestli se hrálo na dvou místech zvlášť (pak se hráče zeptá).
 const SB='https://lbjvnwjknpgwywdhwfjx.supabase.co',SBK='sb_publishable_-Seb8UnaM5ClqgQ1YuDrQg_Sd1PCz_O',KA='dobyj-vez-acc',KB='dobyj-vez-bak';
 const canAcc=inTop&&!window.claude&&/^https?:$/.test(location.protocol);
-let AC=null,aSt='',aBusy=0,aFirst=0,aMsg='',delArm=0,delT=0,syncOpen=false,syncR=null,aRef=null,hideAt=0,L0='',ts0=0,aWait=[],awayPend=0,aJust=0;
+let AC=null,aSt='',aBusy=0,aFirst=0,aMsg='',delArm=0,delT=0,syncOpen=false,syncR=null,aRef=null,hideAt=0,L0='',L0o='',ts0=0,aWait=[],awayPend=0,aJust=0;
 try{AC=JSON.parse(localStorage.getItem(KA)||'null')}catch(e){}
 const aSave=()=>{try{AC?localStorage.setItem(KA,JSON.stringify(AC)):localStorage.removeItem(KA)}catch(e){}};
 const aOn=()=>!!(canAcc&&AC&&AC.rt&&!AC.x);
@@ -2618,10 +2620,15 @@ async function aCheck(L,dep=0){
   const d=R.data||{},rs=d.sid||'',ra=Array.isArray(d.anc)?d.anc:[],ok=Date.parse(R.updated_at)||Date.now();
   if(!d.P||typeof d.P.cr!=='number')return again(rs,ra);
   const pts=[[AC.sid,AC.fp]].concat((AC.tr||[]).map(x=>[x.sid,x.fp])).filter(x=>x[0]);
-  const mark=f=>{AC.sid=rs;AC.anc=ra;AC.fp=f;AC.ok=ok;AC.tr=[];aSave()};
+  // Dokud účet stojí na našem posledním potvrzeném uložení (k), naše další uložení (AC.tr) může být ještě na cestě,
+  // třeba z odchodu ze stránky těsně před novým načtením. Kdyby ho hra zapomněla, zeptala by se pak na dva postupy.
+  const mark=(f,k)=>{AC.sid=rs;AC.anc=ra;AC.fp=f;AC.ok=ok;if(!k)AC.tr=[];aSave()};
   let m=pts.find(x=>x[0]===rs);
-  if(m){mark(m[1]);return L===m[1]?'same':again(rs,ra)}
-  if(fpOf(d.P,d.S)===L){mark(L);return 'same'}
+  if(m){mark(m[1],rs===AC.sid);return L===m[1]?'same':again(rs,ra)}
+  const f=fpOf(d.P,d.S);
+  if(f===L){mark(L);return 'same'}
+  // Po spuštění: v účtu je přesně to, z čeho tohle zařízení vyšlo, klidně uložené starší verzí bez jader. Není se na co ptát.
+  if(!aFirst&&(f===L0||f===L0o))return again(rs,ra);
   m=null;for(const x of ra){m=pts.find(y=>y[0]===x);if(m)break}  // nejnovější vlastní uložení, na které účet navazuje
   if(m&&m[1]===L||fresh())return aTake(R);  // navazuje na nás a nic nového nemáme, nebo tu nic podstatného není
   if(freshP(d.P))return await aPush(rs,ra,0,1)?'up':dep<2?aCheck(null,dep+1):'busy';  // v účtu není nic podstatného
@@ -2810,7 +2817,7 @@ function frame(ts){
 }
 function start(d){
   const ls=loadLS(),p=(d&&d.P)||ls.p,r=(d&&d.S)||ls.r;
-  L0=fpOf(p,r);ts0=(p&&p.ts)||0;
+  L0=fpOf(p,r);L0o=fpOf(Object.assign({},p,{co:0,px:[]}),r);ts0=(p&&p.ts)||0;
   if(p&&typeof p.cr==='number')P=Object.assign({},P,p,{lv:Object.assign({},p.lv),un:Object.assign({},p.un),bs:Object.assign({},p.bs)});
   setLang(P.lang||(P.help?'cs':pickLang()));
   aHash();
