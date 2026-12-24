@@ -2,6 +2,18 @@
 
 Czech version with older releases: [CHANGELOG.md](CHANGELOG.md).
 
+## 3.0.0 — 24 Dec 2026
+
+- **The Lab.** A new tab that opens with the second sector. Pick a research, pay for it with crystals and it runs in real time, even while the game is closed. Once it finishes, it stays for good. There are fourteen: stronger weapons and hulls, more crystals, more hours counted while the game is closed, and protection against what the tower can do (shockwave, shield, missiles, jammer, mines and the sweeping beam). Protection opens once you meet that tower ability.
+- **Queue and workplaces.** One research runs at a time and three more can wait in a queue. Crystals buy a second and a third workplace. You can finish a running research at once for crystals, or cancel it and get back what it cost. The time left is shown right on the tab.
+- **Autopilot.** A research with four levels. The Workshop then shops on its own, always the cheapest upgrade: first only Attack, then Defense and Economy too. The last level also starts the next attack, 10 seconds after the previous one ends. A tap stops it, and Options turn it off completely.
+- **Prototypes.** Six rare pieces of equipment that change the fight: Mining probe, Phase shield, Twin shipyard, Second magazine, Time loop and Command ship. Each has five levels. Two can be on at once, three from sector 6.
+- **Cores.** You build prototypes from them. You get them for destroyed guard ships, more in higher sectors. Guard ships destroyed earlier count right away.
+- **Difficulty.** From the third sector on the tower is a bit tougher, and the Lab more than makes up for it. In simulation sector 10 opens after about 20 to 40 attacks with the Lab; in 2.9 it took around 45. Without the Lab it takes 60 to 75.
+- The Overview, statistics and the window after an attack all include the Lab. The window reminds you when the Lab has a free place.
+- Phone held sideways: the battle is on the left and the menu on the right. Before, the bottom of the screen didn’t fit.
+- Research, cores and prototypes are saved to your account and backups like the rest of your progress.
+
 ## 2.9.0 — 24 Dec 2026
 
 - **Flight down the tower.** At the start of an attack the camera dives from high up along the tower to floor 1 and blends into the view you play in. On the way it passes floor numbers, guard ships and your record. It takes about two seconds. Skip it with a tap or a key, or turn it off in Options under Game (Flight down the tower). It doesn’t play if animations are turned off on your device.

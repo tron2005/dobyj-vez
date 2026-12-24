@@ -27,6 +27,9 @@ Všechny texty jsou ve slovnících `TXT` na začátku `index.html` (blok nad k�
 - Na začátku útoku **kamera sjede podél věže** z výšky dolů, v novém sektoru je průlet delší. Přeskočíte ho klepnutím, vypnout jde ve Volbách.
 - **Přehled** (Volby → Přehled) ukazuje, kam až to jde: sektory, milníky, trofeje, nejvyšší úrovně výbavy a co věž umí od kterého patra. Věž sama poslední patro nemá.
 - Záložka **Základna** se ozve, když máte krystaly na něco nového.
+- **Laboratoř** se otevře s druhým sektorem. Výzkumy platíte krystaly a běží ve skutečném čase, i když je hra zavřená. Na začátku běží jeden naráz a tři můžou čekat ve frontě, další dvě pracoviště se dají koupit.
+- **Prototypy** (Laboratoř → Prototypy) jsou vzácné kusy výbavy, které změní boj. Sestavíte je z **jader** ze zničených strážních lodí. Zapnuté můžou být dva, od šestého sektoru tři.
+- Výzkum **Autopilot** naučí Dílnu nakupovat sama a nakonec začne i další útok.
 - **Milníky** (10., 25., 50. patro a dál) dají jednou hodně krystalů.
 - **Trofeje:** v každém sektoru šest, za strážní lodě a milníky. Každá dává trvalý bonus. Sbírka i milníky jsou na Základně v části Trofeje.
 - **Zrychlení hry** (až 5×) si odemknete za krystaly na Základně v části Vylepšení. Rychlost se přepíná tlačítkem vpravo nahoře.
@@ -34,7 +37,7 @@ Všechny texty jsou ve slovnících `TXT` na začátku `index.html` (blok nad k�
 - V **Dílně** jde kupovat po jedné úrovni, po deseti nebo kolik stačí kredity (tlačítko „kupovat“ vedle částí dílny).
 - Verzi hry, novinky a jazyk najdete ve Volbách nahoře.
 - V **Dílně** jsou od začátku jen základní vylepšení, ostatní se odemykají natrvalo za krystaly. Nejvyšší úroveň vylepšení zvedne Pokročilá dílna na Základně.
-- Když hru zavřete, flotila dál sbírá kredity a krystaly, nejvýš za 8 hodin.
+- Když hru zavřete, flotila dál sbírá kredity a krystaly, nejvýš za 8 hodin (výzkum Dlouhé hlídky to prodlouží až na 16).
 - Ve **Volbách** si vyberete vzhled (bílý vektor, zelený monitor, jantarový monitor, osmibitové barvy) a zapnete nebo vypnete zvuk, vibrace, efekt starého monitoru a volbu Nechat displej zapnutý (displej pak během útoku sám nezhasne).
 
 ## Instalace na telefon
@@ -78,9 +81,16 @@ Bez přihlášení se postup ukládá jen v tom zařízení a prohlížeči, kde
 - `HPL` a `DML`: jak věži roste život a síla střel s každým patrem.
 - `TRAITS`: na kterém patře se věž naučí novou schopnost. Do 32. patra to jsou schopnosti důležité pro postup sektory, další (37., 43., 54., 66., 84., 97.) jsou pro lov milníků v nižších sektorech.
 - `beamStep` a `mineStep`: otočný paprsek a miny. Síla dvou strážních lodí je ve `spawnGuard`.
+- `RS` a `XP`: výzkumy v laboratoři (cena, délka, nejvyšší úroveň) a prototypy. Účinky jsou zvlášť, hlavně v `dmgMul`, `hpMul`, `rateMul`, `hitTower`, `hitGuard`, `beamStep`, `mineStep` a `timeLoop`. Při změně procent je potřeba upravit obojí.
 - `tireAt`: po kolika sekundách na jednom patře se posádky unaví. Díky tomu každý útok skončí.
 
-Podle simulace z prosince 2026 otevře zkušený hráč sektor 2 zhruba po 5 útocích a sektor 10 po 45. Kdo nakupuje náhodně, otevře sektor 2 zhruba po 8 až 13 útocích.
+Podle simulace z prosince 2026 se sektor 2 otevře zhruba po 4 až 13 útocích. Sektor 10 otevře hráč, který používá laboratoř, zhruba po 20 až 40 útocích, bez laboratoře po 60 až 75.
+
+## Laboratoř a prototypy
+
+- `P.lv['l_…']` je zaplacená úroveň výzkumu, `P.lb` pracoviště a běžící i čekající výzkumy s časem začátku a konce. Úroveň se zaplatí hned, ale platí až po čase konce.
+- Jestli je výzkum hotový, pozná hra jen podle hodin (`labCalc`). Díky tomu běží i se zavřenou hrou, server k tomu není potřeba a dvě zařízení se stejným účtem se nerozejdou.
+- `P.co` jsou jádra, `P.lv['x_…']` úrovně prototypů a `P.px` seznam zapnutých.
 
 ## Průlet podél věže
 

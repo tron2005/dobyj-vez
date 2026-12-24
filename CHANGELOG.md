@@ -2,6 +2,18 @@
 
 Anglicky: [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## 3.0.0 — 24. 12. 2026
+
+- **Laboratoř.** Nová záložka, která se otevře s druhým sektorem. Vybereš výzkum, zaplatíš ho krystaly a on běží ve skutečném čase, i když je hra zavřená. Když doběhne, platí napořád. Výzkumů je čtrnáct: silnější zbraně a trupy, víc krystalů, víc započítaných hodin, když je hra zavřená, i ochrana proti tomu, co umí věž (rázová vlna, štít, rakety, rušička, miny a otočný paprsek). Ochrana se otevře, až na danou schopnost věže narazíš.
+- **Fronta a pracoviště.** Najednou běží jeden výzkum a další tři můžou čekat ve frontě. Druhé a třetí pracoviště koupíš za krystaly. Běžící výzkum jde za krystaly dokončit hned, nebo zrušit, a co stál, dostaneš zpátky. Kolik času zbývá, je vidět přímo na záložce.
+- **Autopilot.** Výzkum se čtyřmi úrovněmi. Dílna díky němu nakupuje sama, vždycky to nejlevnější: nejdřív jen Útok, pak i Odolnost a Hospodaření. Poslední úroveň začne i další útok, 10 sekund po konci toho minulého. Klepnutím to zastavíš, úplně vypneš ve Volbách.
+- **Prototypy.** Šest vzácných kusů výbavy, které změní boj: Těžební sonda, Fázový štít, Dvojitá loděnice, Druhý zásobník, Časová smyčka a Velitelská loď. Každý má pět úrovní. Zapnuté můžou být najednou dva, od šestého sektoru tři.
+- **Jádra.** Sestavíš z nich prototypy. Dostáváš je za zničené strážní lodě, ve vyšším sektoru víc. Za strážní lodě zničené už dřív máš jádra hned.
+- **Obtížnost.** Od třetího sektoru je věž o něco silnější, laboratoř to víc než vyrovná. Podle simulace se s ní sektor 10 otevře zhruba po 20 až 40 útocích, ve verzi 2.9 to bylo kolem 45. Bez laboratoře je to 60 až 75 útoků.
+- Přehled, statistiky i okno po útoku počítají s laboratoří. Okno po útoku připomene, že je v ní volné místo.
+- Telefon na šířku: boj je vlevo a nabídka vpravo. Dřív se spodek obrazovky nevešel.
+- Výzkumy, jádra i prototypy se ukládají do účtu a do záloh jako zbytek postupu.
+
 ## 2.9.0 — 24. 12. 2026
 
 - **Průlet podél věže.** Na začátku útoku kamera sjede z výšky podél věže až k 1. patru a plynule přejde do pohledu, ve kterém se hraje. Cestou míjí čísla pater, strážní lodě a tvůj rekord. Trvá asi dvě vteřiny. Přeskočíš ho klepnutím nebo klávesou, vypneš ve Volbách v části Hra (Průlet podél věže). Kdo má v zařízení vypnuté animace, tomu se neukáže.

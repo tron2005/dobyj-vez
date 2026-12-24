@@ -46,17 +46,18 @@ Domluveno 24. 12. 2026 po kontrole celé hry. Důvod: útok s pár vylepšeními
 - Nové schopnosti věže i po 30. patře: 37., 43., 54., 66., 84. a 97. patro.
 - Každý sektor má jinak tvarovanou věž.
 
-## 3.0 – Laboratoř
+## 3.0 – Laboratoř (hotovo ve verzi 3.0.0)
 
 - Otevře se s druhým sektorem. Výzkum běží ve skutečném čase, i když je hra zavřená. Hra si uloží, kdy skončí, server k tomu není potřeba.
-- Na začátku jeden výzkum naráz, další místa později. Čekání jde zkrátit za krystaly.
-- Patří sem i prototypy (viz níž).
+- Na začátku běží jeden výzkum a tři čekají ve frontě, druhé a třetí pracoviště se dá koupit. Čekání jde zkrátit za krystaly.
+- Čtrnáct výzkumů: flotila, ochrana proti schopnostem věže a zázemí včetně Autopilota, který nakupuje v Dílně a začne i další útok.
+- Sektory od třetího výš jsou o něco těžší, aby laboratoř měla smysl a hra nebyla moc krátká.
 
-## Prototypy (součást 3.0)
+## Prototypy (hotovo ve verzi 3.0.0)
 
-- Několik velmi drahých kusů výbavy, které změní hru (velitelská loď, dvojitá loděnice, fázový štít, těžební sonda…).
-- Zapnuté můžou být jen dva nebo tři naráz.
-- Možná vlastní vzácná měna – jádra ze strážních lodí.
+- Šest drahých kusů výbavy, které změní hru: Těžební sonda, Fázový štít, Dvojitá loděnice, Druhý zásobník, Časová smyčka a Velitelská loď.
+- Zapnuté můžou být dva, od šestého sektoru tři.
+- Vlastní vzácná měna: jádra ze strážních lodí. Loď dá tolik jader, kolikátý je sektor.
 
 ## Účet a přenos postupu podle hráče (hotovo ve verzi 2.6.0)
 
