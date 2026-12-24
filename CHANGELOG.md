@@ -2,6 +2,11 @@
 
 Anglicky: [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## 2.7.1 — 24. 12. 2026
+
+- **Displej během útoku sám nezhasne.** Vypnout to jde ve Volbách v části Hra, řádek Nechat displej zapnutý. Při pauze, v otevřeném okně a po konci útoku displej zhasíná jako jindy, ať se zbytečně nevybíjí baterie.
+- Volba se ukáže jen v prohlížeči, který to umí.
+
 ## 2.7.0 — 24. 12. 2026
 
 - **Zálohy postupu.** Ve Volbách v části Účet je nové okno Zálohy postupu. Nahoře ukáže, co máš teď, a pod tím starší verze postupu: zálohu v tomhle zařízení a zálohy v účtu. U každé je čas uložení, rekord a krystaly.

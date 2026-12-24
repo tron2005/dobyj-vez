@@ -496,7 +496,8 @@ unlock:'Odemknout','s.join':'Tyto lodě se pak přidají do flotily.','s.rkt':'D
 'l.fast':'Rychlejší nabíjení','l.fastd':'Superzbraň je dřív zase nabitá.',
 'o.ver':'Verze hry {0}','o.vn':'Co přinesla poslední verze.','o.new':'Novinky','o.look':'VZHLED','o.crt':'Efekt starého monitoru',
 'o.crtd':'Záře, řádky a dosvit obrazu. Na pomalejším telefonu ho vypněte.','o.game':'HRA','o.auto':'Superzbraně samy',
-'o.autod':'Nabitá superzbraň vystřelí sama. Klepnutím ji spustíš i tak.','o.sec':'Sektor dalšího útoku','o.quit':'Ukončit útok',
+'o.autod':'Nabitá superzbraň vystřelí sama. Klepnutím ji spustíš i tak.',
+'o.wake':'Nechat displej zapnutý','o.waked':'Během útoku displej sám nezhasne. Při pauze a po konci útoku zhasíná jako jindy.','o.sec':'Sektor dalšího útoku','o.quit':'Ukončit útok',
 'o.quitd':'Flotila ustoupí a začne znovu od 1. patra. Krystaly zůstanou.','o.sound':'ZVUK','o.snd':'Zvuk','o.sndd':'Osmibitové zvuky střelby a výbuchů.',
 'o.vib':'Vibrace','o.vibd':'Telefon zavibruje při dobytí patra.','o.more':'DALŠÍ','o.how':'Jak se hraje','o.howd':'Krátký návod ke hře.','o.open':'Otevřít',
 'o.ins':'Hra na plochu','o.insd':'Otevírá se jako aplikace a funguje i bez internetu.','o.add':'Přidat','o.dev':'TESTOVACÍ REŽIM','o.exp':'Kód postupu',
@@ -519,7 +520,10 @@ resume:'Pokračovat',pause:'Pozastavit','n.h':'NOVINKY VE VERZI {0}','n.v':'VERZ
 'm.tr':'Za patra, která už máš, dostáváš <b>{0} {1}</b>. Najdeš je na Základně.',
 'm.22':'Některá vylepšení v <b>Dílně</b> se teď odemykají natrvalo za krystaly.','m.22b':' Co jsi měl v posledním útoku, zůstává odemčené: {0}.',
 'm.mig':'Vítej ve vesmírné verzi. Za postup ze starší verze dostáváš <b>{0} {1}</b>.',
-news:[{v:'2.7.0',l:[
+news:[{v:'2.7.1',l:[
+'Displej během útoku sám nezhasne. Vypneš to ve Volbách v části Hra, řádek Nechat displej zapnutý.',
+'Při pauze a po konci útoku displej zhasíná jako jindy, ať se zbytečně nevybíjí baterie.'
+]},{v:'2.7.0',l:[
 'Ve Volbách v části Účet přibylo okno Zálohy postupu. Když se postup omylem přepíše, vrátíš si starší verzi.',
 'Hra zálohuje sama: v účtu zhruba každých 6 hodin a vždy před přepsáním postupu, v zařízení vždy, když převezme postup z účtu. Při vrácení zálohy se současný postup taky uloží jako záloha.'
 ]},{v:'2.6.1',l:[
@@ -686,7 +690,8 @@ unlock:'Unlock','s.join':'These ships then join the fleet.','s.rkt':'Missile typ
 'l.fast':'Faster charging','l.fastd':'The superweapon is ready again sooner.',
 'o.ver':'Game version {0}','o.vn':'What the latest version brought.','o.new':'What’s new','o.look':'LOOK','o.crt':'Old monitor effect',
 'o.crtd':'Glow, scanlines and afterglow. Turn it off on a slower phone.','o.game':'GAME','o.auto':'Auto superweapons',
-'o.autod':'A charged superweapon fires on its own. You can still tap it to fire.','o.sec':'Next attack sector','o.quit':'End attack',
+'o.autod':'A charged superweapon fires on its own. You can still tap it to fire.',
+'o.wake':'Keep the screen on','o.waked':'The screen stays on during an attack. While paused and after the attack it turns off as usual.','o.sec':'Next attack sector','o.quit':'End attack',
 'o.quitd':'The fleet retreats and starts again from floor 1. Crystals stay.','o.sound':'SOUND','o.snd':'Sound','o.sndd':'8-bit sounds of shots and explosions.',
 'o.vib':'Vibration','o.vibd':'The phone vibrates when a floor is taken.','o.more':'MORE','o.how':'How to play','o.howd':'A short guide to the game.','o.open':'Open',
 'o.ins':'Install the game','o.insd':'Opens like an app and works offline too.','o.add':'Add','o.dev':'TEST MODE','o.exp':'Progress code',
@@ -709,7 +714,10 @@ resume:'Resume',pause:'Pause','n.h':'WHAT’S NEW IN {0}','n.v':'VERSION {0}',
 'm.tr':'For floors you already have you get <b>{0} {1}</b>. You’ll find them at the Base.',
 'm.22':'Some <b>Workshop</b> upgrades now unlock for good with crystals.','m.22b':' What you had in your last attack stays unlocked: {0}.',
 'm.mig':'Welcome to the space version. For your progress in the older version you get <b>{0} {1}</b>.',
-news:[{v:'2.7.0',l:[
+news:[{v:'2.7.1',l:[
+'The screen now stays on during an attack. You can turn this off in Options under Game, in the row Keep the screen on.',
+'While paused and after the attack the screen turns off as usual, so the battery isn’t drained for nothing.'
+]},{v:'2.7.0',l:[
 'Options now have a Progress backups window in the Account section. If your progress gets replaced by mistake, you can bring back an older version.',
 'The game backs up by itself: in your account about every 6 hours and always before your progress there is replaced, on this device whenever it loads progress from your account. When you restore a backup, your current progress is kept as a backup too.'
 ]},{v:'2.6.1',l:[
@@ -736,7 +744,7 @@ news:[{v:'2.7.0',l:[
 const $=i=>document.getElementById(i);
 const cv=$('cv'),cx=cv.getContext('2d'),field=$('field');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const KP='dobyj-vez-p2',KR='dobyj-vez-r2',KOLD='dobyj-vez-p1',VER='2.7.0';
+const KP='dobyj-vez-p2',KR='dobyj-vez-r2',KOLD='dobyj-vez-p1',VER='2.7.1';
 /* ---------- jazyk: texty jsou ve slovnících TXT v bloku nad hrou ---------- */
 let LG='cs',D=TXT.cs,nf=new Intl.NumberFormat('cs-CZ'),PR=new Intl.PluralRules('cs-CZ');
 const t=(k,...a)=>{let s=D[k];if(s==null)s=TXT.en[k];if(s==null)s=TXT.cs[k];if(s==null)return k;return a.length?String(s).replace(/\{(\d)\}/g,(m,i)=>a[i]):s};
@@ -1021,6 +1029,19 @@ function snd(k){
 }
 const vib=p=>{if(P.vib===0||!navigator.vibrate)return;try{navigator.vibrate(p)}catch(e){}};
 addEventListener('pointerdown',audioOn,true);addEventListener('keydown',audioOn,true);
+
+/* ---------- zapnutý displej ---------- */
+// Dokud běží útok, displej sám nezhasne. Při pauze, v oknech a po konci útoku ho hra pustí, na pozadí to udělá prohlížeč sám.
+const canWake=!!(navigator.wakeLock&&navigator.wakeLock.request);
+let wl=null,wlBusy=0,wlAt=0;
+function wake(on){
+  if(on&&P.wake!==0){
+    if(!canWake||wl||wlBusy||tNow<wlAt)return;
+    wlBusy=1;
+    navigator.wakeLock.request('screen').then(l=>{wl=l;l.addEventListener('release',()=>{if(wl===l)wl=null})},()=>{wlAt=tNow+5}).then(()=>{wlBusy=0});
+  }else if(wl){const l=wl;wl=null;l.release().catch(()=>{})}
+}
+addEventListener('click',()=>{wlAt=0},true); // Safari dovolí první žádost jen po klepnutí
 
 /* ---------- stav kreslení ---------- */
 let parts=[],texts=[],sh=[],ar=[],bms=[],rings=[],stars=[],met=null,shake=0,flash=0,tNow=0;
@@ -1530,7 +1551,7 @@ function buildList(){
      +(canAcc?'<div id="acc">'+accHtml()+'</div>':'')
      +'<h3>'+t('o.look')+'</h3><div class="skins">'+Object.keys(SK).map(k=>'<button class="skin" data-skin="'+k+'" aria-pressed="'+(P.skin===k)+'">'+swatch(k)+'<span>'+SK[k].n+'</span></button>').join('')+'</div>'
      +opt('o-crt',t('o.crt'),t('o.crtd'))
-     +'<h3>'+t('o.game')+'</h3>'+opt('o-auto',t('o.auto'),t('o.autod'))
+     +'<h3>'+t('o.game')+'</h3>'+opt('o-auto',t('o.auto'),t('o.autod'))+(canWake?opt('o-wake',t('o.wake'),t('o.waked')):'')
      +'<div class="opt"><span><b>'+t('o.sec')+'</b><small id="o-sn"></small></span><span class="secs" id="o-sec"></span></div>'
      +opt('o-quit',t('o.quit'),t('o.quitd'))
      +'<h3>'+t('o.sound')+'</h3>'+opt('o-snd',t('o.snd'),t('o.sndd'))+(navigator.vibrate?opt('o-vib',t('o.vib'),t('o.vibd')):'')
@@ -1553,7 +1574,7 @@ function secNote(){
     +(S&&!S.over&&S.s!==s?t('sn.next'):'');
 }
 function opts(){
-  tg('o-crt',!!P.crt);tg('o-auto',!!P.auto);tg('o-snd',P.snd!==0);tg('o-vib',P.vib!==0);
+  tg('o-crt',!!P.crt);tg('o-auto',!!P.auto);tg('o-wake',P.wake!==0);tg('o-snd',P.snd!==0);tg('o-vib',P.vib!==0);
   const q=$('o-quit');if(q){q.textContent=quitArm?t('o.really'):t('o.end');q.setAttribute('aria-pressed',!!quitArm);q.disabled=!!(S&&S.over)}
   const o=$('o-sec');if(o){o.innerHTML=secBtns();$('o-sn').textContent=secNote()}
   const r=$('o-insrow');if(r)r.hidden=!canIns();
@@ -1656,6 +1677,7 @@ $('list').addEventListener('click',e=>{
   if((b=t.closest('#o-sec button'))){P.sec=+b.dataset.s;opts();saveP();return}
   if(t.closest('#o-crt')){P.crt=P.crt?0:1;applySkin();opts();saveP();return}
   if(t.closest('#o-auto')){P.auto=P.auto?0:1;opts();saveP();return}
+  if(t.closest('#o-wake')){P.wake=P.wake===0?1:0;opts();saveP();return}
   if(t.closest('#o-quit')){if(S.over)return;clearTimeout(quitT);if(quitArm){endRun()}else{quitArm=1;opts();quitT=setTimeout(()=>{quitArm=0;opts()},3000)}return}
   if((b=t.closest('[data-bulk]'))){P.bulk=+b.dataset.bulk;document.querySelectorAll('[data-bulk]').forEach(x=>x.setAttribute('aria-pressed',x===b));refresh();saveP();return}
   if(t.closest('#howto')){showHelp();return}
@@ -1934,7 +1956,7 @@ $('h-acc').addEventListener('click',aIn);
 // Zálohy v účtu (save_backups) dělá databáze sama. Prázdné a se současným postupem shodné zálohy se neukazují.
 let bkOpen=false,bkRows=null,bkErr=0,bkMsg='',bkArm='',bkT=0,bkMap={};
 // Při vrácení zálohy zůstane ze současného postupu: vzhled, zvuk, vibrace, ovládání, jazyk, denní zásoby a přečtené novinky.
-const BKEEP=['skin','crt','snd','vib','auto','bulk','lang','dz','nv'];
+const BKEEP=['skin','crt','snd','vib','auto','wake','bulk','lang','dz','nv'];
 const bkOk=d=>!!(d&&d.P&&typeof d.P.cr==='number'&&!freshP(d.P));
 const bkLoc=()=>{try{return JSON.parse(localStorage.getItem(KB)||'null')}catch(e){return null}};
 // Klíč postupu pro porovnání záloh: jen to, co hráč pozná (bez statistik a rozehraného útoku).
@@ -2016,6 +2038,7 @@ addEventListener('pagehide',()=>{saveRun();saveP();aHide()});
 function frame(ts){
   const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;tNow=ts/1000;
   const run=!paused&&!helpOpen&&!awayOpen&&!infoOpen&&!dailyOpen&&!syncOpen&&!bkOpen&&!S.over;
+  wake(run);
   if(run){P.st.time+=dt;let t=dt*speed;while(t>1e-6&&!S.over){const s=Math.min(t,1/45);step(s);t-=s}}
   if(!paused)fx(dt*speed);
   draw(tNow);

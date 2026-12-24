@@ -2,6 +2,11 @@
 
 Czech version with older releases: [CHANGELOG.md](CHANGELOG.md).
 
+## 2.7.1 — 24 Dec 2026
+
+- **The screen stays on during an attack.** You can turn this off in Options under Game, in the row Keep the screen on. While paused, with a window open and after the attack, the screen turns off as usual, so the battery isn’t drained for nothing.
+- The option only shows in browsers that support it.
+
 ## 2.7.0 — 24 Dec 2026
 
 - **Progress backups.** Options has a new Progress backups window in the Account section. It shows your progress now at the top and older versions below: the backup on this device and the backups in your account, each with when it was saved, your record and your crystals.
