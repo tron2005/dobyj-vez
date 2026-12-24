@@ -15,6 +15,9 @@ Hra běží v prohlížeči a dá se přidat na plochu telefonu jako aplikace (P
 - Po dobytí 25. patra se otevře další **sektor**: silnější věž, víc kreditů a krystalů. Sektorů je deset.
 - **Milníky** (10., 25., 50. patro a dál) dají jednou hodně krystalů.
 - **Trofeje:** v každém sektoru šest, za strážní lodě a milníky. Každá dává trvalý bonus. Sbírka i milníky jsou na Základně v části Trofeje.
+- **Zrychlení hry** (až 5×) si odemknete za krystaly na Základně v části Vylepšení. Rychlost se přepíná tlačítkem vpravo nahoře.
+- **Denní zásoby:** každý den, kdy hru otevřete, dostanete krystaly. Sedmý den nejvíc. Vynechaný den nevadí.
+- V **Dílně** jde kupovat po jedné úrovni, po deseti nebo kolik stačí kredity (Max).
 - Verzi hry a novinky najdete ve Volbách nahoře.
 - V **Dílně** jsou od začátku jen základní vylepšení, ostatní se odemykají natrvalo za krystaly. Nejvyšší úroveň vylepšení zvedne Pokročilá dílna na Základně.
 - Když hru zavřete, flotila dál sbírá kredity a krystaly, nejvýš za 8 hodin.

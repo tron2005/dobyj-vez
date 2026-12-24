@@ -19,7 +19,11 @@ Domluveno 23. 12. 2026. Inspirace žánrem idle tower defense, ale vlastní jmé
 - Každá dává malý trvalý bonus (poškození, krystaly, morálka, kredity…).
 - Sbírka trofejí, kde jsou vidět i ty, které ještě chybí.
 
-## 2.4 – Prototypy
+## 2.4 – Zrychlení, denní zásoby, hromadný nákup (hotovo ve verzi 2.4.0)
+
+- Zrychlení hry za krystaly (až 5×), denní zásoby krystalů na sedm dní, nákup v dílně po jedné, po deseti nebo Max.
+
+## 2.5 – Prototypy
 
 - Několik velmi drahých kusů výbavy, které změní hru (velitelská loď, dvojitá loděnice, fázový štít, těžební sonda…).
 - Zapnuté můžou být jen dva nebo tři naráz.

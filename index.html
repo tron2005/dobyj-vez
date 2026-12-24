@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dobyj věž</title>
-<meta name="claude:search" content="Dobyj věž je obrácená idle tower defense ve vesmíru v retro vektorovém stylu: místo obrany věže na ni posíláš vlastní flotilu. Stíhačky, drony, fregaty, bombardéry, raketové křižníky a mateřské lodě krouží kolem věže a střílí. Každá loď má svá čísla (útok, odolnost, rychlost, dosah, nabíjení) a vlastní vylepšení, křižníky střílí tříštivé, naváděné nebo rušivé rakety. Za kredity vylepšuješ flotilu v dílně (útok, odolnost, hospodaření), za krystaly kupuješ nové lodě, superzbraně a trvalá vylepšení. Každé desáté patro hlídá strážní loď, za milníky (10., 25., 50. patro a dál) jsou krystaly, po 25. patru se otevře další sektor (celkem deset). Za strážní lodě a milníky jsou trofeje s trvalými bonusy. Méně běžná vylepšení dílny se odemykají za krystaly, flotila vydělává i při zavřené hře. Ve Volbách jsou statistiky útoku i celé hry. Vzhledy: bílý vektor, zelený a jantarový monitor, osmibitové barvy.">
+<meta name="claude:search" content="Dobyj věž je obrácená idle tower defense ve vesmíru v retro vektorovém stylu: místo obrany věže na ni posíláš vlastní flotilu. Stíhačky, drony, fregaty, bombardéry, raketové křižníky a mateřské lodě krouží kolem věže a střílí. Každá loď má svá čísla (útok, odolnost, rychlost, dosah, nabíjení) a vlastní vylepšení, křižníky střílí tříštivé, naváděné nebo rušivé rakety. Za kredity vylepšuješ flotilu v dílně (útok, odolnost, hospodaření), za krystaly kupuješ nové lodě, superzbraně a trvalá vylepšení. Každé desáté patro hlídá strážní loď, za milníky (10., 25., 50. patro a dál) jsou krystaly, po 25. patru se otevře další sektor (celkem deset). Za strážní lodě a milníky jsou trofeje s trvalými bonusy. Zrychlení hry až na 5× se odemyká za krystaly, každý den čekají denní zásoby krystalů a v dílně jde kupovat po jedné, po deseti nebo naráz kolik stačí kredity. Méně běžná vylepšení dílny se odemykají za krystaly, flotila vydělává i při zavřené hře. Ve Volbách jsou statistiky útoku i celé hry. Vzhledy: bílý vektor, zelený a jantarový monitor, osmibitové barvy.">
 <meta name="theme-color" content="#000000">
 <meta name="description" content="Obrácená tower defense ve vesmíru: vaše flotila dobývá věž patro po patru.">
 <link rel="manifest" href="manifest.webmanifest">
@@ -72,7 +72,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 .over{position:absolute;inset:0;display:flex;padding:14px;background:color-mix(in srgb,var(--bg) 55%,transparent);overflow:auto;z-index:5}
 .over[hidden]{display:none}
 #help{position:fixed;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
-#help .card,#end .card,#info .card{padding-bottom:0}
+#help .card,#end .card,#info .card,#daily .card{padding-bottom:0}
 #i-t p{margin:0 0 10px}
 .stk{position:sticky;bottom:-14px;background:var(--bg);padding:2px 0 30px;margin-top:6px}
 #help .stk{bottom:calc(-1*max(12px,env(safe-area-inset-bottom)));padding-bottom:calc(16px + max(12px,env(safe-area-inset-bottom)))}
@@ -134,6 +134,17 @@ aside{background:var(--bg);height:42%;max-height:400px;display:flex;flex-directi
 .rkt button{flex:1;min-height:42px;font-size:19px;color:var(--dim);border-right:1px solid var(--ln)}
 .rkt button:last-child{border-right:0}
 .rkt button[aria-pressed=true]{background:var(--acc);color:var(--bg)}
+.bulk{display:flex;align-items:center;gap:6px;font-size:19px;color:var(--dim)}
+.bulk button{min-width:58px;min-height:40px;border:1.5px solid var(--ln);font-size:20px;color:var(--dim)}
+.bulk button[aria-pressed=true]{border-color:var(--acc);background:var(--acc);color:var(--bg)}
+.dz{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0 10px}
+.dz span{display:flex;flex-direction:column;align-items:center;gap:2px;border:1.5px solid var(--ln);padding:5px 2px 6px;font-size:21px;line-height:1;color:var(--dim);font-variant-numeric:tabular-nums}
+.dz small{font-size:16px}
+.dz svg{width:16px;height:16px}
+.dz .got{border-style:dashed}
+.dz .now{border-color:var(--cry);color:var(--cry);box-shadow:0 0 10px var(--glow),inset 0 0 6px var(--glow)}
+.dz .d7{grid-column:span 2}
+#speed.lk{color:var(--dim)}
 .rkd{color:var(--dim);font-size:18px;line-height:1.1;margin:-2px 0 0}
 .rkd b{font-weight:400;color:var(--acc)}
 .seg.s4 button{font-size:18px}
@@ -237,6 +248,9 @@ aside{background:var(--bg);height:42%;max-height:400px;display:flex;flex-directi
           <li>Ztracené lodě berou <b>morálku</b>. Když dojde, flotila ustoupí a začne znovu.</li>
           <li><b>Superzbraně</b> vpravo dole vystřelí samy, nebo když na ně klepneš.</li>
           <li>Každé 10. patro hlídá <b>strážní loď</b>. Za <b>milníky</b> (10., 25., 50. patro…) dostaneš hodně krystalů. Po 25. patru se otevře další <b>sektor</b>.</li>
+          <li>Za strážní lodě a milníky dostaneš <b>trofeje</b> s trvalým bonusem.</li>
+          <li>Na Základně si za krystaly odemkneš <b>zrychlení hry</b>. Přepíná se tlačítkem 1× nahoře.</li>
+          <li>Každý den, kdy hru otevřeš, přiletí <b>denní zásoby</b> s krystaly.</li>
           <li>Při zavřené hře flotila sbírá dál, nejvýš 8 hodin.</li>
         </ul>
         <p class="mut">Vzhled obrazovky změníš ve <b>Volbách</b>.</p>
@@ -282,6 +296,15 @@ aside{background:var(--bg);height:42%;max-height:400px;display:flex;flex-directi
         <button class="sec" id="x-z">Zavřít</button>
       </div>
     </div>
+    <div class="over" id="daily" hidden>
+      <div class="card">
+        <h2>DENNÍ ZÁSOBY</h2>
+        <p>Každý den, kdy hru otevřeš, přiletí zásobovací loď s krystaly. Sedmý den veze nejvíc.</p>
+        <div class="dz" id="dz"></div>
+        <p class="mut">Když den vynecháš, nic se neztratí: příště pokračuješ dalším dnem.</p>
+        <div class="stk"><button class="pri" id="dz-go"></button></div>
+      </div>
+    </div>
     <div class="over" id="away" hidden>
       <div class="card">
         <h2>VÍTEJ ZPÁTKY</h2>
@@ -307,7 +330,7 @@ aside{background:var(--bg);height:42%;max-height:400px;display:flex;flex-directi
 const $=i=>document.getElementById(i);
 const cv=$('cv'),cx=cv.getContext('2d'),field=$('field');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const KP='dobyj-vez-p2',KR='dobyj-vez-r2',KOLD='dobyj-vez-p1',VER='2.3.2';
+const KP='dobyj-vez-p2',KR='dobyj-vez-r2',KOLD='dobyj-vez-p1',VER='2.4.0';
 const pl=(n,a,b,c)=>n===1?a:(n>=2&&n<=4?b:c);
 const nf=new Intl.NumberFormat('cs-CZ');
 const dec=(x,d=1)=>String(+x.toFixed(d)).replace('.',',');
@@ -379,7 +402,12 @@ const towerRate=f=>Math.max(.3,.982**(f-1));
 const towerRng=f=>190+Math.min(60,f*3);
 const guns=f=>f>=20?3:f>=3?2:1;
 
-const NEWS=[{v:'2.3.2',l:[
+const NEWS=[{v:'2.4.0',l:[
+  'Zrychlení hry si teď vyděláš: na Základně v části Vylepšení je Zrychlení času. Každá úroveň přidá rychlost, až na 5×.',
+  'Denní zásoby: každý den, kdy hru otevřeš, dostaneš krystaly. Sedmý den nejvíc.',
+  'V Dílně můžeš kupovat po jedné, po deseti úrovních nebo kolik máš na to kreditů (Max).',
+  'Drobné opravy: kód postupu je kratší, strážní loď ukáže, že chrání věž, návod zmiňuje trofeje.'
+]},{v:'2.3.2',l:[
   'Upřesnění k nové ikoně: telefon si ji stáhne sám, obvykle během dne či dvou, když se nabíjí na Wi-Fi a hra zrovna neběží.'
 ]},{v:'2.3.1',l:[
   'Nová ikona aplikace: flotila útočí na vesmírnou citadelu. Telefon ji vymění sám, nejpozději do jednoho dne. Možná se zeptá, jestli novou ikonu přijmout.'
@@ -390,7 +418,7 @@ const NEWS=[{v:'2.3.2',l:[
   'Ve Volbách je nahoře verze hry a tlačítko Novinky.'
 ]}];
 const ST0=()=>({dmg:0,ln:0,lost:0,guards:0,sw:0,gold:0,cr:0,time:0,runs:0,floors:0});
-let P={cr:0,crf:0,best:0,bs:{},lv:{},un:{},ms:{},tr:{},help:0,skin:'vektor',crt:1,auto:1,sec:1,rkt:'trist',st:ST0()};
+let P={cr:0,crf:0,best:0,bs:{},lv:{},un:{},ms:{},tr:{},dz:{d:'',n:0},bulk:1,spd:1,help:0,skin:'vektor',crt:1,auto:1,sec:1,rkt:'trist',st:ST0()};
 let S=null;
 const lv=id=>S.r[id]||0,pv=id=>P.lv[id]||0;
 const secMax=()=>{let m=1;while(m<SECN&&(P.bs[m]||0)>=25)m++;return m};
@@ -411,6 +439,11 @@ const crMul=(a=pv('p_mapa'))=>1+.15*a;
 const startGold=(a=pv('p_pokl'))=>30+40*a;
 const offMul=(a=pv('p_off'))=>1+.2*a;
 const disc=(a=pv('p_dilna'))=>1-.03*a;
+const spdMax=()=>1+pv('p_cas');
+const crPerH=()=>{let bb=0;for(let k=1;k<=SECN;k++)bb=Math.max(bb,(P.bs[k]||0)*secCr(k));return Math.max(1,bb)*1.5*crMul()*(1+TRB.cr/100)};
+const DZ0=[5,8,10,12,15,20,40],DZM=[.5,.75,1,1.25,1.5,2,4];
+const dzAmt=k=>Math.max(DZ0[k],Math.round(crPerH()*DZM[k]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const pct=x=>'+'+Math.round((x-1)*100)+' %';
 const sec=x=>dec(x,2)+' s';
 const cost=(o,l,d=1)=>Math.round(o.b*o.g**l*d);
@@ -432,6 +465,7 @@ const RU=[
   {id:'urok',c:'eko',u:20,n:'Úroky',d:'Každých 10 sekund přibude část kreditů, které máš.',b:60,g:1.7,max:10,v:l=>l+' %'}
 ];
 const PU=[
+  {id:'p_cas',n:'Zrychlení času',d:'Hra poběží rychleji. Rychlost přepínáš tlačítkem vpravo nahoře.',b:25,g:3,max:4,v:l=>'nejvýš '+(l+1)+'×'},
   {id:'p_sila',n:'Zbraňový výzkum',d:'Všechny lodě trvale silněji útočí.',b:3,g:1.6,v:l=>pct(1+.1*l)},
   {id:'p_zbroj',n:'Odolné slitiny',d:'Všechny lodě trvale vydrží víc.',b:3,g:1.6,v:l=>pct(1+.1*l)},
   {id:'p_kas',n:'Velká loděnice',d:'Lodě trvale přilétají častěji.',b:5,g:1.7,max:12,v:l=>'po '+sec(spawnInt(0,l))},
@@ -574,7 +608,7 @@ addEventListener('pointerdown',audioOn,true);addEventListener('keydown',audioOn,
 let parts=[],texts=[],sh=[],ar=[],bms=[],rings=[],stars=[],met=null,shake=0,flash=0,tNow=0;
 let W=400,H=600,sc=1,dpr=1,TX=200,CY=260;
 let sv=null,sg=null,bgL=null,b1,b2,b3,g1,g2,g3;
-let speed=1,paused=false,helpOpen=false,awayOpen=false,infoOpen=false,msSec=0,tab='run',lastF='',last=0,saveT=3,hudT=0,migB=0,quitArm=0;
+let speed=1,dailyOpen=false,quitT=0,paused=false,helpOpen=false,awayOpen=false,infoOpen=false,msSec=0,tab='run',lastF='',last=0,saveT=3,hudT=0,migB=0,quitArm=0;
 const sub={run:'utok',base:'lode',opt:'nast'};
 const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 
@@ -637,7 +671,7 @@ function endRun(){S.over=1;P.st.runs++;sh=[];ar=[];bms=[];met=null;quitArm=0;sho
 function spawnGuard(){
   const m=towerHp(S.f,S.s)*.5;
   S.g={x:TX+62,y:CY,ang:0,hp:m,mx:m,dm:towerDmg(S.f,S.s)*1.2,cd:1.5};
-  text(TX,CY+122,'Věž hlídá strážní loď!',C.gold,2.6,21);snd('boss');vib(80);
+  text(TX,CY+122,'Věž hlídá strážní loď!',C.gold,2.6,21);text(TX,CY+143,'Dokud letí, věž dostává slabší zásahy.',C.gold,2.6,19);snd('boss');vib(80);
 }
 function guardDown(){
   const G=S.g,b=5*S.f*goldMul();S.g=null;earn(b);P.st.guards++;
@@ -1053,7 +1087,8 @@ function swatch(k){const s=SK[k];return '<i style="background:'+s.bg+';color:'+(
 function buildList(){
   let h;
   if(tab==='run'){
-    h=seg('run')+'<p class="note">Kredity dostáváš za každý zásah věže. Co koupíš v dílně, platí jen do konce útoku. Zamčená vylepšení odemkneš natrvalo za krystaly.</p>'+RU.filter(o=>o.c===sub.run).map(o=>item(o.id,o.n,o.d)).join('');
+    h=seg('run')+'<p class="note">Kredity dostáváš za každý zásah věže. Co koupíš v dílně, platí jen do konce útoku. Zamčená vylepšení odemkneš natrvalo za krystaly.</p>'
+      +'<div class="bulk" role="group" aria-label="Kolik úrovní kupovat"><span>Kupovat</span>'+[[1,'×1'],[10,'×10'],[0,'Max']].map(([v,n])=>'<button data-bulk="'+v+'" aria-pressed="'+((P.bulk??1)===v)+'">'+n+'</button>').join('')+'</div>'+RU.filter(o=>o.c===sub.run).map(o=>item(o.id,o.n,o.d)).join('');
   }else if(tab==='base'){
     h=seg('base')+'<p class="note">Krystaly dostáváš za každé dobyté patro. Co koupíš na základně, zůstane ti napořád.</p>';
     if(sub.base==='lode')h+='<p class="note">Čísla ukazují sílu lodě i se všemi vylepšeními.</p>'+UL.map(shipCard).join('');
@@ -1105,8 +1140,7 @@ function opts(){
 function away(secs){
   if(!(secs>=60)||!S)return;
   const OFF=8*3600,s=Math.min(secs,OFF),om=offMul();
-  let bb=0;for(let k=1;k<=SECN;k++)bb=Math.max(bb,(P.bs[k]||0)*secCr(k));
-  const cr=Math.floor(Math.max(1,bb)*1.5*crMul()*(1+TRB.cr/100)*om*s/3600);
+  const cr=Math.floor(crPerH()*om*s/3600);
   const gold=S.over?0:Math.floor(S.earned/Math.max(60,S.t)*.25*om*s);
   if(cr<1&&gold<1)return;
   P.cr+=cr;S.gold+=gold;P.st.cr+=cr;P.st.gold+=gold;saveRun();
@@ -1129,7 +1163,8 @@ function refresh(){
       if(o.c!==sub.run)continue;
       const b=$('b-'+o.id);if(!b)continue;const k=!ruOk(o);b.classList.toggle('lk',k);
       if(k){setItem(o.id,'zamčeno','Odemkni natrvalo za krystaly',ICO.cry+o.u,P.cr<o.u,0,P.cr>=o.u);continue}
-      const l=lv(o.id),mx=rMax(o),c=cost(o,l,disc()),a=lvTxt({max:mx,v:o.v},l,c,ICO.coin,S.over?-1:S.gold);
+      const {l,n,c,mx}=ruPlan(o),a=lvTxt({max:mx,v:o.v},l,c,ICO.coin,S.over?-1:S.gold);
+      if(l<mx&&n>1)a[1]=o.v(l)+' → '+o.v(l+n)+' (+'+n+')';
       if(l>=mx&&mx<(o.max||1e9)){a[1]=o.v(l)+' · strop zvedneš na Základně';a[2]='strop'}
       setItem(o.id,...a);
     }
@@ -1154,11 +1189,18 @@ function refresh(){
     const e=$('stv');if(e){const h=statsHtml();if(e.dataset.v!==h){e.innerHTML=h;e.dataset.v=h}}
   }
 }
+function ruPlan(o){
+  const l=lv(o.id),mx=rMax(o),d=disc(),bk=P.bulk??1,want=bk===0?1e9:bk,have=S.over?-1:S.gold;let n=0,c=0;
+  while(n<want&&l+n<mx){const k=cost(o,l+n,d);if(bk===0&&c+k>have)break;c+=k;n++}
+  if(n===0&&l<mx){n=1;c=cost(o,l,d)}
+  return {l,n,c,mx};
+}
 function buy(id){
   let o=RU.find(x=>x.id===id),m,re=0;
   if(o&&!ruOk(o)){if(P.cr<o.u)return;P.cr-=o.u;P.un['r_'+id]=1}
-  else if(o){const l=lv(id),c=cost(o,l,disc());if(S.over||S.gold<c||l>=rMax(o))return;S.gold-=c;S.r[id]=l+1;if(id==='odvaha')S.mor+=20}
-  else if((o=PU.find(x=>x.id===id))){const l=pv(id),c=cost(o,l);if(P.cr<c||(o.max&&l>=o.max))return;P.cr-=c;P.lv[id]=l+1}
+  else if(o){const {l,n,c,mx}=ruPlan(o);if(S.over||!n||S.gold<c||l>=mx)return;S.gold-=c;S.r[id]=l+n;if(id==='odvaha')S.mor+=20*n}
+  else if((o=PU.find(x=>x.id===id))){const l=pv(id),c=cost(o,l);if(P.cr<c||(o.max&&l>=o.max))return;P.cr-=c;P.lv[id]=l+1;
+    if(id==='p_cas'){speed=P.spd=spdMax();setSpd();text(TX,CY-48,'Hra teď jde zrychlit až na '+speed+'×',C.ink,2.5,22)}}
   else if((o=UL.find(x=>x.id===id))){if(!o.c||P.un[id]||P.cr<o.c)return;P.cr-=o.c;P.un[id]=1;re=1}
   else if((m=id.match(/^s_(\w+?)_(a|b)$/))&&UT[m[1]]){const O=SUP(m[1]),l=pv(id),c=cost(O,l);if(P.cr<c||l>=O.max)return;P.cr-=c;P.lv[id]=l+1}
   else if((m=id.match(/^w_(\w+?)_(a|b)$/))){const w=wOf(m[1]),l=pv(id),c=cost(m[2]==='a'?SWA:SWB,l);if(!w||P.cr<c||l>=(m[2]==='a'?w.ma:w.mb))return;P.cr-=c;P.lv[id]=l+1;if(m[2]==='b')S.cd[w.id]=Math.min(S.cd[w.id],swCd(w.id))}
@@ -1193,7 +1235,8 @@ $('list').addEventListener('click',e=>{
   if((b=t.closest('#o-sec button'))){P.sec=+b.dataset.s;opts();saveP();return}
   if(t.closest('#o-crt')){P.crt=P.crt?0:1;applySkin();opts();saveP();return}
   if(t.closest('#o-auto')){P.auto=P.auto?0:1;opts();saveP();return}
-  if(t.closest('#o-quit')){if(S.over)return;if(quitArm){endRun()}else{quitArm=1;opts();setTimeout(()=>{quitArm=0;opts()},3000)}return}
+  if(t.closest('#o-quit')){if(S.over)return;clearTimeout(quitT);if(quitArm){endRun()}else{quitArm=1;opts();quitT=setTimeout(()=>{quitArm=0;opts()},3000)}return}
+  if((b=t.closest('[data-bulk]'))){P.bulk=+b.dataset.bulk;document.querySelectorAll('[data-bulk]').forEach(x=>x.setAttribute('aria-pressed',x===b));refresh();saveP();return}
   if(t.closest('#howto')){showHelp();return}
   if(t.closest('#o-new')){showNews();return}
   if(t.closest('#o-ver')){verTap();return}
@@ -1216,11 +1259,29 @@ $('t-run').addEventListener('click',()=>setTab('run'));
 $('t-base').addEventListener('click',()=>setTab('base'));
 $('t-opt').addEventListener('click',()=>setTab('opt'));
 $('pause').addEventListener('click',()=>setPause(!paused));
-$('speed').addEventListener('click',()=>{speed=speed%3+1;$('speed').textContent=speed+'×'});
-$('h-go').addEventListener('click',()=>{helpOpen=false;$('help').hidden=true;$('h-mig').hidden=true;if(!P.help){P.help=1;saveP()}});
+function setSpd(){const b=$('speed'),m=spdMax();speed=Math.min(m,Math.max(1,speed));b.textContent=speed+'×';b.classList.toggle('lk',m<2);b.setAttribute('aria-label',m<2?'Rychlost hry: zrychlení odemkneš na Základně':'Rychlost hry '+speed+'×, nejvýš '+m+'×')}
+$('speed').addEventListener('click',()=>{
+  const m=spdMax();
+  if(m<2){setTab('base','vyl');const b=$('b-p_cas');if(b){b.scrollIntoView({block:'nearest'});if(!RM){b.classList.add('pop');setTimeout(()=>b.classList.remove('pop'),300)}}text(TX,CY-48,'Zrychlení odemkneš na Základně',C.ink,2.5,22);return}
+  speed=speed%m+1;P.spd=speed;setSpd();saveP();
+});
+$('h-go').addEventListener('click',()=>{helpOpen=false;$('help').hidden=true;$('h-mig').hidden=true;if(!P.help){P.help=1;P.dz={d:today(),n:0};saveP()}maybeDaily()});
 $('e-go').addEventListener('click',()=>{newRun(P.sec);lastF='';$('end').hidden=true;hud();opts();saveRun()});
 $('e-camp').addEventListener('click',()=>setTab('base'));
-$('i-go').addEventListener('click',()=>{infoOpen=false;$('info').hidden=true;snd('coin')});
+$('i-go').addEventListener('click',()=>{infoOpen=false;$('info').hidden=true;snd('coin');maybeDaily()});
+function maybeDaily(){
+  if(!P.help||helpOpen||infoOpen||awayOpen||dailyOpen||!$('xfer').hidden||(P.dz||{}).d===today())return;
+  const k=(P.dz.n||0)%7;
+  $('dz').innerHTML=DZ0.map((_,i)=>'<span class="'+(i<k?'got':i===k?'now':'')+(i===6?' d7':'')+'"><small>'+(i===6?'7. den · nejvíc':(i+1)+'. den')+'</small>'+(i<k?'✓':ICO.cry+fmt(dzAmt(i)))+'</span>').join('');
+  $('dz-go').textContent='Vyzvednout +'+fmt(dzAmt(k));
+  dailyOpen=true;$('daily').hidden=false;
+}
+$('dz-go').addEventListener('click',()=>{
+  const k=(P.dz.n||0)%7,a=dzAmt(k);
+  P.cr+=a;P.st.cr+=a;P.dz={d:today(),n:(P.dz.n||0)+1};saveP();
+  dailyOpen=false;$('daily').hidden=true;snd('coin');vib([30,30,30]);
+  text(TX,CY-48,'Zásoby: +'+fmt(a)+' '+pl(a,'krystal','krystaly','krystalů'),C.cry,2.5,24);hud();
+});
 let verN=0,verTm=0,xMode=0,xArm=0;
 function verTap(){
   const n=$('o-vn');clearTimeout(verTm);verTm=setTimeout(()=>{verN=0;if($('o-vn'))$('o-vn').textContent='Co přinesla poslední verze.'},2500);
@@ -1229,7 +1290,7 @@ function verTap(){
   if(verN>=7){verN=0;P.dev=1;saveP();snd('buy');buildList();const e=$('o-vn');if(e)e.textContent='Testovací režim zapnutý, najdeš ho dole.';return}
   if(verN>=3)n.textContent='Ještě '+(7-verN)+'× klepni pro testovací režim.';
 }
-const xCode=()=>{saveRun();const j=JSON.stringify({v:VER,P,S});return 'DV1:'+btoa(String.fromCharCode(...new TextEncoder().encode(j)))};
+const xCode=()=>{saveRun();const u=new TextEncoder().encode(JSON.stringify({v:VER,P,S:Object.assign({},S,{u:[]})}));let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return 'DV1:'+btoa(s)};
 function xRead(c){
   c=(c||'').replace(/\s+/g,'');if(c.slice(0,4)!=='DV1:')return null;
   try{const b=atob(c.slice(4)),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
@@ -1266,14 +1327,14 @@ $('x-a').addEventListener('click',()=>{
   try{localStorage.setItem(KP,JSON.stringify(d.P));if(d.S)localStorage.setItem(KR,JSON.stringify(d.S));else localStorage.removeItem(KR)}catch(e){$('x-n').textContent='Uložit se nepovedlo.';return}
   noSave=1;location.reload();
 });
-addEventListener('visibilitychange',()=>{if(document.hidden){saveRun();return}if(P.ts)away((Date.now()-P.ts)/1000);if(navigator.serviceWorker)navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})});
+addEventListener('visibilitychange',()=>{if(document.hidden){saveRun();return}if(P.ts&&P.help&&!helpOpen)away((Date.now()-P.ts)/1000);maybeDaily();if(navigator.serviceWorker)navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})});
 $('ios-ok').addEventListener('click',()=>{$('ios').hidden=true});
-$('w-go').addEventListener('click',()=>{awayOpen=false;$('away').hidden=true;snd('coin')});
+$('w-go').addEventListener('click',()=>{awayOpen=false;$('away').hidden=true;snd('coin');maybeDaily()});
 addEventListener('pagehide',()=>{saveRun();saveP()});
 
 function frame(ts){
   const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;tNow=ts/1000;
-  const run=!paused&&!helpOpen&&!awayOpen&&!infoOpen&&!S.over;
+  const run=!paused&&!helpOpen&&!awayOpen&&!infoOpen&&!dailyOpen&&!S.over;
   if(run){P.st.time+=dt;let t=dt*speed;while(t>1e-6&&!S.over){const s=Math.min(t,1/45);step(s);t-=s}}
   if(!paused)fx(dt*speed);
   draw(tNow);
@@ -1293,6 +1354,7 @@ function start(d){
   applySkin();
   P.st=Object.assign(ST0(),P.st);
   P.tr=Object.assign({},P.tr);trCalc();
+  P.dz=Object.assign({d:'',n:0},P.dz);speed=P.spd||1;
   if(okRun(r))S=r;else newRun(P.sec);
   if(!S.st||!S.st.by)S.st={dmg:0,ln:0,lost:0,by:{}};
   P.ms=Object.assign({},P.ms);
@@ -1310,11 +1372,12 @@ function start(d){
   saveP();
   resize();
   const ro=new ResizeObserver(resize);ro.observe(field);
-  setPause(false);buildAbil();buildList();hud();
+  setPause(false);setSpd();buildAbil();buildList();hud();
   if(migB){$('h-mig').hidden=false;$('h-mig').innerHTML='Vítej ve vesmírné verzi. Za postup ze starší verze dostáváš <b>'+migB+' '+pl(migB,'krystal','krystaly','krystalů')+'</b>.'}
   if(!P.help||migB){if(!P.help)for(let i=0;i<300;i++)step(1/40);showHelp()}
   if(S.over)showEnd();
   if(P.help&&P.ts&&!migB)away((Date.now()-P.ts)/1000);
+  maybeDaily();
   requestAnimationFrame(frame);
   if('serviceWorker' in navigator&&inTop&&!window.claude&&/^https?:$/.test(location.protocol)){
     const had=!!navigator.serviceWorker.controller;let rel=0;

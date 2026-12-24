@@ -1,5 +1,16 @@
 # Co je nového
 
+## 2.4.0 — 24. 12. 2026
+
+- Zrychlení hry si teď musíš vydělat. Na Základně v části Vylepšení je **Zrychlení času**: první úroveň za 25 krystalů dá 2×, další 3×, 4× a 5×. Rychlost se přepíná tlačítkem vpravo nahoře a hra si ji pamatuje.
+- **Denní zásoby:** každý den, kdy hru otevřeš, přiletí zásobovací loď s krystaly. Za sedm dní se odměna zvyšuje a sedmý den je největší. Vynechaný den nic nezkazí, příště pokračuješ dalším dnem. Čím vyšší rekord, tím víc krystalů.
+- V Dílně jde kupovat po jedné úrovni, po deseti nebo kolik stačí kredity (Max).
+- Strážní loď při příletu ukáže, že dokud letí, věž dostává slabší zásahy.
+- Návod zmiňuje trofeje, zrychlení i denní zásoby.
+- Odměna za nepřítomnost se už nepočítá, dokud nový hráč nezavře návod.
+- Kód postupu v testovacím režimu je kratší (bez lodí, které zrovna letí) a vytvoří se i u velkého postupu.
+- Tlačítko „Opravdu?“ u ukončení útoku už nezhasne předčasně.
+
 ## 2.3.2 — 23. 12. 2026
 
 - Skrytý testovací režim: ve Volbách 7× klepni na řádek Verze hry. Přibude v něm přenos postupu mezi zařízeními: na jednom zkopíruješ kód postupu, na druhém ho vložíš. Bez účtu a bez internetu.
