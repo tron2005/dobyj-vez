@@ -2,6 +2,11 @@
 
 Anglicky: [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## 3.2.1 — 24. 12. 2026
+
+- **Útok na tebe počká.** Když dáš hru na pozadí, zamkneš telefon nebo ji úplně zavřeš, útok se pozastaví. Po návratu pokračuje, až klepneš na Pokračovat. Dřív se rozběhl hned, jak se hra znovu ukázala. Když po návratu přijde jiné okno, třeba s krystaly za dobu, kdy hra nebyla otevřená, hraje se hned po jeho zavření.
+- Krystaly a kredity za tu dobu se počítají jako dřív a výzkumy v laboratoři běží dál.
+
 ## 3.2.0 — 24. 12. 2026
 
 - **Výzva týdne.** Pětiminutový útok, ve kterém mají všichni stejnou půjčenou flotilu, takže rozhodují jen nákupy v Dílně. Otevře se po dobytí 10. patra a spustíš ji tlačítkem vlevo na bojišti. Pokusů můžeš mít, kolik chceš, platí ten nejlepší. Běžný útok zatím počká a pak pokračuje tam, kde skončil.

@@ -2,6 +2,11 @@
 
 Czech version with older releases: [CHANGELOG.md](CHANGELOG.md).
 
+## 3.2.1 — 24 Dec 2026
+
+- **The attack waits for you.** When you put the game in the background, lock your phone or close the game, the attack pauses. Once you’re back, it carries on when you tap Resume. Before, it started again as soon as the game was back on screen. If another window comes first, such as the one with crystals earned while the game wasn’t open, the attack starts right after you close it.
+- You still get crystals and credits for that time, and research in the Lab keeps running.
+
 ## 3.2.0 — 24 Dec 2026
 
 - **Weekly challenge.** A five-minute attack where everyone flies the same borrowed fleet, so only what you buy in the Workshop matters. It opens once you take floor 10 and starts with a button on the left of the battlefield. Try as often as you like, the best attempt counts. Your regular attack waits and then carries on where it stopped.

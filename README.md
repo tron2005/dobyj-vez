@@ -38,6 +38,7 @@ Všechny texty jsou ve slovnících `TXT` na začátku `index.html` (blok nad k�
 - V **Dílně** jde kupovat po jedné úrovni, po deseti nebo kolik stačí kredity (tlačítko „kupovat“ vedle částí dílny).
 - Verzi hry, novinky a jazyk najdete ve Volbách nahoře.
 - V **Dílně** jsou od začátku jen základní vylepšení, ostatní se odemykají natrvalo za krystaly. Nejvyšší úroveň vylepšení zvedne Pokročilá dílna na Základně.
+- Když dáte hru na pozadí, zamknete telefon nebo ji zavřete, útok se **pozastaví** a po návratu počká na klepnutí.
 - Když hru zavřete, flotila dál sbírá kredity a krystaly, nejvýš za 8 hodin (výzkum Dlouhé hlídky to prodlouží až na 16).
 - Ve **Volbách** si vyberete vzhled (bílý vektor, zelený monitor, jantarový monitor, osmibitové barvy) a zapnete nebo vypnete zvuk, vibrace, efekt starého monitoru a volbu Nechat displej zapnutý (displej pak během útoku sám nezhasne).
 
@@ -75,6 +76,7 @@ Bez přihlášení se postup ukládá jen v tom zařízení a prohlížeči, kde
 - **Dvě zařízení najednou:** uložení nese i čas posledního dotyku hráče (`ia`, v čase serveru). Když se dvě otevřené hry rozejdou, platí ta, na kterou hráč sáhl později. Na opuštěném zařízení se hra pozastaví (okno `#jinde`, tlačítko Hrát tady načte postup z účtu). Zeptá se, jen když by se zahodilo víc než 150 s běžící hry nebo něco, co tam hráč sám udělal, když druhé zařízení hraje verzi starší než 3.1, nebo když se zařízení o postup přetahují. Otevření hry je dotyk, návrat k ní až po pěti sekundách, načtení po aktualizaci ne.
 - **Prázdný postup** (nezavřený návod, nebo nejvýš 1. patro bez nákupů) se nikdy neptá: prázdné zařízení převezme postup z účtu a prázdný postup v účtu přepíše zařízení s odehraným postupem.
 - **Hlášení chyb:** Volby → Nahlásit chybu nebo nápad (okno `#rep`). Zpráva se jen zobrazí a hráč ji sám pošle (`navigator.share`) nebo zkopíruje. Poslední tři chyby hry drží `localStorage` klíč `dobyj-vez-err`.
+- **Pauza při odchodu:** `setPause(p, a)`, kde `a` = 1 je pauza, kterou si hra dala sama při odchodu (`visibilitychange`) nebo po otevření (`autoP`). Když se po návratu ukáže jiné okno, útok se rozběhne jeho zavřením (`unP`). Když se stránka načte sama (aktualizace, převzetí postupu), stav pauzy přenese `sessionStorage` klíč `dv-re` (`reGo`).
 - **Skryté prvky:** pravidlo `[hidden]{display:none!important}` drží skryté i prvky, kterým styl nastavuje `display` (třeba tlačítka `.pri` a `.sec`).
 - **Pozor:** bezplatný projekt Supabase se uspí, když ho týden nikdo nepoužije. V přehledu Supabase ho jde probudit.
 
