@@ -653,7 +653,7 @@ resume:'Pokračovat',pause:'Pozastavit','n.h':'NOVINKY VE VERZI {0}','n.v':'VERZ
 'm.30':'Za strážní lodě zničené už dřív máš <b>{0} {1}</b>. Sestavíš z nich <b>prototypy</b> v Laboratoři.',
 'm.22':'Některá vylepšení v <b>Dílně</b> se teď odemykají natrvalo za krystaly.','m.22b':' Co jsi měl v posledním útoku, zůstává odemčené: {0}.',
 'm.mig':'Vítej ve vesmírné verzi. Za postup ze starší verze dostáváš <b>{0} {1}</b>.',
-news:[{v:'3.0.1',l:['Oprava: když se hra sama aktualizovala, mohla se zbytečně zeptat, který postup nechat. Oba přitom byly stejné. Už se neptá.']},
+news:[{v:'3.0.2',l:['Oprava pro přihlášené: po aktualizaci nebo po návratu na druhé zařízení se hra mohla zbytečně zeptat, který postup nechat. Teď si sama vezme ten novější.']},
 {v:'3.0.0',l:[
 'Nová záložka Laboratoř. Otevře se s druhým sektorem. Vybereš výzkum a ten běží ve skutečném čase, i když je hra zavřená.',
 'Další tři výzkumy můžou čekat ve frontě. Víc pracovišť koupíš za krystaly a čekání jde za krystaly zkrátit.',
@@ -920,7 +920,7 @@ resume:'Resume',pause:'Pause','n.h':'WHAT’S NEW IN {0}','n.v':'VERSION {0}',
 'm.30':'For the guard ships you’ve already destroyed you have <b>{0} {1}</b>. Build <b>prototypes</b> from them in the Lab.',
 'm.22':'Some <b>Workshop</b> upgrades now unlock for good with crystals.','m.22b':' What you had in your last attack stays unlocked: {0}.',
 'm.mig':'Welcome to the space version. For your progress in the older version you get <b>{0} {1}</b>.',
-news:[{v:'3.0.1',l:['Fix: when the game updated itself, it could ask for no reason which progress to keep, even though both were the same. It no longer asks.']},
+news:[{v:'3.0.2',l:['Fix for signed-in players: after an update, or when you came back to your other device, the game could ask for no reason which progress to keep. Now it takes the newer one by itself.']},
 {v:'3.0.0',l:[
 'A new Lab tab. It opens with the second sector. Pick a research and it runs in real time, even while the game is closed.',
 'Three more researches can wait in a queue. Crystals buy more workplaces and shorten the wait.',
@@ -972,7 +972,7 @@ news:[{v:'3.0.1',l:['Fix: when the game updated itself, it could ask for no reas
 const $=i=>document.getElementById(i);
 const cv=$('cv'),cx=cv.getContext('2d'),field=$('field');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const KP='dobyj-vez-p2',KR='dobyj-vez-r2',KOLD='dobyj-vez-p1',VER='3.0.1';
+const KP='dobyj-vez-p2',KR='dobyj-vez-r2',KOLD='dobyj-vez-p1',VER='3.0.2';
 /* ---------- jazyk: texty jsou ve slovnících TXT v bloku nad hrou ---------- */
 let LG='cs',D=TXT.cs,nf=new Intl.NumberFormat('cs-CZ'),PR=new Intl.PluralRules('cs-CZ');
 const t=(k,...a)=>{let s=D[k];if(s==null)s=TXT.en[k];if(s==null)s=TXT.cs[k];if(s==null)return k;return a.length?String(s).replace(/\{(\d)\}/g,(m,i)=>a[i]):s};
@@ -2661,7 +2661,11 @@ $('sy-d').addEventListener('click',async()=>{
   let v='mine';try{if(!await aPush(R.data.sid||'',R.data.anc||[],0,1))v='busy'}catch(e){v='busy'}
   res(v);
 });
-async function aRun(kind){
+const aIdle=async()=>{for(let i=0;aBusy&&i<25;i++)await new Promise(r=>setTimeout(r,200))};
+async function aRun(kind,L){
+  // Otisk z okamžiku spuštění nebo návratu. Než účet odpoví, útok už zase běží a těch pár zásahů by vypadalo jako jiný postup.
+  if(L==null)L=kind==='start'?L0:kind==='show'?fpOf(P,S):null;
+  if(kind==='show')await aIdle();  // dobíhá uložení z odchodu
   if(!aOn()||aBusy||syncOpen||noSave)return;
   if(navigator.onLine===false){aSt='off';aUI();return}
   const chk=!aFirst||kind==='show';
@@ -2669,7 +2673,7 @@ async function aRun(kind){
   aBusy=1;if(chk)aSt='wait';aUI();
   let v;
   try{
-    v=chk?await aCheck(kind==='start'?L0:null):(await aPush(AC.sid||'',AC.anc||[])?'up':await aCheck());
+    v=chk?await aCheck(L):(await aPush(AC.sid||'',AC.anc||[])?'up':await aCheck());
     aFirst=1;aSt=v==='busy'?'err':'ok';aMsg='';
   }catch(e){aSt=e&&e.c===401?'exp':e&&e.s?'err':'off'}
   aBusy=0;aUI();return v;
@@ -2686,7 +2690,7 @@ function aIn(){
   saveRun();location.assign(SB+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(location.origin+location.pathname));
 }
 async function aOut(){
-  if(!AC||aBusy)return;
+  await aIdle();if(!AC||aBusy)return;
   if(aOn()&&aFirst&&fpOf(P,S)!==AC.fp){aBusy=1;try{await aPush(AC.sid||'',AC.anc||[])}catch(e){}aBusy=0}
   if(AC.at)fetch(SB+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:SBK,Authorization:'Bearer '+AC.at}}).catch(()=>{});
   AC=aKeep();aSave();aFirst=0;aSt='';aMsg=t('a.outd');aUI();
@@ -2790,6 +2794,15 @@ addEventListener('visibilitychange',()=>{
   const back=()=>{if(noSave)return;labCalc();if(P.ts&&P.help&&!helpOpen)away((Date.now()-P.ts)/1000);maybeDaily()};
   if(aOn()&&hideAt&&Date.now()-hideAt>20000){let dn=0;const f=()=>{if(!dn){dn=1;aLater(back)}};aRun('show').then(f,f);setTimeout(f,4000)}else back();
 if(navigator.serviceWorker)navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})});
+// Hra zůstala otevřená v okně, třeba na počítači, a mezitím se hrálo jinde. První klepnutí po chvíli klidu se proto podívá do účtu.
+// Jinak by z čekající hry udělalo druhý, zdánlivě jiný postup.
+let inAt=Date.now();
+const aBack=()=>{
+  if(bkOpen)return;
+  const n=Date.now(),d=n-inAt;inAt=n;if(d<20000||!aOn()||!aFirst)return;
+  const L=fpOf(P,S);if(L===AC.fp)setTimeout(()=>aRun('show',L),400);  // až po klepnutí, ať mu překreslení účtu nevezme tlačítko
+};
+addEventListener('pointerdown',aBack,true);addEventListener('keydown',aBack,true);
 $('ios-ok').addEventListener('click',()=>{$('ios').hidden=true});
 function chLang(l){
   if(l===LG||!TXT[l])return;

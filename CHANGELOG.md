@@ -2,9 +2,13 @@
 
 Anglicky: [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## 3.0.2 — 24. 12. 2026
+
+- **Přechod mezi telefonem a počítačem bez zbytečných otázek.** Při návratu k zařízení, na kterém běžel útok, nebo když hra zůstala otevřená v okně na počítači, se mohla zeptat, který postup nechat, i když se mezitím hrálo jen jinde. Teď si novější postup vezme sama. Zeptá se, jen když se opravdu hrálo na obou zařízeních zvlášť.
+
 ## 3.0.1 — 24. 12. 2026
 
-- **Oprava zbytečného dotazu na dva postupy.** Když se hra přihlášenému hráči sama aktualizovala, mohla se zeptat, který postup nechat, i když byly oba stejné. Uložení z odchodu ze stránky totiž dorazilo do účtu až po novém načtení a hra ho nepoznala jako vlastní. O postup nikdo nepřišel. Komu dotaz ještě svítí, tomu po aktualizaci sám zmizí.
+- **Oprava zbytečného dotazu na dva postupy.** Když se hra přihlášenému hráči sama aktualizovala, mohla se zeptat, který postup nechat, i když byly oba stejné. Uložení z odchodu ze stránky totiž dorazilo do účtu až po novém načtení a hra ho nepoznala jako vlastní. O postup nikdo nepřišel. Dotaz otevřený ještě ze starší verze po aktualizaci většinou sám zmizí. Když ne, stačí vybrat kterýkoli postup.
 
 ## 3.0.0 — 24. 12. 2026
 

@@ -2,9 +2,13 @@
 
 Czech version with older releases: [CHANGELOG.md](CHANGELOG.md).
 
+## 3.0.2 — 24 Dec 2026
+
+- **Switching between phone and computer without needless questions.** When you came back to a device with an attack still running, or left the game open in a window on your computer, it could ask which progress to keep even though you had only played elsewhere in the meantime. Now it takes the newer progress by itself. It only asks when you really played separately on both devices.
+
 ## 3.0.1 — 24 Dec 2026
 
-- **Fixed a needless question about two saves.** When the game updated itself for a signed-in player, it could ask which progress to keep even though both were the same. The save made on leaving the page reached the account only after the page had loaded again, and the game didn’t recognize it as its own. No progress was lost. If the question is still open, it goes away by itself after the update.
+- **Fixed a needless question about two saves.** When the game updated itself for a signed-in player, it could ask which progress to keep even though both were the same. The save made on leaving the page reached the account only after the page had loaded again, and the game didn’t recognize it as its own. No progress was lost. A question left open by the older version usually goes away by itself after the update. If it doesn’t, pick either one.
 
 ## 3.0.0 — 24 Dec 2026
 
