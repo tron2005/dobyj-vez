@@ -1,5 +1,15 @@
 # Co je nového
 
+Anglicky: [CHANGELOG.en.md](CHANGELOG.en.md).
+
+## 2.5.0 — 24. 12. 2026
+
+- Hra je teď i **anglicky**. Jazyk přepneš ve Volbách nahoře (řádek Jazyk · Language) nebo přímo v návodu. Hra si ho pamatuje.
+- Kdo hru spustí poprvé, dostane jazyk podle nastavení telefonu: čeština (i pro slovenštinu), jinak angličtina. Kdo už hrál, zůstává u češtiny.
+- Čísla se píšou podle jazyka (1 234 a 12 tis. česky, 1,234 a 12k anglicky).
+- Všechny texty hry jsou v jednom slovníku pro každý jazyk, takže další jazyk půjde přidat bez zásahu do hry.
+- Čísla lodí na Základně se na úzkém telefonu zalomí místo přetečení.
+
 ## 2.4.0 — 24. 12. 2026
 
 - Zrychlení hry si teď musíš vydělat. Na Základně v části Vylepšení je **Zrychlení času**: první úroveň za 25 krystalů dá 2×, další 3×, 4× a 5×. Rychlost se přepíná tlačítkem vpravo nahoře a hra si ji pamatuje.

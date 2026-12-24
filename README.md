@@ -4,6 +4,14 @@ Obrácená tower defense hra ve vesmíru, v retro stylu starých vektorových au
 
 Hra běží v prohlížeči a dá se přidat na plochu telefonu jako aplikace (PWA). Funguje na Androidu i na iPhonu a po prvním spuštění i bez internetu.
 
+Hra je česky a anglicky. Jazyk se přepíná ve Volbách nebo v návodu.
+
+**English:** *Dobyj věž* (“Conquer the Tower”) is a reverse tower defense in space with a retro vector look: instead of defending the tower, you send your fleet to take it floor by floor. Play it at https://tron2005.github.io/dobyj-vez/ – it switches to English automatically when your phone is not set to Czech.
+
+### Jak přidat další jazyk
+
+Všechny texty jsou ve slovnících `TXT` na začátku `index.html` (blok nad kódem hry). Stačí zkopírovat celý slovník `en`, dát mu zkratku jazyka (třeba `de`) a přeložit hodnoty vpravo. Klíče vlevo a značky `{0}`, `{1}` (místa pro čísla) zůstávají. Co v novém slovníku chybí, hra vezme z angličtiny. Nový jazyk se sám objeví v přepínači.
+
 ## Jak hrát
 
 - Flotila letí k věži sama, krouží kolem ní a střílí. Věž se brání.
@@ -18,7 +26,7 @@ Hra běží v prohlížeči a dá se přidat na plochu telefonu jako aplikace (P
 - **Zrychlení hry** (až 5×) si odemknete za krystaly na Základně v části Vylepšení. Rychlost se přepíná tlačítkem vpravo nahoře.
 - **Denní zásoby:** každý den, kdy hru otevřete, dostanete krystaly. Sedmý den nejvíc. Vynechaný den nevadí.
 - V **Dílně** jde kupovat po jedné úrovni, po deseti nebo kolik stačí kredity (Max).
-- Verzi hry a novinky najdete ve Volbách nahoře.
+- Verzi hry, novinky a jazyk najdete ve Volbách nahoře.
 - V **Dílně** jsou od začátku jen základní vylepšení, ostatní se odemykají natrvalo za krystaly. Nejvyšší úroveň vylepšení zvedne Pokročilá dílna na Základně.
 - Když hru zavřete, flotila dál sbírá kredity a krystaly, nejvýš za 8 hodin.
 - Ve **Volbách** si vyberete vzhled (bílý vektor, zelený monitor, jantarový monitor, osmibitové barvy) a zapnete nebo vypnete zvuk, vibrace a efekt starého monitoru.

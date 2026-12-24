@@ -23,13 +23,19 @@ Domluveno 23. 12. 2026. Inspirace žánrem idle tower defense, ale vlastní jmé
 
 - Zrychlení hry za krystaly (až 5×), denní zásoby krystalů na sedm dní, nákup v dílně po jedné, po deseti nebo Max.
 
-## 2.5 – Prototypy
+## 2.5 – Jazyky (hotovo ve verzi 2.5.0)
+
+- Hra česky a anglicky, všechny texty ve slovnících, další jazyk jde přidat bez zásahu do hry.
+
+## 2.6 – Prototypy
 
 - Několik velmi drahých kusů výbavy, které změní hru (velitelská loď, dvojitá loděnice, fázový štít, těžební sonda…).
 - Zapnuté můžou být jen dva nebo tři naráz.
 - Možná vlastní vzácná měna – jádra ze strážních lodí.
 
-## Účet a přenos postupu podle hráče (návrh, čeká na schválení)
+## Účet a přenos postupu podle hráče (schváleno, další na řadě)
+
+Stav 24. 12. 2026: projekt „dobyj-vez“ v Supabase je založený (Frankfurt, zdarma). Chybí přihlašovací klíč Google a samotné připojení hry. Texty účtu musí být v obou slovnících (česky i anglicky).
 
 Cíl: postup patří hráči, ne telefonu. Hráč se přihlásí na telefonu i na počítači a na obou má stejnou hru. Účet je dobrovolný a hra jde hrát i bez něj a bez internetu.
 
