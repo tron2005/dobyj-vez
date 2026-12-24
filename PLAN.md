@@ -37,13 +37,14 @@ Domluveno 24. 12. 2026 po kontrole celé hry. Důvod: útok s pár vylepšeními
 - Ukončit útok je u pauzy, ne hluboko ve Volbách.
 - Po konci útoku hra řekne, co flotilu zastavilo.
 
-## 2.9 – Kam až to jde
+## 2.9 – Kam až to jde (hotovo ve verzi 2.9.0)
 
 - U každého vylepšení je vidět nejvyšší úroveň („úroveň 3 z 25“) a přehled všech stropů na jednom místě.
 - Záložka Základna upozorní, že si máš co koupit.
 - Krátký průlet kamery po věži na začátku útoku a delší při otevření nového sektoru. Klepnutím se přeskočí.
 - Víc místa na nákupy na malém telefonu, kratší návod.
-- Nové schopnosti věže i po 30. patře.
+- Nové schopnosti věže i po 30. patře: 37., 43., 54., 66., 84. a 97. patro.
+- Každý sektor má jinak tvarovanou věž.
 
 ## 3.0 – Laboratoř
 

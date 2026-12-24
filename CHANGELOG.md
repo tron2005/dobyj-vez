@@ -2,6 +2,18 @@
 
 Anglicky: [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## 2.9.0 — 24. 12. 2026
+
+- **Průlet podél věže.** Na začátku útoku kamera sjede z výšky podél věže až k 1. patru a plynule přejde do pohledu, ve kterém se hraje. Cestou míjí čísla pater, strážní lodě a tvůj rekord. Trvá asi dvě vteřiny. Přeskočíš ho klepnutím nebo klávesou, vypneš ve Volbách v části Hra (Průlet podél věže). Kdo má v zařízení vypnuté animace, tomu se neukáže.
+- **Každý sektor má jinou věž.** Liší se tvarem jádra. Před prvním útokem v sektoru je průlet delší a ukáže jeho číslo, kolikrát víc života věž má a kolikrát víc krystalů dává.
+- **Nejvyšší úroveň u každého vylepšení**, třeba „úroveň 3 z 25“. U čtyř trvalých vylepšení, která strop nemají, to je napsané taky.
+- **Nová část Přehled ve Volbách.** Kolik z celé hry už máš, otevřené sektory, milníky a trofeje, výbava s nejvyššími úrovněmi a seznam všeho, co věž umí a od kterého patra. Otevře se i z panelu Věž umí na bojišti a z odkazu na Základně.
+- **Záložka Základna se ozve**, když máš krystaly na něco, na co jsi při poslední návštěvě ještě neměl. Tečky uvnitř ukážou, ve které části jde nakupovat.
+- **Šest nových schopností věže** nad 32. patrem: otočný paprsek (37.), miny (43.), čtyři děla (54.), dvě strážní lodě (platí od 70. patra), dva paprsky (84.) a dvě rakety najednou (97.). Do 36. patra se obtížnost nemění.
+- **Víc místa na nákupy.** Počet kupovaných úrovní je jedno tlačítko vedle částí Dílny, přepíná ×1, ×10 a Max. Vysvětlivky zmizí, jakmile máš začátek za sebou, a na malém telefonu je obchod vyšší. Po přepnutí záložky začíná seznam vždycky nahoře. Novinky, denní zásoby a uvítání se ukazují přes celou obrazovku, takže se v nich na telefonu skoro neposouvá.
+- **Kratší návod:** pět bodů místo jedenácti.
+- Panel na bojišti na telefonu ukazuje jen počet schopností věže a nejbližší patra, takže nezakrývá věž.
+
 ## 2.8.0 — 24. 12. 2026
 
 - **Každý útok teď sám skončí.** Když flotila dobývá jedno patro déle než minutu (u strážní lodi déle než dvě minuty), posádky se unaví a morálka klesá čím dál rychleji. Posledních 20 sekund předem je pod morálkou odpočet. Dřív mohl útok na jednom patře viset donekonečna.

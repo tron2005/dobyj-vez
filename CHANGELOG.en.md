@@ -2,6 +2,18 @@
 
 Czech version with older releases: [CHANGELOG.md](CHANGELOG.md).
 
+## 2.9.0 — 24 Dec 2026
+
+- **Flight down the tower.** At the start of an attack the camera dives from high up along the tower to floor 1 and blends into the view you play in. On the way it passes floor numbers, guard ships and your record. It takes about two seconds. Skip it with a tap or a key, or turn it off in Options under Game (Flight down the tower). It doesn’t play if animations are turned off on your device.
+- **Every sector has a different tower**, with its own core shape. Before your first attack in a sector the flight is longer and shows its number, how much more health the tower has and how many more crystals it gives.
+- **Top level on every upgrade**, such as “level 3 of 25”. The four permanent upgrades without a cap say so too.
+- **New Overview in Options.** How much of the whole game you have, open sectors, milestones and trophies, your equipment with its top levels, and a list of everything the tower can do and from which floor. It also opens from the Tower has panel on the battlefield and from a link at the Base.
+- **The Base tab lets you know** when your crystals can buy something you couldn’t afford on your last visit. Dots inside show which part has something to buy.
+- **Six new tower abilities** above floor 32: a sweeping beam (37), mines (43), four cannons (54), two guard ships (from floor 70 on), two beams (84) and two missiles at once (97). Difficulty doesn’t change up to floor 36.
+- **More room for purchases.** How many levels to buy is now one button next to the Workshop parts and switches between ×1, ×10 and Max. Explanations disappear once you’re past the start, and the shop is taller on small phones. The list always starts at the top when you switch tabs. News, daily supplies and the welcome window now use the whole screen, so on a phone you hardly scroll in them.
+- **Shorter guide:** five points instead of eleven.
+- On phones the battlefield panel shows only the number of tower abilities and the nearest floors, so it doesn’t cover the tower.
+
 ## 2.8.0 — 24 Dec 2026
 
 - **Every attack now ends on its own.** When the fleet spends over a minute on one floor (over two minutes with a guard ship), the crews get tired and morale drops faster and faster. A countdown shows under morale for the last 20 seconds before that. Until now an attack could hang on one floor forever.

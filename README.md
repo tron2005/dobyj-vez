@@ -22,13 +22,16 @@ Všechny texty jsou ve slovnících `TXT` na začátku `index.html` (blok nad k�
 - Ztracené lodě berou **morálku**. Když jedno patro trvá déle než minutu (se strážní lodí déle než dvě), posádky se unaví a morálka klesá taky. Na nule flotila ustoupí a útok začne znovu od 1. patra. Krystaly a vše ze základny zůstávají.
 - Po útoku hra napíše, co flotilu zastavilo, a doporučí, co koupit. Předčasně útok ukončíte v pauze (tlačítko nahoře).
 - **Superzbraně** (Orbitální úder, EMP, Turbo, Opravná vlna) se nabíjejí a samy vystřelí. Jde je spustit i klepnutím.
-- Každé 10. patro hlídá **strážní loď**. Dokud létá, věž dostává jen slabší zásahy.
-- Po dobytí 25. patra se otevře další **sektor**: věž v něm sílí rychleji, ale dává víc kreditů a krystalů. Sektorů je deset.
+- Každé 10. patro hlídá **strážní loď**, od 70. patra dvě. Dokud létá, věž dostává jen slabší zásahy.
+- Po dobytí 25. patra se otevře další **sektor**: věž v něm sílí rychleji, ale dává víc kreditů a krystalů. Sektorů je deset a každý má jinak tvarovanou věž.
+- Na začátku útoku **kamera sjede podél věže** z výšky dolů, v novém sektoru je průlet delší. Přeskočíte ho klepnutím, vypnout jde ve Volbách.
+- **Přehled** (Volby → Přehled) ukazuje, kam až to jde: sektory, milníky, trofeje, nejvyšší úrovně výbavy a co věž umí od kterého patra. Věž sama poslední patro nemá.
+- Záložka **Základna** se ozve, když máte krystaly na něco nového.
 - **Milníky** (10., 25., 50. patro a dál) dají jednou hodně krystalů.
 - **Trofeje:** v každém sektoru šest, za strážní lodě a milníky. Každá dává trvalý bonus. Sbírka i milníky jsou na Základně v části Trofeje.
 - **Zrychlení hry** (až 5×) si odemknete za krystaly na Základně v části Vylepšení. Rychlost se přepíná tlačítkem vpravo nahoře.
 - **Denní zásoby:** každý den, kdy hru otevřete, dostanete krystaly. Sedmý den nejvíc. Vynechaný den nevadí.
-- V **Dílně** jde kupovat po jedné úrovni, po deseti nebo kolik stačí kredity (Max).
+- V **Dílně** jde kupovat po jedné úrovni, po deseti nebo kolik stačí kredity (tlačítko „kupovat“ vedle částí dílny).
 - Verzi hry, novinky a jazyk najdete ve Volbách nahoře.
 - V **Dílně** jsou od začátku jen základní vylepšení, ostatní se odemykají natrvalo za krystaly. Nejvyšší úroveň vylepšení zvedne Pokročilá dílna na Základně.
 - Když hru zavřete, flotila dál sbírá kredity a krystaly, nejvýš za 8 hodin.
@@ -73,10 +76,15 @@ Bez přihlášení se postup ukládá jen v tom zařízení a prohlížeči, kde
 
 - `SECH` a `SECK`: kolikrát víc života má věž na 25. patře sektoru proti sektoru 1 a kolikrát víc dává krystalů. Rozdíl nabíhá plynule od 1. do 25. patra (`secUp`).
 - `HPL` a `DML`: jak věži roste život a síla střel s každým patrem.
-- `TRAITS`: na kterém patře se věž naučí novou schopnost.
+- `TRAITS`: na kterém patře se věž naučí novou schopnost. Do 32. patra to jsou schopnosti důležité pro postup sektory, další (37., 43., 54., 66., 84., 97.) jsou pro lov milníků v nižších sektorech.
+- `beamStep` a `mineStep`: otočný paprsek a miny. Síla dvou strážních lodí je ve `spawnGuard`.
 - `tireAt`: po kolika sekundách na jednom patře se posádky unaví. Díky tomu každý útok skončí.
 
 Podle simulace z prosince 2026 otevře zkušený hráč sektor 2 zhruba po 5 útocích a sektor 10 po 45. Kdo nakupuje náhodně, otevře sektor 2 zhruba po 8 až 13 útocích.
+
+## Průlet podél věže
+
+Kreslí ho `drawFly` v `index.html`: malá trojrozměrná kamera ve stejných rozměrech jako hra (věž má poloměr 28, patro výšku 16). Na konci letu stojí kamera přesně nad 1. patrem v měřítku 1:1, takže záběr plynule přejde do hry. Spouští ho `flyGo` po klepnutí na Znovu do útoku a po prvním zavření návodu. Tvary věží podle sektoru jsou v `TW`.
 
 ## Vyzkoušení na počítači
 
