@@ -2,6 +2,13 @@
 
 Czech version with older releases: [CHANGELOG.md](CHANGELOG.md).
 
+## 3.1.0 — 24 Dec 2026
+
+- **Report a bug or an idea.** A new button in Options, right below the game version. Write what happened and the game adds its version, your device and browser type, how far you are, and the last errors it caught by itself. You see everything it adds before you send it. Your e-mail is not included. Send the message to anyone you like, for example on WhatsApp, or copy it. The game never sends anything by itself.
+- **Two devices at once without questions.** If you leave the game running on your computer and carry on with your phone, it pauses on the computer by itself and says it was played elsewhere. Play here picks up from the latest progress. Before, it asked which progress to keep. Now it only asks when more than a few minutes of play or your own purchases would be lost.
+- **Faster saving.** Your progress is saved to your account a few seconds after your first tap, so even a short visit isn’t lost.
+- The screen can turn off by itself on the paused device.
+
 ## 3.0.2 — 24 Dec 2026
 
 - **Switching between phone and computer without needless questions.** When you came back to a device with an attack still running, or left the game open in a window on your computer, it could ask which progress to keep even though you had only played elsewhere in the meantime. Now it takes the newer progress by itself. It only asks when you really played separately on both devices.

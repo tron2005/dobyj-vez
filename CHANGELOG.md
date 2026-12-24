@@ -2,6 +2,13 @@
 
 Anglicky: [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## 3.1.0 — 24. 12. 2026
+
+- **Nahlásit chybu nebo nápad.** Nové tlačítko ve Volbách, hned pod verzí hry. Napíšeš, co se stalo, a hra přidá svou verzi, typ zařízení a prohlížeče, kam až jsi ve hře, a poslední chyby, které sama zachytila. Všechno, co přidá, vidíš předem. Tvůj e-mail v tom není. Zprávu pošleš, komu chceš, třeba přes WhatsApp, nebo si ji zkopíruješ. Hra sama nic nikam neposílá.
+- **Dvě zařízení najednou bez otázek.** Když necháš hru běžet třeba na počítači a pokračuješ na telefonu, na počítači se sama pozastaví a napíše, že se hrálo jinde. Tlačítkem Hrát tady navážeš na nejnovější postup. Dřív se v takové chvíli ptala, který postup nechat. Zeptá se už jen tehdy, když by se jinak zahodilo víc než pár minut hry nebo tvoje vlastní nákupy.
+- **Rychlejší uložení.** Pár vteřin po prvním klepnutí se postup uloží do účtu, takže se neztratí ani krátká návštěva hry.
+- Displej se na pozastaveném zařízení může sám vypnout.
+
 ## 3.0.2 — 24. 12. 2026
 
 - **Přechod mezi telefonem a počítačem bez zbytečných otázek.** Při návratu k zařízení, na kterém běžel útok, nebo když hra zůstala otevřená v okně na počítači, se mohla zeptat, který postup nechat, i když se mezitím hrálo jen jinde. Teď si novější postup vezme sama. Zeptá se, jen když se opravdu hrálo na obou zařízeních zvlášť.

@@ -59,6 +59,11 @@ Domluveno 24. 12. 2026 po kontrole celé hry. Důvod: útok s pár vylepšeními
 - Zapnuté můžou být dva, od šestého sektoru tři.
 - Vlastní vzácná měna: jádra ze strážních lodí. Loď dá tolik jader, kolikátý je sektor.
 
+## 3.1 – Hlášení chyb a dvě zařízení najednou (hotovo ve verzi 3.1.0)
+
+- Ve Volbách je tlačítko Nahlásit chybu nebo nápad. Zpráva se sama vyplní verzí hry, zařízením a postupem a hráč ji pošle, komu chce.
+- Když hra zůstane běžet na jednom zařízení a pokračuje se na druhém, na tom prvním se sama pozastaví a neptá se, který postup nechat.
+
 ## Účet a přenos postupu podle hráče (hotovo ve verzi 2.6.0)
 
 Hotovo 24. 12. 2026: přihlášení přes Google, ukládání do Supabase, volba při rozporu, zálohy, odhlášení a smazání účtu, zásady ochrany údajů. Vrácení zálohy přímo ve hře je hotové ve verzi 2.7.0 (Volby, část Účet, Zálohy postupu). Zbývá: vyzkoušet přihlášení na iPhonu (aplikace na ploše).
