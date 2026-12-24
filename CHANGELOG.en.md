@@ -2,6 +2,13 @@
 
 Czech version with older releases: [CHANGELOG.md](CHANGELOG.md).
 
+## 2.7.0 — 24 Dec 2026
+
+- **Progress backups.** Options has a new Progress backups window in the Account section. It shows your progress now at the top and older versions below: the backup on this device and the backups in your account, each with when it was saved, your record and your crystals.
+- Restore a backup with the Restore button and confirm with a second tap. Your current progress is kept as a backup, so you can go back to it. If you’re signed in, the restored progress is saved to your account too, so your other devices get it.
+- The game backs up by itself: in your account about every 6 hours and always before your account progress is replaced, on this device whenever it loads progress from your account.
+- Restoring a backup changes only your progress. Look, sound, vibration, controls and language stay as you have them now. You don’t get daily supplies or the reward for time away again. Empty backups and backups the same as your current progress aren’t shown.
+
 ## 2.6.1 — 24 Dec 2026
 
 - Fix: after signing in from the opening guide, the “Sign in with Google” button stayed visible, so it looked as if sign-in had failed. Now it disappears and the guide says which account is connected. The battlefield briefly shows “Signed in”.

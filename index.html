@@ -81,10 +81,14 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 .pick:active{transform:translateY(1px)}
 #acc{display:flex;flex-direction:column;gap:7px}
 #acc b{overflow-wrap:anywhere}
+#baks{position:fixed;z-index:22;background:color-mix(in srgb,var(--bg) 82%,transparent);padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+#bk-l{display:flex;flex-direction:column;gap:7px;margin-top:4px}
+#bk-l h3{margin:8px 0 0}
+#bk-l p{margin:0}
 .stk p{margin:8px 0 0;font-size:18px;line-height:1.15;overflow-wrap:anywhere}
 .note a{color:var(--acc)}
 #help{position:fixed;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
-#help .card,#end .card,#info .card,#daily .card{padding-bottom:0}
+#help .card,#end .card,#info .card,#daily .card,#baks .card{padding-bottom:0}
 #i-t p{margin:0 0 10px}
 .stk{position:sticky;bottom:-14px;background:var(--bg);padding:2px 0 30px;margin-top:6px}
 #help .stk{bottom:calc(-1*max(12px,env(safe-area-inset-bottom)));padding-bottom:calc(16px + max(12px,env(safe-area-inset-bottom)))}
@@ -328,6 +332,14 @@ aside{background:var(--bg);height:42%;max-height:400px;display:flex;flex-directi
         <button class="pick" id="sy-d"></button>
       </div>
     </div>
+    <div class="over" id="baks" hidden>
+      <div class="card" role="dialog" aria-labelledby="bk-h">
+        <h2 id="bk-h" data-t="b.h"></h2>
+        <p data-t="b.t"></p>
+        <div id="bk-l"></div>
+        <div class="stk"><button class="pri" id="bk-x" data-t="close"></button></div>
+      </div>
+    </div>
   </section>
   <aside>
     <div id="tabs" role="tablist">
@@ -367,7 +379,17 @@ lname:'Čeština',loc:'cs-CZ',dc:',',pc:' %',big:[' tis.',' mil.',' mld.',' bil.
 'h.acct':'Hraješ už na jiném zařízení? Přihlas se a postup se přenese.','h.accok':'Účet {0} je připojený. Postup se ukládá do účtu.','c.in':'Přihlášeno do účtu',
 'sy.h':'KTERÝ POSTUP NECHAT?','sy.t':'V účtu je jiný postup než v tomhle zařízení. Vyber, se kterým chceš hrát dál. Ten druhý se přepíše, hra si ho ale schová jako zálohu.',
 'sy.acc':'Postup z účtu','sy.dev':'Postup z tohoto zařízení','sy.sum':'Rekord: {0}. patro · {1} {2}','sy.when':'uloženo {0}','sy.rec':'Je v něm víc postupu.',
-'c.took':'Postup z účtu načten',
+'c.took':'Postup z účtu načten','c.rest':'Záloha vrácena',
+'b.row':'Zálohy postupu','b.rowd':'Starší verze postupu, kdyby se něco pokazilo.','b.open':'Zobrazit','b.h':'ZÁLOHY POSTUPU',
+'b.t':'Hra si sama schovává starší verze postupu. Když nějakou vrátíš, nahradí současný postup. Ten se ale uloží jako záloha, takže se k němu dá vrátit.',
+'b.now':'Teď máš','b.dev':'V tomhle zařízení','b.acc':'V účtu','b.when':'Uloženo {0}','b.go':'Vrátit',
+'b.noned':'Žádná. Vznikne, když hra převezme postup z účtu nebo když vrátíš zálohu.',
+'b.nonea':'Žádná. Hra je dělá sama zhruba každých 6 hodin a vždy, než se postup v účtu přepíše.',
+'b.in':'Přihlas se a uvidíš i zálohy uložené v účtu.','b.wait':'Načítám zálohy…',
+'b.err':'Zálohy z účtu se nepodařilo načíst. Zkus to znovu, až bude internet.','b.busy':'Vracím zálohu…',
+'b.off':'Zálohu se teď nepodařilo vrátit. Zkontroluj internet a zkus to znovu.',
+'b.chg':'Postup v účtu se mezitím změnil na jiném zařízení. Zkus to znovu.',
+'b.exp':'Záloha se nevrátila, přihlášení vypršelo. Přihlas se znovu a zkus to.',
 'help.name':'',
 'help.list':[
 'Tvoje flotila sama letí k věži, krouží kolem ní a střílí.',
@@ -497,7 +519,10 @@ resume:'Pokračovat',pause:'Pozastavit','n.h':'NOVINKY VE VERZI {0}','n.v':'VERZ
 'm.tr':'Za patra, která už máš, dostáváš <b>{0} {1}</b>. Najdeš je na Základně.',
 'm.22':'Některá vylepšení v <b>Dílně</b> se teď odemykají natrvalo za krystaly.','m.22b':' Co jsi měl v posledním útoku, zůstává odemčené: {0}.',
 'm.mig':'Vítej ve vesmírné verzi. Za postup ze starší verze dostáváš <b>{0} {1}</b>.',
-news:[{v:'2.6.1',l:[
+news:[{v:'2.7.0',l:[
+'Ve Volbách v části Účet přibylo okno Zálohy postupu. Když se postup omylem přepíše, vrátíš si starší verzi.',
+'Hra zálohuje sama: v účtu zhruba každých 6 hodin a vždy před přepsáním postupu, v zařízení vždy, když převezme postup z účtu. Při vrácení zálohy se současný postup taky uloží jako záloha.'
+]},{v:'2.6.1',l:[
 'Oprava: po přihlášení v úvodním návodu tlačítko „Přihlásit přes Google“ zmizí a návod ukáže připojený účet.',
 'Když je v účtu jen prázdný postup (třeba z počítače, kde jsi jen otevřel návod), zařízení s odehraným postupem ho nahradí bez ptaní. Prázdný zůstane jako záloha.'
 ]},{v:'2.6.0',l:[
@@ -544,7 +569,17 @@ lname:'English',loc:'en-US',dc:'.',pc:'%',big:['k','M','B','T'],
 'h.acct':'Already playing on another device? Sign in to bring your progress.','h.accok':'Account {0} is connected. Your progress is saved to it.','c.in':'Signed in',
 'sy.h':'WHICH PROGRESS TO KEEP?','sy.t':'Your account has different progress than this device. Choose which one to keep playing. The other one is replaced, but the game keeps a backup.',
 'sy.acc':'Progress in your account','sy.dev':'Progress on this device','sy.sum':'Record: floor {0} · {1} {2}','sy.when':'saved {0}','sy.rec':'It has more progress.',
-'c.took':'Progress loaded from account',
+'c.took':'Progress loaded from account','c.rest':'Backup restored',
+'b.row':'Progress backups','b.rowd':'Older versions of your progress, in case something goes wrong.','b.open':'Show','b.h':'PROGRESS BACKUPS',
+'b.t':'The game keeps older versions of your progress by itself. Restoring one replaces your current progress, but that is kept as a backup too, so you can go back to it.',
+'b.now':'Your progress now','b.dev':'On this device','b.acc':'In your account','b.when':'Saved {0}','b.go':'Restore',
+'b.noned':'None. One appears when the game loads progress from your account or when you restore a backup.',
+'b.nonea':'None. The game makes them by itself about every 6 hours, and always before your account progress is replaced.',
+'b.in':'Sign in to see the backups saved in your account too.','b.wait':'Loading backups…',
+'b.err':'Couldn’t load the backups from your account. Try again when you’re online.','b.busy':'Restoring the backup…',
+'b.off':'Couldn’t restore the backup right now. Check your connection and try again.',
+'b.chg':'Your account progress has just changed on another device. Please try again.',
+'b.exp':'The backup wasn’t restored because you were signed out. Sign in again and retry.',
 'help.name':'<i>Dobyj věž</i> is Czech for “Conquer the Tower”.',
 'help.list':[
 'Your fleet flies to the tower on its own, circles it and fires.',
@@ -674,7 +709,10 @@ resume:'Resume',pause:'Pause','n.h':'WHAT’S NEW IN {0}','n.v':'VERSION {0}',
 'm.tr':'For floors you already have you get <b>{0} {1}</b>. You’ll find them at the Base.',
 'm.22':'Some <b>Workshop</b> upgrades now unlock for good with crystals.','m.22b':' What you had in your last attack stays unlocked: {0}.',
 'm.mig':'Welcome to the space version. For your progress in the older version you get <b>{0} {1}</b>.',
-news:[{v:'2.6.1',l:[
+news:[{v:'2.7.0',l:[
+'Options now have a Progress backups window in the Account section. If your progress gets replaced by mistake, you can bring back an older version.',
+'The game backs up by itself: in your account about every 6 hours and always before your progress there is replaced, on this device whenever it loads progress from your account. When you restore a backup, your current progress is kept as a backup too.'
+]},{v:'2.6.1',l:[
 'Fix: after signing in from the opening guide, the “Sign in with Google” button disappears and the guide shows the connected account.',
 'If your account only holds empty progress (say, from a computer where you just opened the guide), a device with real progress replaces it without asking. The empty one is kept as a backup.'
 ]},{v:'2.6.0',l:[
@@ -698,7 +736,7 @@ news:[{v:'2.6.1',l:[
 const $=i=>document.getElementById(i);
 const cv=$('cv'),cx=cv.getContext('2d'),field=$('field');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const KP='dobyj-vez-p2',KR='dobyj-vez-r2',KOLD='dobyj-vez-p1',VER='2.6.1';
+const KP='dobyj-vez-p2',KR='dobyj-vez-r2',KOLD='dobyj-vez-p1',VER='2.7.0';
 /* ---------- jazyk: texty jsou ve slovnících TXT v bloku nad hrou ---------- */
 let LG='cs',D=TXT.cs,nf=new Intl.NumberFormat('cs-CZ'),PR=new Intl.PluralRules('cs-CZ');
 const t=(k,...a)=>{let s=D[k];if(s==null)s=TXT.en[k];if(s==null)s=TXT.cs[k];if(s==null)return k;return a.length?String(s).replace(/\{(\d)\}/g,(m,i)=>a[i]):s};
@@ -1630,6 +1668,7 @@ $('list').addEventListener('click',e=>{
   if(t.closest('#o-snd')){P.snd=P.snd===0?1:0;if(P.snd)audioOn();opts();saveP();setTimeout(()=>snd('buy'),60);return}
   if(t.closest('#a-in')){aIn();return}
   if(t.closest('#a-out')){aOut();return}
+  if(t.closest('#a-bak')){showBaks();return}
   if(t.closest('#a-del')){clearTimeout(delT);if(delArm)aDel();else{delArm=1;aUI();delT=setTimeout(()=>{delArm=0;aUI()},3000)}return}
   if(t.closest('#o-vib')){P.vib=P.vib===0?1:0;opts();saveP();vib(40);return}
   b=t.closest('.up');if(b&&!b.disabled)buy(b.dataset.id);
@@ -1656,7 +1695,7 @@ $('e-go').addEventListener('click',()=>{newRun(P.sec);lastF='';$('end').hidden=t
 $('e-camp').addEventListener('click',()=>setTab('base'));
 $('i-go').addEventListener('click',()=>{infoOpen=false;$('info').hidden=true;snd('coin');if(awayPend){const s=awayPend;awayPend=0;away(s)}maybeDaily()});
 function maybeDaily(){
-  if(!P.help||helpOpen||infoOpen||awayOpen||dailyOpen||syncOpen||!$('xfer').hidden||(P.dz||{}).d===today())return;
+  if(!P.help||helpOpen||infoOpen||awayOpen||dailyOpen||syncOpen||bkOpen||!$('xfer').hidden||(P.dz||{}).d===today())return;
   const k=(P.dz.n||0)%7;
   $('dz').innerHTML=DZ0.map((_,i)=>'<span class="'+(i<k?'got':i===k?'now':'')+(i===6?' d7':'')+'"><small>'+(i===6?t('dz.d7'):t('dz.d',i+1))+'</small>'+(i<k?'✓':ICO.cry+fmt(dzAmt(i)))+'</span>').join('');
   $('dz-go').textContent=t('dz.go',fmt(dzAmt(k)));
@@ -1774,13 +1813,15 @@ async function sbF(path,o={},again){
 async function aGet(){const r=await sbF('/rest/v1/saves?select=data,updated_at&user_id=eq.'+AC.uid);if(r.s!==200||!Array.isArray(r.j))throw r;return r.j[0]||null}
 // Nahraje postup. base = značka postupu, který má v účtu být (prázdná = účet je zatím bez postupu).
 // Vrátí 1, když se uložilo, 0, když se mezitím postup v účtu změnil z jiného zařízení.
-async function aPush(base,anc,ka,ow){
-  saveRun();
-  const d={v:VER,sid:rid(),anc:base?[base].concat(anc||[]).slice(0,40):[],P,S:Object.assign({},S,{u:[]})};if(ow)d.ow='1';
-  const row={data:d,best:bestOf(P),crystals:Math.floor(P.cr||0),game_version:VER},fp=fpOf(P,S);
+// src = jiný postup než ten ve hře, {P,S} (vrácení zálohy).
+async function aPush(base,anc,ka,ow,src){
+  if(!src)saveRun();
+  const p=src?src.P:P,s=src?src.S:S;
+  const d={v:VER,sid:rid(),anc:base?[base].concat(anc||[]).slice(0,40):[],P:p,S:s?Object.assign({},s,{u:[]}):null};if(ow)d.ow='1';
+  const row={data:d,best:bestOf(p),crystals:Math.floor(p.cr||0),game_version:VER},fp=fpOf(p,s);
   if(!base)row.user_id=AC.uid;
   const body=JSON.stringify(row);
-  AC.tr=[{sid:d.sid,fp}].concat(AC.tr||[]).slice(0,6);aSave();
+  if(!src){AC.tr=[{sid:d.sid,fp}].concat(AC.tr||[]).slice(0,6);aSave()}
   const r=await sbF(base?'/rest/v1/saves?user_id=eq.'+AC.uid+'&data->>sid=eq.'+encodeURIComponent(base)+'&select=updated_at':'/rest/v1/saves?select=updated_at',
     {m:base?'PATCH':'POST',body,h:{Prefer:'return=representation'},ka:ka&&body.length<60000});
   if((r.s===200||r.s===201)&&Array.isArray(r.j)&&r.j.length){AC.sid=d.sid;AC.anc=d.anc;AC.fp=fp;AC.ok=Date.parse(r.j[0].updated_at)||Date.now();AC.tr=[];aSave();return 1}
@@ -1875,9 +1916,10 @@ function aStTxt(){
 }
 function accHtml(){
   let h='<h3>'+t('o.acc')+'</h3>';
+  const bk=aOn()||bkItems().dev.length?'<div class="opt"><span><b>'+t('b.row')+'</b><small>'+t('b.rowd')+'</small></span><button class="tg" id="a-bak">'+t('b.open')+'</button></div>':'';
   if(aOn())h+='<div class="opt"><span><b>'+t('a.who',escH(AC.em||''))+'</b><small>'+aStTxt()+'</small></span><button class="tg" id="a-out">'+t('a.out')+'</button></div>'
-    +'<div class="opt"><span><b>'+t('a.del')+'</b><small>'+t('a.deld')+'</small></span><button class="tg" id="a-del" aria-pressed="'+!!delArm+'">'+(delArm?t('o.really'):t('a.delb'))+'</button></div>';
-  else{const x=!!(AC&&AC.x);h+='<div class="opt"><span><b>'+t(x?'a.exp':'a.in')+'</b><small>'+(aMsg||t(x?'a.expd':'a.ind'))+'</small></span><button class="tg" id="a-in">'+t('a.go')+'</button></div>'}
+    +bk+'<div class="opt"><span><b>'+t('a.del')+'</b><small>'+t('a.deld')+'</small></span><button class="tg" id="a-del" aria-pressed="'+!!delArm+'">'+(delArm?t('o.really'):t('a.delb'))+'</button></div>';
+  else{const x=!!(AC&&AC.x);h+='<div class="opt"><span><b>'+t(x?'a.exp':'a.in')+'</b><small>'+(aMsg||t(x?'a.expd':'a.ind'))+'</small></span><button class="tg" id="a-in">'+t('a.go')+'</button></div>'+bk}
   return h+'<p class="note">'+t('a.priv')+'</p>';
 }
 function aUI(){
@@ -1886,6 +1928,75 @@ function aUI(){
   const k=$('h-accok');k.hidden=!aOn();if(aOn())k.innerHTML=t('h.accok','<b>'+escH(AC.em||'')+'</b>');
 }
 $('h-acc').addEventListener('click',aIn);
+
+/* ---------- zálohy postupu: vrácení starší verze ---------- */
+// Záloha v zařízení (KB) vzniká, když hra převezme postup z účtu nebo když hráč vrátí zálohu.
+// Zálohy v účtu (save_backups) dělá databáze sama. Prázdné a se současným postupem shodné zálohy se neukazují.
+let bkOpen=false,bkRows=null,bkErr=0,bkMsg='',bkArm='',bkT=0,bkMap={};
+// Při vrácení zálohy zůstane ze současného postupu: vzhled, zvuk, vibrace, ovládání, jazyk, denní zásoby a přečtené novinky.
+const BKEEP=['skin','crt','snd','vib','auto','bulk','lang','dz','nv'];
+const bkOk=d=>!!(d&&d.P&&typeof d.P.cr==='number'&&!freshP(d.P));
+const bkLoc=()=>{try{return JSON.parse(localStorage.getItem(KB)||'null')}catch(e){return null}};
+// Klíč postupu pro porovnání záloh: jen to, co hráč pozná (bez statistik a rozehraného útoku).
+const bkKey=p=>stab([Math.floor(p.cr||0),bestOf(p),p.bs||{},p.lv||{},p.un||{},p.tr||{},p.ms||{}]);
+function bkItems(){
+  const cur=bkKey(P),grp=list=>{  // v každé skupině jen jednou, a nic stejného jako současný postup
+    const seen=new Set([cur]),out=[];
+    for(const [k,at,d] of list){if(!bkOk(d))continue;const f=bkKey(d.P);if(seen.has(f))continue;seen.add(f);out.push({k,at:at||0,P:d.P,S:okRun(d.S)?d.S:null})}
+    return out;
+  };
+  const kb=bkLoc(),dev=grp(kb?[['d',kb.at,kb]]:[]),acc=grp((bkRows||[]).map(r=>['s'+r.id,Date.parse(r.saved_at),r.data]));
+  bkMap={};dev.concat(acc).forEach(x=>{bkMap[x.k]=x});
+  return {dev,acc};
+}
+function bkUI(){
+  if(!bkOpen)return;
+  const {dev,acc}=bkItems(),busy=aBusy||noSave,msg=k=>'<p class="mut">'+t(k)+'</p>';
+  const sum=p=>{const c=Math.floor(p.cr||0);return t('sy.sum',bestOf(p),fmt(c),pw(c,'cry'))};
+  const row=x=>'<div class="opt"><span><b>'+(x.at?t('b.when',agoT(x.at)):t('b.row'))+'</b><small>'+sum(x.P)+'</small></span><button class="tg" data-bk="'+x.k+'" aria-pressed="'+(bkArm===x.k)+'"'+(busy?' disabled':'')+'>'+t(bkArm===x.k?'o.really':'b.go')+'</button></div>';
+  let h='<div class="opt"><span><b>'+t('b.now')+'</b><small>'+sum(P)+'</small></span></div>';
+  if(bkMsg)h+='<p role="status">'+bkMsg+'</p>';
+  h+='<h3>'+t('b.dev')+'</h3>'+(dev.length?dev.map(row).join(''):msg('b.noned'));
+  h+='<h3>'+t('b.acc')+'</h3>'+(!aOn()?msg('b.in'):bkErr?msg('b.err'):!bkRows?msg('b.wait'):acc.length?acc.map(row).join(''):msg('b.nonea'));
+  $('bk-l').innerHTML=h;
+}
+function showBaks(){
+  bkOpen=true;bkRows=null;bkErr=0;bkMsg='';bkArm='';$('baks').hidden=false;bkUI();
+  if(!aOn())return;
+  if(navigator.onLine===false){bkErr=1;bkUI();return}
+  sbF('/rest/v1/save_backups?select=id,saved_at,data&user_id=eq.'+AC.uid+'&order=saved_at.desc&limit=5')
+    .then(r=>{if(r.s!==200||!Array.isArray(r.j))throw r;bkRows=r.j}).catch(()=>{bkErr=1}).finally(()=>{bkUI();aUI()});
+}
+function hideBaks(){bkOpen=false;bkArm='';bkMsg='';clearTimeout(bkT);$('baks').hidden=true}
+// Vrátí zálohu. V účtu ji zapíše jako přepsání (databáze si současný postup schová), v zařízení dá současný postup do zálohy.
+async function bkGo(x){
+  if(aBusy||noSave)return;
+  const np=Object.assign({},x.P,{ts:Date.now()}),ns=x.S;
+  for(const k of BKEEP){if(k in P)np[k]=P[k];else delete np[k]}
+  if(aOn()){
+    if(navigator.onLine===false){bkMsg=t('b.off');bkUI();return}
+    aBusy=1;bkMsg=t('b.busy');bkUI();
+    let v;try{v=await aPush(AC.sid||'',AC.anc||[],0,1,{P:np,S:ns})}catch(e){v=e&&e.c===401?'exp':'off'}
+    aBusy=0;
+    if(v!==1){bkMsg=t(v==='exp'?'b.exp':v===0?'b.chg':'b.off');bkUI();aUI();if(v===0)aRun('show');return}
+  }
+  try{
+    saveRun();
+    localStorage.setItem(KB,JSON.stringify({at:Date.now(),P,S:Object.assign({},S,{u:[]})}));
+    localStorage.setItem(KP,JSON.stringify(np));
+    if(ns)localStorage.setItem(KR,JSON.stringify(ns));else localStorage.removeItem(KR);
+    sessionStorage.setItem('dv-rest','1');
+  }catch(e){bkMsg=t('b.off');bkUI();return}
+  noSave=1;location.reload();
+}
+$('bk-x').addEventListener('click',hideBaks);
+$('bk-l').addEventListener('click',e=>{
+  const b=e.target.closest('[data-bk]');if(!b||b.disabled)return;
+  const k=b.dataset.bk,x=bkMap[k];if(!x)return;
+  clearTimeout(bkT);
+  if(bkArm!==k){bkArm=k;bkMsg='';bkUI();bkT=setTimeout(()=>{bkArm='';bkUI()},3000);return}
+  bkArm='';bkGo(x);
+});
 addEventListener('visibilitychange',()=>{
   if(document.hidden){saveRun();aHide();hideAt=Date.now();return}
   const back=()=>{if(noSave)return;if(P.ts&&P.help&&!helpOpen)away((Date.now()-P.ts)/1000);maybeDaily()};
@@ -1894,7 +2005,7 @@ if(navigator.serviceWorker)navigator.serviceWorker.getRegistration().then(r=>r&&
 $('ios-ok').addEventListener('click',()=>{$('ios').hidden=true});
 function chLang(l){
   if(l===LG||!TXT[l])return;
-  setLang(l);saveP();buildAbil();lastF='';buildList();hud();setSpd();setPause(paused);aUI();snd('buy');
+  setLang(l);saveP();buildAbil();lastF='';buildList();hud();setSpd();setPause(paused);aUI();bkUI();snd('buy');
   if(!$('end').hidden)showEnd();
   if(!$('info').hidden&&$('xfer').hidden)showNews();
 }
@@ -1904,7 +2015,7 @@ addEventListener('pagehide',()=>{saveRun();saveP();aHide()});
 
 function frame(ts){
   const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;tNow=ts/1000;
-  const run=!paused&&!helpOpen&&!awayOpen&&!infoOpen&&!dailyOpen&&!syncOpen&&!S.over;
+  const run=!paused&&!helpOpen&&!awayOpen&&!infoOpen&&!dailyOpen&&!syncOpen&&!bkOpen&&!S.over;
   if(run){P.st.time+=dt;let t=dt*speed;while(t>1e-6&&!S.over){const s=Math.min(t,1/45);step(s);t-=s}}
   if(!paused)fx(dt*speed);
   draw(tNow);
@@ -1956,7 +2067,7 @@ function start(d){
     if(S.over)showEnd();
     if(P.help&&ts0&&!migB){const sec=(Date.now()-ts0)/1000;if(infoOpen)awayPend=sec;else away(sec)}
     maybeDaily();
-    try{if(sessionStorage.getItem('dv-took')){sessionStorage.removeItem('dv-took');text(TX,CY-48,t('c.took'),C.ink,3,22)}else if(aJust&&aOn())text(TX,CY-48,t('c.in'),C.ink,3,22)}catch(e){}
+    try{const ss=sessionStorage,k=ss.getItem('dv-took')?'c.took':ss.getItem('dv-rest')?'c.rest':aJust&&aOn()?'c.in':'';ss.removeItem('dv-took');ss.removeItem('dv-rest');if(k)text(TX,CY-48,t(k),C.ink,3,22)}catch(e){}
   };
   if(aOn()&&navigator.onLine!==false){let dn=0;const f=()=>{if(!dn){dn=1;aLater(go)}};aRun('start').then(f,f);setTimeout(f,4000)}
   else{if(aOn())aSt='off';go()}

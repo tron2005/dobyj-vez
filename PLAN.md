@@ -35,7 +35,7 @@ Domluveno 23. 12. 2026. Inspirace žánrem idle tower defense, ale vlastní jmé
 
 ## Účet a přenos postupu podle hráče (hotovo ve verzi 2.6.0)
 
-Hotovo 24. 12. 2026: přihlášení přes Google, ukládání do Supabase, volba při rozporu, zálohy, odhlášení a smazání účtu, zásady ochrany údajů. Zbývá: vyzkoušet přihlášení na iPhonu (aplikace na ploše) a případně tlačítko pro obnovení zálohy přímo ve hře (zatím jde obnovit ručně v Supabase).
+Hotovo 24. 12. 2026: přihlášení přes Google, ukládání do Supabase, volba při rozporu, zálohy, odhlášení a smazání účtu, zásady ochrany údajů. Vrácení zálohy přímo ve hře je hotové ve verzi 2.7.0 (Volby, část Účet, Zálohy postupu). Zbývá: vyzkoušet přihlášení na iPhonu (aplikace na ploše).
 
 Cíl: postup patří hráči, ne telefonu. Hráč se přihlásí na telefonu i na počítači a na obou má stejnou hru. Účet je dobrovolný a hra jde hrát i bez něj a bez internetu.
 

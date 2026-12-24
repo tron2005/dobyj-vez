@@ -2,6 +2,13 @@
 
 Anglicky: [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## 2.7.0 — 24. 12. 2026
+
+- **Zálohy postupu.** Ve Volbách v části Účet je nové okno Zálohy postupu. Nahoře ukáže, co máš teď, a pod tím starší verze postupu: zálohu v tomhle zařízení a zálohy v účtu. U každé je čas uložení, rekord a krystaly.
+- Zálohu vrátíš tlačítkem Vrátit a potvrdíš druhým klepnutím. Současný postup se přitom uloží jako záloha, takže se k němu dá vrátit. Kdo je přihlášený, tomu se vrácený postup zapíše i do účtu, takže ho dostanou i ostatní zařízení.
+- Hra zálohuje sama: v účtu zhruba každých 6 hodin a vždy, než se postup v účtu přepíše, v zařízení vždy, když převezme postup z účtu.
+- Vrácení zálohy změní jen postup. Vzhled, zvuk, vibrace, ovládání i jazyk zůstanou, jak je máš teď. Denní zásoby ani odměnu za dobu, kdy byla hra zavřená, znovu nedostaneš. Prázdné zálohy a zálohy stejné jako současný postup se neukazují.
+
 ## 2.6.1 — 24. 12. 2026
 
 - Oprava: po přihlášení z úvodního návodu tlačítko „Přihlásit přes Google“ zůstávalo vidět, takže to vypadalo, že se přihlášení nepovedlo. Teď zmizí a návod napíše, který účet je připojený. Na bojišti se krátce objeví „Přihlášeno do účtu“.
