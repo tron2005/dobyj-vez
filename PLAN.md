@@ -33,9 +33,9 @@ Domluveno 23. 12. 2026. Inspirace žánrem idle tower defense, ale vlastní jmé
 - Zapnuté můžou být jen dva nebo tři naráz.
 - Možná vlastní vzácná měna – jádra ze strážních lodí.
 
-## Účet a přenos postupu podle hráče (schváleno, další na řadě)
+## Účet a přenos postupu podle hráče (hotovo ve verzi 2.6.0)
 
-Stav 24. 12. 2026: projekt „dobyj-vez“ v Supabase je založený (Frankfurt, zdarma). Chybí přihlašovací klíč Google a samotné připojení hry. Texty účtu musí být v obou slovnících (česky i anglicky).
+Hotovo 24. 12. 2026: přihlášení přes Google, ukládání do Supabase, volba při rozporu, zálohy, odhlášení a smazání účtu, zásady ochrany údajů. Zbývá: vyzkoušet přihlášení na iPhonu (aplikace na ploše) a případně tlačítko pro obnovení zálohy přímo ve hře (zatím jde obnovit ručně v Supabase).
 
 Cíl: postup patří hráči, ne telefonu. Hráč se přihlásí na telefonu i na počítači a na obou má stejnou hru. Účet je dobrovolný a hra jde hrát i bez něj a bez internetu.
 

@@ -2,6 +2,16 @@
 
 Anglicky: [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## 2.6.0 — 24. 12. 2026
+
+- **Postup v účtu Google.** Ve Volbách je nová část Účet. Kdo se přihlásí přes Google, má postup uložený v účtu a hraje se stejným postupem na telefonu i na počítači. Účet je dobrovolný, bez něj se hraje jako dosud.
+- Hra ukládá do účtu průběžně (zhruba každých 30 s) a při zavření. Po spuštění se sama podívá, jestli v účtu není novější postup z jiného zařízení, a převezme ho.
+- Když se hrálo na dvou zařízeních zvlášť (třeba bez internetu), hra se zeptá, který postup nechat. U obou ukáže rekord a krystaly a doporučí ten s větším postupem. Druhý si schová jako zálohu.
+- Na novém zařízení nabízí přihlášení už úvodní návod („Hraješ už na jiném zařízení?“).
+- Bez internetu se hraje dál, postup se do účtu uloží po připojení.
+- Ve Volbách jde účet odhlásit i smazat i s postupem. Odkaz na zásady ochrany osobních údajů je tamtéž.
+- Oprava: odměna za dobu, kdy byla hra zavřená, se teď počítá i po úplném vypnutí aplikace (dřív jen po návratu z pozadí). Ukáže se až po Novinkách.
+
 ## 2.5.0 — 24. 12. 2026
 
 - Hra je teď i **anglicky**. Jazyk přepneš ve Volbách nahoře (řádek Jazyk · Language) nebo přímo v návodu. Hra si ho pamatuje.

@@ -6,6 +6,8 @@ Hra běží v prohlížeči a dá se přidat na plochu telefonu jako aplikace (P
 
 Hra je česky a anglicky. Jazyk se přepíná ve Volbách nebo v návodu.
 
+Postup se dá uložit do účtu Google (Volby → Účet). Pak je stejný na telefonu i na počítači. Bez přihlášení zůstává jen v zařízení.
+
 **English:** *Dobyj věž* (“Conquer the Tower”) is a reverse tower defense in space with a retro vector look: instead of defending the tower, you send your fleet to take it floor by floor. Play it at https://tron2005.github.io/dobyj-vez/ – it switches to English automatically when your phone is not set to Czech.
 
 ### Jak přidat další jazyk
@@ -39,7 +41,7 @@ Otevřete adresu hry v telefonu (po zveřejnění na GitHub Pages: `https://tron
 
 **iPhone (Safari):** otevřete nabídku **Sdílet** (čtvereček se šipkou, v novějším Safari pod tlačítkem •••), zvolte **Přidat na plochu** a potvrďte **Přidat**.
 
-Postup ve hře se ukládá jen v tom zařízení a prohlížeči, kde hrajete. Na iPhonu má hra přidaná na plochu vlastní úložiště, oddělené od Safari.
+Bez přihlášení se postup ukládá jen v tom zařízení a prohlížeči, kde hrajete. Na iPhonu má hra přidaná na plochu vlastní úložiště, oddělené od Safari. S účtem Google (Volby → Účet) se postup přenáší mezi zařízeními. Na iPhonu je přihlášení zatím nevyzkoušené.
 
 ## Soubory
 
@@ -50,7 +52,17 @@ Postup ve hře se ukládá jen v tom zařízení a prohlížeči, kde hrajete. N
 | `sw.js` | offline režim: hra se načítá z mezipaměti a novou verzi si stáhne na pozadí |
 | `icons/icon.svg` | zdroj ikony |
 | `icons/make-icons.sh` | z `icon.svg` vyrobí PNG ikony (potřebuje Chrome a Python s Pillow) |
-| `CHANGELOG.md` | co je nového v každé verzi |
+| `CHANGELOG.md`, `CHANGELOG.en.md` | co je nového v každé verzi (česky, anglicky) |
+| `privacy.html` | zásady ochrany osobních údajů (česky a anglicky), odkazuje na ně Google i hra |
+
+## Účet a ukládání postupu
+
+- **Server:** projekt `dobyj-vez` v Supabase (Frankfurt, zdarma), adresa `https://lbjvnwjknpgwywdhwfjx.supabase.co`. Ve hře je jen veřejný klíč (`SBK`), který sám nic neodemkne.
+- **Tabulky:** `saves` (jeden řádek na hráče: postup, rekord, krystaly, verze, čas) a `save_backups` (nejvýš 5 starších verzí). Každý hráč smí číst a měnit jen svůj řádek, nepřihlášený nic. Zálohy zapisuje jen databáze sama: nejvýš jednou za 6 hodin, vždy když by se snížil rekord a vždy když hráč při rozporu přepíše postup v účtu.
+- **Smazání účtu:** funkce `delete_my_account()` smaže účet volajícího i s postupem a zálohami.
+- **Přihlášení:** Google, klíč je v Google Cloud v projektu „Dobyj vez“. Návratová adresa po přihlášení musí být v Supabase povolená (`https://tron2005.github.io/dobyj-vez/**`).
+- **V kódu:** blok „účet Google a ukládání postupu“ v `index.html`. Každé uložení má značku a seznam předchozích značek. Podle nich zařízení pozná, jestli postup v účtu navazuje na jeho vlastní (pak ho převezme), nebo jestli se hrálo zvlášť (pak se hráče zeptá).
+- **Pozor:** bezplatný projekt Supabase se uspí, když ho týden nikdo nepoužije. V přehledu Supabase ho jde probudit.
 
 ## Vyzkoušení na počítači
 
@@ -62,6 +74,6 @@ Pak otevřete `http://localhost:8000/`. Offline režim funguje jen přes `http:/
 
 ## Nová verze
 
-1. Do `CHANGELOG.md` připište nahoru sekci s novinkami.
+1. Do `CHANGELOG.md` i `CHANGELOG.en.md` připište nahoru sekci s novinkami a do slovníků `TXT` (`cs` i `en`) položku `news`.
 2. Zvyšte číslo verze v `sw.js` (`CACHE`) a v `index.html` (`VER`, ukazuje se ve Volbách).
 3. Nahrajte změny na GitHub. Hráči dostanou novou verzi při druhém spuštění hry po nahrání.

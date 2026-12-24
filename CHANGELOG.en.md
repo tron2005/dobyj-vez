@@ -2,6 +2,16 @@
 
 Czech version with older releases: [CHANGELOG.md](CHANGELOG.md).
 
+## 2.6.0 — 24 Dec 2026
+
+- **Progress in your Google account.** Options has a new Account section. Sign in with Google and your progress is saved to your account, so you can play on your phone and computer with the same progress. The account is optional; without it the game works as before.
+- The game saves to your account as you play (about every 30 s) and when you close it. When it starts, it checks your account for newer progress from another device and takes it over.
+- If you played on two devices separately (for example offline), the game asks which progress to keep. It shows the record and crystals of both and recommends the one with more progress. The other one is kept as a backup.
+- On a new device, the opening guide already offers to sign in (“Already playing on another device?”).
+- Without internet you keep playing; progress is saved to your account once you’re online.
+- In Options you can sign out or delete your account together with its progress. The privacy policy link is there too.
+- Fix: the reward for time the game was closed now also counts after the app was fully closed (before, only when returning from the background). It shows after What’s new.
+
 ## 2.5.0 — 24 Dec 2026
 
 - The game now speaks **English**. Switch the language at the top of Options (the Language · Jazyk row) or right in the guide. The game remembers it.
