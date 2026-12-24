@@ -71,6 +71,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 .ab i:empty{display:none}
 .over{position:absolute;inset:0;display:flex;padding:14px;background:color-mix(in srgb,var(--bg) 55%,transparent);overflow:auto;z-index:5}
 .over[hidden]{display:none}
+[hidden]{display:none!important}
 #sync{position:fixed;z-index:25;background:color-mix(in srgb,var(--bg) 82%,transparent)}
 .pick{display:block;width:100%;text-align:left;border:1.5px solid var(--acc);padding:8px 12px;margin-top:8px;color:var(--ink)}
 .pick b{display:block;font-size:22px}
@@ -80,6 +81,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 .pick:active{transform:translateY(1px)}
 #acc{display:flex;flex-direction:column;gap:7px}
 #acc b{overflow-wrap:anywhere}
+.stk p{margin:8px 0 0;font-size:18px;line-height:1.15;overflow-wrap:anywhere}
 .note a{color:var(--acc)}
 #help{position:fixed;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
 #help .card,#end .card,#info .card,#daily .card{padding-bottom:0}
@@ -259,8 +261,9 @@ aside{background:var(--bg);height:42%;max-height:400px;display:flex;flex-directi
         <p id="h-mig" hidden></p>
         <ul data-l="help.list"></ul>
         <p class="mut" data-h="help.look"></p>
-        <p class="mut" id="h-acct" data-t="h.acct" hidden></p>
-        <div class="stk"><button class="pri" id="h-go" data-t="help.go"></button>
+        <div class="stk"><p class="mut" id="h-acct" data-t="h.acct" hidden></p>
+        <p class="mut" id="h-accok" hidden></p>
+        <button class="pri" id="h-go" data-t="help.go"></button>
         <button class="sec" id="h-acc" data-t="a.google" hidden></button></div>
       </div>
     </div>
@@ -361,7 +364,7 @@ lname:'Čeština',loc:'cs-CZ',dc:',',pc:' %',big:[' tis.',' mil.',' mld.',' bil.
 'a.del':'Smazat účet','a.deld':'Smaže účet i postup uložený v něm. Postup v tomhle zařízení zůstane.','a.delb':'Smazat',
 'a.gone':'Účet je smazaný. Postup v tomhle zařízení zůstal.','a.delf':'Smazat se nepovedlo. Zkus to znovu, až bude internet.',
 'a.exp':'Přihlášení vypršelo','a.expd':'Přihlas se znovu, ať se postup dál ukládá.','a.fail':'Přihlášení se nepovedlo. Zkus to znovu.',
-'h.acct':'Hraješ už na jiném zařízení? Přihlas se a postup se přenese.',
+'h.acct':'Hraješ už na jiném zařízení? Přihlas se a postup se přenese.','h.accok':'Účet {0} je připojený. Postup se ukládá do účtu.','c.in':'Přihlášeno do účtu',
 'sy.h':'KTERÝ POSTUP NECHAT?','sy.t':'V účtu je jiný postup než v tomhle zařízení. Vyber, se kterým chceš hrát dál. Ten druhý se přepíše, hra si ho ale schová jako zálohu.',
 'sy.acc':'Postup z účtu','sy.dev':'Postup z tohoto zařízení','sy.sum':'Rekord: {0}. patro · {1} {2}','sy.when':'uloženo {0}','sy.rec':'Je v něm víc postupu.',
 'c.took':'Postup z účtu načten',
@@ -494,7 +497,10 @@ resume:'Pokračovat',pause:'Pozastavit','n.h':'NOVINKY VE VERZI {0}','n.v':'VERZ
 'm.tr':'Za patra, která už máš, dostáváš <b>{0} {1}</b>. Najdeš je na Základně.',
 'm.22':'Některá vylepšení v <b>Dílně</b> se teď odemykají natrvalo za krystaly.','m.22b':' Co jsi měl v posledním útoku, zůstává odemčené: {0}.',
 'm.mig':'Vítej ve vesmírné verzi. Za postup ze starší verze dostáváš <b>{0} {1}</b>.',
-news:[{v:'2.6.0',l:[
+news:[{v:'2.6.1',l:[
+'Oprava: po přihlášení v úvodním návodu tlačítko „Přihlásit přes Google“ zmizí a návod ukáže připojený účet.',
+'Když je v účtu jen prázdný postup (třeba z počítače, kde jsi jen otevřel návod), zařízení s odehraným postupem ho nahradí bez ptaní. Prázdný zůstane jako záloha.'
+]},{v:'2.6.0',l:[
 'Postup se dá uložit do účtu Google. Ve Volbách v části Účet se přihlas a hraj na telefonu i na počítači se stejným postupem.',
 'Hra se při spuštění sama podívá, jestli nemáš v účtu novější postup. Když se postupy liší, zeptá se, který nechat.',
 'Oprava: odměna za dobu, kdy byla hra zavřená, se teď počítá i po úplném vypnutí aplikace.'
@@ -535,7 +541,7 @@ lname:'English',loc:'en-US',dc:'.',pc:'%',big:['k','M','B','T'],
 'a.del':'Delete account','a.deld':'Deletes your account and the progress saved in it. Progress on this device stays.','a.delb':'Delete',
 'a.gone':'Account deleted. Progress on this device stays.','a.delf':'Couldn’t delete. Try again when you’re online.',
 'a.exp':'Signed out','a.expd':'Sign in again to keep saving your progress.','a.fail':'Sign-in didn’t work. Please try again.',
-'h.acct':'Already playing on another device? Sign in to bring your progress.',
+'h.acct':'Already playing on another device? Sign in to bring your progress.','h.accok':'Account {0} is connected. Your progress is saved to it.','c.in':'Signed in',
 'sy.h':'WHICH PROGRESS TO KEEP?','sy.t':'Your account has different progress than this device. Choose which one to keep playing. The other one is replaced, but the game keeps a backup.',
 'sy.acc':'Progress in your account','sy.dev':'Progress on this device','sy.sum':'Record: floor {0} · {1} {2}','sy.when':'saved {0}','sy.rec':'It has more progress.',
 'c.took':'Progress loaded from account',
@@ -668,7 +674,10 @@ resume:'Resume',pause:'Pause','n.h':'WHAT’S NEW IN {0}','n.v':'VERSION {0}',
 'm.tr':'For floors you already have you get <b>{0} {1}</b>. You’ll find them at the Base.',
 'm.22':'Some <b>Workshop</b> upgrades now unlock for good with crystals.','m.22b':' What you had in your last attack stays unlocked: {0}.',
 'm.mig':'Welcome to the space version. For your progress in the older version you get <b>{0} {1}</b>.',
-news:[{v:'2.6.0',l:[
+news:[{v:'2.6.1',l:[
+'Fix: after signing in from the opening guide, the “Sign in with Google” button disappears and the guide shows the connected account.',
+'If your account only holds empty progress (say, from a computer where you just opened the guide), a device with real progress replaces it without asking. The empty one is kept as a backup.'
+]},{v:'2.6.0',l:[
 'You can now save your progress to a Google account. Sign in under Account in Options and play on your phone and computer with the same progress.',
 'When it starts, the game checks your account for newer progress. If the two differ, it asks which one to keep.',
 'Fix: the reward for time the game was closed now also counts after the app was fully closed.'
@@ -689,7 +698,7 @@ news:[{v:'2.6.0',l:[
 const $=i=>document.getElementById(i);
 const cv=$('cv'),cx=cv.getContext('2d'),field=$('field');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const KP='dobyj-vez-p2',KR='dobyj-vez-r2',KOLD='dobyj-vez-p1',VER='2.6.0';
+const KP='dobyj-vez-p2',KR='dobyj-vez-r2',KOLD='dobyj-vez-p1',VER='2.6.1';
 /* ---------- jazyk: texty jsou ve slovnících TXT v bloku nad hrou ---------- */
 let LG='cs',D=TXT.cs,nf=new Intl.NumberFormat('cs-CZ'),PR=new Intl.PluralRules('cs-CZ');
 const t=(k,...a)=>{let s=D[k];if(s==null)s=TXT.en[k];if(s==null)s=TXT.cs[k];if(s==null)return k;return a.length?String(s).replace(/\{(\d)\}/g,(m,i)=>a[i]):s};
@@ -1709,7 +1718,7 @@ $('x-a').addEventListener('click',()=>{
 // jestli postup v účtu navazuje na ten jeho (pak ho jen převezme), nebo jestli se hrálo na dvou místech zvlášť (pak se hráče zeptá).
 const SB='https://lbjvnwjknpgwywdhwfjx.supabase.co',SBK='sb_publishable_-Seb8UnaM5ClqgQ1YuDrQg_Sd1PCz_O',KA='dobyj-vez-acc',KB='dobyj-vez-bak';
 const canAcc=inTop&&!window.claude&&/^https?:$/.test(location.protocol);
-let AC=null,aSt='',aBusy=0,aFirst=0,aMsg='',delArm=0,delT=0,syncOpen=false,syncR=null,aRef=null,hideAt=0,L0='',ts0=0,aWait=[],awayPend=0;
+let AC=null,aSt='',aBusy=0,aFirst=0,aMsg='',delArm=0,delT=0,syncOpen=false,syncR=null,aRef=null,hideAt=0,L0='',ts0=0,aWait=[],awayPend=0,aJust=0;
 try{AC=JSON.parse(localStorage.getItem(KA)||'null')}catch(e){}
 const aSave=()=>{try{AC?localStorage.setItem(KA,JSON.stringify(AC)):localStorage.removeItem(KA)}catch(e){}};
 const aOn=()=>!!(canAcc&&AC&&AC.rt&&!AC.x);
@@ -1721,7 +1730,8 @@ function fpOf(p,s){
   let h=2166136261;for(let i=0;i<x.length;i++){h^=x.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)+'.'+x.length;
 }
 const bestOf=p=>{let b=(p&&p.best)||0;for(const k in (p&&p.bs)||{})b=Math.max(b,p.bs[k]||0);return b};
-const fresh=()=>!P.help||bestOf(P)<=1&&!Object.keys(P.lv||{}).length&&!Object.keys(P.un||{}).length;
+const freshP=p=>!!p&&(!p.help||bestOf(p)<=1&&!Object.keys(p.lv||{}).length&&!Object.keys(p.un||{}).length);
+const fresh=()=>freshP(P);
 const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 function b64u(s){const b=atob(s.replace(/-/g,'+').replace(/_/g,'/')),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new TextDecoder().decode(u)}
 const jwtP=at=>{try{return JSON.parse(b64u(at.split('.')[1]))}catch(e){return {}}};
@@ -1737,7 +1747,7 @@ function aHash(){
   history.replaceState(null,'',location.pathname+location.search);
   if(!at||!q.get('refresh_token')){aMsg=t('a.fail');return}
   const p=jwtP(at);if(!AC||AC.uid!==p.sub)AC={};
-  aTok(at,q.get('refresh_token'),q.get('expires_in'));
+  aTok(at,q.get('refresh_token'),q.get('expires_in'));aJust=1;
 }
 function aGone(){if(AC){AC.x=1;AC.at=AC.rt='';aSave()}}
 // Po odhlášení zůstane jen anonymní značka posledního uložení, ať po novém přihlášení stejného účtu hra pozná svůj postup.
@@ -1791,7 +1801,8 @@ async function aCheck(L,dep=0){
   if(m){mark(m[1]);return L===m[1]?'same':again(rs,ra)}
   if(fpOf(d.P,d.S)===L){mark(L);return 'same'}
   m=null;for(const x of ra){m=pts.find(y=>y[0]===x);if(m)break}  // nejnovější vlastní uložení, na které účet navazuje
-  if(m&&m[1]===L||!m&&fresh())return aTake(R);
+  if(m&&m[1]===L||fresh())return aTake(R);  // navazuje na nás a nic nového nemáme, nebo tu nic podstatného není
+  if(freshP(d.P))return await aPush(rs,ra,0,1)?'up':dep<2?aCheck(null,dep+1):'busy';  // v účtu není nic podstatného
   return aAsk(R);
 }
 function aTake(R){
@@ -1872,6 +1883,7 @@ function accHtml(){
 function aUI(){
   const e=$('acc');if(e)e.innerHTML=accHtml();
   const s=canAcc&&!aOn();$('h-acc').hidden=!s;$('h-acct').hidden=!s;
+  const k=$('h-accok');k.hidden=!aOn();if(aOn())k.innerHTML=t('h.accok','<b>'+escH(AC.em||'')+'</b>');
 }
 $('h-acc').addEventListener('click',aIn);
 addEventListener('visibilitychange',()=>{
@@ -1882,7 +1894,7 @@ if(navigator.serviceWorker)navigator.serviceWorker.getRegistration().then(r=>r&&
 $('ios-ok').addEventListener('click',()=>{$('ios').hidden=true});
 function chLang(l){
   if(l===LG||!TXT[l])return;
-  setLang(l);saveP();buildAbil();lastF='';buildList();hud();setSpd();setPause(paused);snd('buy');
+  setLang(l);saveP();buildAbil();lastF='';buildList();hud();setSpd();setPause(paused);aUI();snd('buy');
   if(!$('end').hidden)showEnd();
   if(!$('info').hidden&&$('xfer').hidden)showNews();
 }
@@ -1944,7 +1956,7 @@ function start(d){
     if(S.over)showEnd();
     if(P.help&&ts0&&!migB){const sec=(Date.now()-ts0)/1000;if(infoOpen)awayPend=sec;else away(sec)}
     maybeDaily();
-    try{if(sessionStorage.getItem('dv-took')){sessionStorage.removeItem('dv-took');text(TX,CY-48,t('c.took'),C.ink,3,22)}}catch(e){}
+    try{if(sessionStorage.getItem('dv-took')){sessionStorage.removeItem('dv-took');text(TX,CY-48,t('c.took'),C.ink,3,22)}else if(aJust&&aOn())text(TX,CY-48,t('c.in'),C.ink,3,22)}catch(e){}
   };
   if(aOn()&&navigator.onLine!==false){let dn=0;const f=()=>{if(!dn){dn=1;aLater(go)}};aRun('start').then(f,f);setTimeout(f,4000)}
   else{if(aOn())aSt='off';go()}

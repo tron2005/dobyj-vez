@@ -61,7 +61,8 @@ Bez přihlášení se postup ukládá jen v tom zařízení a prohlížeči, kde
 - **Tabulky:** `saves` (jeden řádek na hráče: postup, rekord, krystaly, verze, čas) a `save_backups` (nejvýš 5 starších verzí). Každý hráč smí číst a měnit jen svůj řádek, nepřihlášený nic. Zálohy zapisuje jen databáze sama: nejvýš jednou za 6 hodin, vždy když by se snížil rekord a vždy když hráč při rozporu přepíše postup v účtu.
 - **Smazání účtu:** funkce `delete_my_account()` smaže účet volajícího i s postupem a zálohami.
 - **Přihlášení:** Google, klíč je v Google Cloud v projektu „Dobyj vez“. Návratová adresa po přihlášení musí být v Supabase povolená (`https://tron2005.github.io/dobyj-vez/**`).
-- **V kódu:** blok „účet Google a ukládání postupu“ v `index.html`. Každé uložení má značku a seznam předchozích značek. Podle nich zařízení pozná, jestli postup v účtu navazuje na jeho vlastní (pak ho převezme), nebo jestli se hrálo zvlášť (pak se hráče zeptá).
+- **V kódu:** blok „účet Google a ukládání postupu“ v `index.html`. Každé uložení má značku a seznam předchozích značek. Podle nich zařízení pozná, jestli postup v účtu navazuje na jeho vlastní (pak ho převezme), nebo jestli se hrálo zvlášť (pak se hráče zeptá). Prázdný postup (nezavřený návod, nebo nejvýš 1. patro bez nákupů) se nikdy neptá: prázdné zařízení převezme postup z účtu a prázdný postup v účtu přepíše zařízení s odehraným postupem.
+- **Skryté prvky:** pravidlo `[hidden]{display:none!important}` drží skryté i prvky, kterým styl nastavuje `display` (třeba tlačítka `.pri` a `.sec`).
 - **Pozor:** bezplatný projekt Supabase se uspí, když ho týden nikdo nepoužije. V přehledu Supabase ho jde probudit.
 
 ## Vyzkoušení na počítači

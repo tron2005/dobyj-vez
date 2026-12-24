@@ -2,6 +2,13 @@
 
 Czech version with older releases: [CHANGELOG.md](CHANGELOG.md).
 
+## 2.6.1 — 24 Dec 2026
+
+- Fix: after signing in from the opening guide, the “Sign in with Google” button stayed visible, so it looked as if sign-in had failed. Now it disappears and the guide says which account is connected. The battlefield briefly shows “Signed in”.
+- The “Already playing on another device?” hint sits right above the guide’s buttons, so it shows without scrolling.
+- If your account only holds empty progress (guide never closed, or at most floor 1 with nothing bought), a device with real progress replaces it without asking. The empty progress is kept as a backup.
+- Hidden parts of the screen now always stay hidden, even when their style sets a different display.
+
 ## 2.6.0 — 24 Dec 2026
 
 - **Progress in your Google account.** Options has a new Account section. Sign in with Google and your progress is saved to your account, so you can play on your phone and computer with the same progress. The account is optional; without it the game works as before.

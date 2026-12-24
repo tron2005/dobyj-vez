@@ -2,6 +2,13 @@
 
 Anglicky: [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## 2.6.1 — 24. 12. 2026
+
+- Oprava: po přihlášení z úvodního návodu tlačítko „Přihlásit přes Google“ zůstávalo vidět, takže to vypadalo, že se přihlášení nepovedlo. Teď zmizí a návod napíše, který účet je připojený. Na bojišti se krátce objeví „Přihlášeno do účtu“.
+- Nápověda „Hraješ už na jiném zařízení?“ je v návodu hned nad tlačítky, ať je vidět bez posouvání.
+- Když je v účtu jen prázdný postup (nezavřený návod nebo nejvýš 1. patro bez nákupů), zařízení s odehraným postupem ho nahradí bez ptaní. Prázdný postup se uloží jako záloha.
+- Skryté části obrazovky jsou teď skryté vždy, i když jim styl dává jiné zobrazení.
+
 ## 2.6.0 — 24. 12. 2026
 
 - **Postup v účtu Google.** Ve Volbách je nová část Účet. Kdo se přihlásí přes Google, má postup uložený v účtu a hraje se stejným postupem na telefonu i na počítači. Účet je dobrovolný, bez něj se hraje jako dosud.
