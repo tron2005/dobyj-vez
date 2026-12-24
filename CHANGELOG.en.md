@@ -2,6 +2,15 @@
 
 Czech version with older releases: [CHANGELOG.md](CHANGELOG.md).
 
+## 3.2.0 — 24 Dec 2026
+
+- **Weekly challenge.** A five-minute attack where everyone flies the same borrowed fleet, so only what you buy in the Workshop matters. It opens once you take floor 10 and starts with a button on the left of the battlefield. Try as often as you like, the best attempt counts. Your regular attack waits and then carries on where it stopped.
+- **A different rule every Monday.** There are ten: Swarm, Full pockets, Glass and steel, Admiral, Firepower, Giants, Gold vein, Steady nerves, All guards and No superweapons. Then they start over.
+- **Rewards.** Floors 10, 20, 25, 30 and 35 of the challenge give you crystals, each reward once a week. The more crystals your regular attacks bring in, the bigger the rewards.
+- **Leaderboard.** It shows the ten best players and your place, for last week too. Just sign in and pick a nickname. Nobody will see your e-mail and you can leave at any time. During the challenge you see on which floor you pass the next player.
+- If you finish while offline, your result is sent to the leaderboard later by itself.
+- The word CRIT on the battlefield now also says how many times stronger the hit was.
+
 ## 3.1.0 — 24 Dec 2026
 
 - **Report a bug or an idea.** A new button in Options, right below the game version. Write what happened and the game adds its version, your device and browser type, how far you are, and the last errors it caught by itself. You see everything it adds before you send it. Your e-mail is not included. Send the message to anyone you like, for example on WhatsApp, or copy it. The game never sends anything by itself.

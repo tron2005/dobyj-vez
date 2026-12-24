@@ -2,6 +2,15 @@
 
 Anglicky: [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## 3.2.0 — 24. 12. 2026
+
+- **Výzva týdne.** Pětiminutový útok, ve kterém mají všichni stejnou půjčenou flotilu, takže rozhodují jen nákupy v Dílně. Otevře se po dobytí 10. patra a spustíš ji tlačítkem vlevo na bojišti. Pokusů můžeš mít, kolik chceš, platí ten nejlepší. Běžný útok zatím počká a pak pokračuje tam, kde skončil.
+- **Každé pondělí jiné pravidlo.** Je jich deset: Roj, Plná kapsa, Sklo a ocel, Admirál, Palebná síla, Obři, Zlatá žíla, Pevné nervy, Samá stráž a Bez superzbraní. Pak se střídají znovu od začátku.
+- **Odměny.** Za 10., 20., 25., 30. a 35. patro výzvy dostaneš krystaly, každou odměnu jednou za týden. Jsou tím větší, čím víc krystalů ti nosí běžné útoky.
+- **Žebříček.** Ukazuje deset nejlepších a tvoje místo, i za minulý týden. Stačí se přihlásit a vybrat si přezdívku. E-mail nikdo neuvidí a odejít jde kdykoli. Během výzvy je vidět, na kterém patře předběhneš dalšího hráče.
+- Když dohraješ bez internetu, výsledek se do žebříčku pošle později sám.
+- Nápis KRIT na bojišti teď řekne i to, kolikrát silnější rána byla.
+
 ## 3.1.0 — 24. 12. 2026
 
 - **Nahlásit chybu nebo nápad.** Nové tlačítko ve Volbách, hned pod verzí hry. Napíšeš, co se stalo, a hra přidá svou verzi, typ zařízení a prohlížeče, kam až jsi ve hře, a poslední chyby, které sama zachytila. Všechno, co přidá, vidíš předem. Tvůj e-mail v tom není. Zprávu pošleš, komu chceš, třeba přes WhatsApp, nebo si ji zkopíruješ. Hra sama nic nikam neposílá.

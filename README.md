@@ -33,6 +33,7 @@ Všechny texty jsou ve slovnících `TXT` na začátku `index.html` (blok nad k�
 - **Milníky** (10., 25., 50. patro a dál) dají jednou hodně krystalů.
 - **Trofeje:** v každém sektoru šest, za strážní lodě a milníky. Každá dává trvalý bonus. Sbírka i milníky jsou na Základně v části Trofeje.
 - **Zrychlení hry** (až 5×) si odemknete za krystaly na Základně v části Vylepšení. Rychlost se přepíná tlačítkem vpravo nahoře.
+- **Výzva týdne** (od 10. patra, tlačítko vlevo na bojišti): pětiminutový útok s půjčenou flotilou, která je pro všechny stejná. Každé pondělí platí jiné pravidlo. Za dobytá patra jsou krystaly, každá odměna jednou za týden. Přihlášení hráči s přezdívkou se porovnají v **žebříčku**.
 - **Denní zásoby:** každý den, kdy hru otevřete, dostanete krystaly. Sedmý den nejvíc. Vynechaný den nevadí.
 - V **Dílně** jde kupovat po jedné úrovni, po deseti nebo kolik stačí kredity (tlačítko „kupovat“ vedle částí dílny).
 - Verzi hry, novinky a jazyk najdete ve Volbách nahoře.
@@ -67,7 +68,8 @@ Bez přihlášení se postup ukládá jen v tom zařízení a prohlížeči, kde
 - **Server:** projekt `dobyj-vez` v Supabase (Frankfurt, zdarma), adresa `https://lbjvnwjknpgwywdhwfjx.supabase.co`. Ve hře je jen veřejný klíč (`SBK`), který sám nic neodemkne.
 - **Tabulky:** `saves` (jeden řádek na hráče: postup, rekord, krystaly, verze, čas) a `save_backups` (nejvýš 5 starších verzí). Každý hráč smí číst a měnit jen svůj řádek, nepřihlášený nic. Zálohy zapisuje jen databáze sama: nejvýš jednou za 6 hodin, vždy když by se snížil rekord a vždy když hráč při rozporu přepíše postup v účtu.
 - **Zálohy ve hře:** Volby → Účet → Zálohy postupu (okno `#baks`). Ukáže zálohu v zařízení (`localStorage` klíč `dobyj-vez-bak`, vzniká při převzetí postupu z účtu a při vrácení zálohy) a zálohy v účtu (`save_backups`, hra je jen čte). Vrácenou zálohu hra u přihlášeného zapíše do účtu jako přepsání, takže databáze uloží nahrazený postup. Nastavení (vzhled, zvuk, vibrace, ovládání, jazyk), denní zásoby a přečtené novinky zůstávají ze současného postupu.
-- **Smazání účtu:** funkce `delete_my_account()` smaže účet volajícího i s postupem a zálohami.
+- **Žebříček výzvy:** tabulky `players` (přezdívka) a `challenge_results` (nejlepší výsledek hráče v každém týdnu). Přímo se k nim přes API nikdo nedostane, hra volá čtyři funkce: `challenge_board(p_week)` vrátí prvních deset a volajícího, `challenge_submit(p_week, p_score, p_version)` zapíše lepší výsledek (jen běžící týden, první den i minulý), `set_nick(p_nick)` nastaví přezdívku a `leave_board()` smaže přezdívku i výsledky. Ven jde jen přezdívka a výsledek, nikdy e-mail ani id.
+- **Smazání účtu:** funkce `delete_my_account()` smaže účet volajícího i s postupem, zálohami, přezdívkou a výsledky.
 - **Přihlášení:** Google, klíč je v Google Cloud v projektu „Dobyj vez“. Návratová adresa po přihlášení musí být v Supabase povolená (`https://tron2005.github.io/dobyj-vez/**`).
 - **V kódu:** blok „účet Google a ukládání postupu“ v `index.html`. Každé uložení má značku a seznam předchozích značek. Podle nich zařízení pozná, jestli postup v účtu navazuje na jeho vlastní (pak ho převezme), nebo jestli se hrálo zvlášť (pak se hráče zeptá). Uložení, které může být ještě na cestě (`AC.tr`), si pamatuje, dokud účet nepostoupí, aby se po novém načtení stránky neptala na vlastní postup. Při návratu (znovu zobrazená hra, nebo první klepnutí po 20 s klidu v otevřeném okně) porovnává postup z okamžiku návratu, ne z chvíle, kdy účet odpoví a útok už zase běží.
 - **Dvě zařízení najednou:** uložení nese i čas posledního dotyku hráče (`ia`, v čase serveru). Když se dvě otevřené hry rozejdou, platí ta, na kterou hráč sáhl později. Na opuštěném zařízení se hra pozastaví (okno `#jinde`, tlačítko Hrát tady načte postup z účtu). Zeptá se, jen když by se zahodilo víc než 150 s běžící hry nebo něco, co tam hráč sám udělal, když druhé zařízení hraje verzi starší než 3.1, nebo když se zařízení o postup přetahují. Otevření hry je dotyk, návrat k ní až po pěti sekundách, načtení po aktualizaci ne.
@@ -94,6 +96,16 @@ Podle simulace z prosince 2026 se sektor 2 otevře zhruba po 4 až 13 útocích.
 - `P.lv['l_…']` je zaplacená úroveň výzkumu, `P.lb` pracoviště a běžící i čekající výzkumy s časem začátku a konce. Úroveň se zaplatí hned, ale platí až po čase konce.
 - Jestli je výzkum hotový, pozná hra jen podle hodin (`labCalc`). Díky tomu běží i se zavřenou hrou, server k tomu není potřeba a dvě zařízení se stejným účtem se nerozejdou.
 - `P.co` jsou jádra, `P.lv['x_…']` úrovně prototypů a `P.px` seznam zapnutých.
+
+## Výzva týdne
+
+- Pravidla jsou v `index.html` v poli `WR`, výbava společná pro všechny ve `WLV`, délka útoku ve `WKT`. Názvy a popisy pravidel jsou ve slovnících `TXT` v části `wkr`.
+- Týden je pořadí od 1. 1. 1970, začíná v pondělí 0:00 UTC (`wkNow`). Pravidlo určuje jen číslo týdne, takže ho mají všichni stejné i bez serveru. Nové pravidlo se přidává na konec pole. Přidání změní pořadí v dalších týdnech, proto je dobré nejdřív nechat doběhnout právě běžící kolo.
+- Výsledek je počet dobytých pater × 100 + procenta dalšího patra, třeba 3841.
+- `K` je výbava a pravidlo běžící výzvy (`null` = běžný útok), `S0` běžný útok, který zatím čeká, `S1` útok výzvy. Co patří k běžné hře, se během výzvy počítá přes `own(…)`. Rozehraná výzva se ukládá dovnitř běžného útoku (`wr`), takže starší verze hry na jiném zařízení prostě pokračuje běžným útokem.
+- `P.wk` je záznam hráče: `w` týden, `b` nejlepší výsledek, `n` počet pokusů, `r` vybrané odměny.
+- Obtížnost pravidel je vyladěná simulací tak, aby dobrý hráč došel na 37. až 41. patro a kdo skoro nenakupuje, na 18. až 25. Po změně čísel je potřeba ji přeměřit. Velikost displeje na výsledek skoro nemá vliv.
+- Výsledky počítá hra u hráče, server hlídá jen týden, rozsah a přezdívku. Žebříček tedy stojí na důvěře.
 
 ## Průlet podél věže
 

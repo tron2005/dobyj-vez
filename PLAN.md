@@ -64,6 +64,13 @@ Domluveno 24. 12. 2026 po kontrole celé hry. Důvod: útok s pár vylepšeními
 - Ve Volbách je tlačítko Nahlásit chybu nebo nápad. Zpráva se sama vyplní verzí hry, zařízením a postupem a hráč ji pošle, komu chce.
 - Když hra zůstane běžet na jednom zařízení a pokračuje se na druhém, na tom prvním se sama pozastaví a neptá se, který postup nechat.
 
+## 3.2 – Výzva týdne a žebříček (hotovo ve verzi 3.2.0)
+
+- Pětiminutový útok se stejnou půjčenou flotilou pro všechny. Každé pondělí jiné pravidlo, je jich deset.
+- Odměny v krystalech za 10., 20., 25., 30. a 35. patro, každá jednou za týden.
+- Žebříček přihlášených hráčů s přezdívkou, tento a minulý týden.
+- Výsledky stojí na důvěře. Kdyby hru hrálo hodně cizích lidí, bylo by potřeba je na serveru ověřovat.
+
 ## Účet a přenos postupu podle hráče (hotovo ve verzi 2.6.0)
 
 Hotovo 24. 12. 2026: přihlášení přes Google, ukládání do Supabase, volba při rozporu, zálohy, odhlášení a smazání účtu, zásady ochrany údajů. Vrácení zálohy přímo ve hře je hotové ve verzi 2.7.0 (Volby, část Účet, Zálohy postupu). Zbývá: vyzkoušet přihlášení na iPhonu (aplikace na ploše).
@@ -88,4 +95,4 @@ Cíl: postup patří hráči, ne telefonu. Hráč se přihlásí na telefonu i n
   - V Google Cloud vytvořit přihlašovací klíč pro Google přihlášení (zdarma, dělá vlastník účtu podle návodu).
 - **Na co dát pozor:**
   - Bezplatný projekt Supabase se uspí, když ho týden nikdo nepoužije. Při hraní se to nestane; jinak ho jde jedním klepnutím probudit.
-  - Postup je uložený u hráče v prohlížeči, takže by šel ručně upravit. U hry pro jednoho hráče to nevadí; vadilo by to až u žebříčků.
+  - Postup je uložený u hráče v prohlížeči, takže by šel ručně upravit. U hry pro jednoho hráče to nevadí. Žebříček výzvy týdne (od verze 3.2) proto stojí na důvěře mezi hráči.
