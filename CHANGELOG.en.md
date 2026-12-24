@@ -2,6 +2,18 @@
 
 Czech version with older releases: [CHANGELOG.md](CHANGELOG.md).
 
+## 2.8.0 — 24 Dec 2026
+
+- **Every attack now ends on its own.** When the fleet spends over a minute on one floor (over two minutes with a guard ship), the crews get tired and morale drops faster and faster. A countdown shows under morale for the last 20 seconds before that. Until now an attack could hang on one floor forever.
+- **What stopped you.** The window after an attack says whether lost ships, tired crews or the guard ship stopped the fleet, and how much health the floor had left. Below that it suggests what to buy for crystals, and you can buy it right there. On phones the shop at the bottom folds down to its tabs so the window fits.
+- **End attack** is now in the pause (the button at the top), not deep in Options. Confirm with a second tap.
+- **Retuned difficulty.** All ten sectors can be conquered step by step. Each one starts just as easy and the tower only toughens faster, with the full difference on floor 25. Guard ships are weaker. New tower abilities arrive on floors 3, 6, 11, 14, 17, 22, 27 and 32, so they no longer meet a guard ship.
+- The **Orbital strike** takes a percentage of the health the floor has left, not of its full health. Before, it could almost take the tower on its own.
+- Weapons research and Tough alloys now multiply by 10% with every level, so they stay worthwhile in higher sectors. Command restores morale more slowly (+0.3 per second per level, was +0.5).
+- When you open a new sector, the game sets it for your next attack. You can change that in the window after the attack or in Options.
+- An attack in progress moves to the new rules, and the floor and the guard ship keep the same share of health. Records, crystals and upgrades don’t change.
+- Small things: the top bar no longer wraps with large numbers, and the sector picker fits even with all ten sectors.
+
 ## 2.7.1 — 24 Dec 2026
 
 - **The screen stays on during an attack.** You can turn this off in Options under Game, in the row Keep the screen on. While paused, with a window open and after the attack, the screen turns off as usual, so the battery isn’t drained for nothing.

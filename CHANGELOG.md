@@ -2,6 +2,18 @@
 
 Anglicky: [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## 2.8.0 — 24. 12. 2026
+
+- **Každý útok teď sám skončí.** Když flotila dobývá jedno patro déle než minutu (u strážní lodi déle než dvě minuty), posádky se unaví a morálka klesá čím dál rychleji. Posledních 20 sekund předem je pod morálkou odpočet. Dřív mohl útok na jednom patře viset donekonečna.
+- **Co tě zastavilo.** Okno po útoku napíše, jestli flotilu zastavily ztracené lodě, únava, nebo strážní loď, a kolik života patru zbývalo. Pod tím doporučí, co koupit za krystaly, a koupíš to rovnou tam. Na telefonu se přitom obchod dole sbalí na záložky, aby se okno vešlo.
+- **Ukončit útok** najdeš v pauze (tlačítko nahoře), ne hluboko ve Volbách. Potvrdíš ho druhým klepnutím.
+- **Nově vyladěná obtížnost.** Všech deset sektorů jde postupně dobýt. Každý začíná stejně lehce a věž v něm jen sílí rychleji, plný rozdíl je na 25. patře. Strážní lodě jsou slabší. Nové schopnosti věže přicházejí na 3., 6., 11., 14., 17., 22., 27. a 32. patře, takže se nepotkají se strážní lodí.
+- **Orbitální úder** bere procenta ze života, který patru zbývá, ne z plného. Dřív zvládl věž skoro sám.
+- Zbraňový výzkum a Odolné slitiny teď každou úrovní násobí o 10 %, takže se vyplatí i ve vyšších sektorech. Velení vrací morálku pomaleji (+0,3 za sekundu za úroveň, dřív +0,5).
+- Když otevřeš nový sektor, hra ho rovnou nastaví pro další útok. Změníš to v okně po útoku nebo ve Volbách.
+- Rozehraný útok se převede na nová pravidla, patru i strážní lodi zůstane stejný podíl života. Rekordy, krystaly a vylepšení se nemění.
+- Drobnosti: horní lišta se u velkých čísel nezalomí a volba sektoru se vejde i s deseti sektory.
+
 ## 2.7.1 — 24. 12. 2026
 
 - **Displej během útoku sám nezhasne.** Vypnout to jde ve Volbách v části Hra, řádek Nechat displej zapnutý. Při pauze, v otevřeném okně a po konci útoku displej zhasíná jako jindy, ať se zbytečně nevybíjí baterie.

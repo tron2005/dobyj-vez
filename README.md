@@ -19,10 +19,11 @@ Všechny texty jsou ve slovnících `TXT` na začátku `index.html` (blok nad k�
 - Flotila letí k věži sama, krouží kolem ní a střílí. Věž se brání.
 - Každý zásah věže přinese **kredity**. V **Dílně** (Útok, Odolnost, Hospodaření) za ně posílíte flotilu, ale jen do konce útoku.
 - Každé dobyté patro přinese **krystaly**. Na **Základně** za ně koupíte nové lodě (drony, fregaty, bombardéry, raketové křižníky, mateřské lodě), vylepšíte sílu a pancíř každého druhu lodi zvlášť a koupíte trvalá vylepšení a superzbraně. U každé lodi vidíte její čísla: útok, odolnost, rychlost, dosah a nabíjení.
-- Ztracené lodě berou **morálku**. Když klesne na nulu, flotila ustoupí a útok začne znovu od 1. patra. Krystaly a vše ze základny zůstávají.
+- Ztracené lodě berou **morálku**. Když jedno patro trvá déle než minutu (se strážní lodí déle než dvě), posádky se unaví a morálka klesá taky. Na nule flotila ustoupí a útok začne znovu od 1. patra. Krystaly a vše ze základny zůstávají.
+- Po útoku hra napíše, co flotilu zastavilo, a doporučí, co koupit. Předčasně útok ukončíte v pauze (tlačítko nahoře).
 - **Superzbraně** (Orbitální úder, EMP, Turbo, Opravná vlna) se nabíjejí a samy vystřelí. Jde je spustit i klepnutím.
 - Každé 10. patro hlídá **strážní loď**. Dokud létá, věž dostává jen slabší zásahy.
-- Po dobytí 25. patra se otevře další **sektor**: silnější věž, víc kreditů a krystalů. Sektorů je deset.
+- Po dobytí 25. patra se otevře další **sektor**: věž v něm sílí rychleji, ale dává víc kreditů a krystalů. Sektorů je deset.
 - **Milníky** (10., 25., 50. patro a dál) dají jednou hodně krystalů.
 - **Trofeje:** v každém sektoru šest, za strážní lodě a milníky. Každá dává trvalý bonus. Sbírka i milníky jsou na Základně v části Trofeje.
 - **Zrychlení hry** (až 5×) si odemknete za krystaly na Základně v části Vylepšení. Rychlost se přepíná tlačítkem vpravo nahoře.
@@ -65,6 +66,17 @@ Bez přihlášení se postup ukládá jen v tom zařízení a prohlížeči, kde
 - **V kódu:** blok „účet Google a ukládání postupu“ v `index.html`. Každé uložení má značku a seznam předchozích značek. Podle nich zařízení pozná, jestli postup v účtu navazuje na jeho vlastní (pak ho převezme), nebo jestli se hrálo zvlášť (pak se hráče zeptá). Prázdný postup (nezavřený návod, nebo nejvýš 1. patro bez nákupů) se nikdy neptá: prázdné zařízení převezme postup z účtu a prázdný postup v účtu přepíše zařízení s odehraným postupem.
 - **Skryté prvky:** pravidlo `[hidden]{display:none!important}` drží skryté i prvky, kterým styl nastavuje `display` (třeba tlačítka `.pri` a `.sec`).
 - **Pozor:** bezplatný projekt Supabase se uspí, když ho týden nikdo nepoužije. V přehledu Supabase ho jde probudit.
+
+## Vyvážení hry
+
+Čísla, která určují obtížnost, jsou v `index.html` pohromadě u `TRAITS` a `SECH`:
+
+- `SECH` a `SECK`: kolikrát víc života má věž na 25. patře sektoru proti sektoru 1 a kolikrát víc dává krystalů. Rozdíl nabíhá plynule od 1. do 25. patra (`secUp`).
+- `HPL` a `DML`: jak věži roste život a síla střel s každým patrem.
+- `TRAITS`: na kterém patře se věž naučí novou schopnost.
+- `tireAt`: po kolika sekundách na jednom patře se posádky unaví. Díky tomu každý útok skončí.
+
+Podle simulace z prosince 2026 otevře zkušený hráč sektor 2 zhruba po 5 útocích a sektor 10 po 45. Kdo nakupuje náhodně, otevře sektor 2 zhruba po 8 až 13 útocích.
 
 ## Vyzkoušení na počítači
 

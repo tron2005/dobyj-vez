@@ -27,7 +27,31 @@ Domluveno 23. 12. 2026. Inspirace žánrem idle tower defense, ale vlastní jmé
 
 - Hra česky a anglicky, všechny texty ve slovnících, další jazyk jde přidat bez zásahu do hry.
 
-## 2.6 – Prototypy
+## 2.8 – Konec útoku a vyvážení (hotovo ve verzi 2.8.0)
+
+Domluveno 24. 12. 2026 po kontrole celé hry. Důvod: útok s pár vylepšeními sám neskončil a vyšší sektory šly dobýt jen díky Orbitálnímu úderu, který bral procenta z plného života patra.
+
+- Každý útok skončí sám: když flotila dobývá jedno patro moc dlouho, morálka začne klesat.
+- Orbitální úder bere jen ze života, který patru zbývá.
+- Sektory přeladěné tak, aby šly postupně dobýt všechny.
+- Ukončit útok je u pauzy, ne hluboko ve Volbách.
+- Po konci útoku hra řekne, co flotilu zastavilo.
+
+## 2.9 – Kam až to jde
+
+- U každého vylepšení je vidět nejvyšší úroveň („úroveň 3 z 25“) a přehled všech stropů na jednom místě.
+- Záložka Základna upozorní, že si máš co koupit.
+- Krátký průlet kamery po věži na začátku útoku a delší při otevření nového sektoru. Klepnutím se přeskočí.
+- Víc místa na nákupy na malém telefonu, kratší návod.
+- Nové schopnosti věže i po 30. patře.
+
+## 3.0 – Laboratoř
+
+- Otevře se s druhým sektorem. Výzkum běží ve skutečném čase, i když je hra zavřená. Hra si uloží, kdy skončí, server k tomu není potřeba.
+- Na začátku jeden výzkum naráz, další místa později. Čekání jde zkrátit za krystaly.
+- Patří sem i prototypy (viz níž).
+
+## Prototypy (součást 3.0)
 
 - Několik velmi drahých kusů výbavy, které změní hru (velitelská loď, dvojitá loděnice, fázový štít, těžební sonda…).
 - Zapnuté můžou být jen dva nebo tři naráz.
