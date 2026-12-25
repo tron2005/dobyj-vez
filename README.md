@@ -35,6 +35,7 @@ Všechny texty jsou ve slovnících `TXT` na začátku `index.html` (blok nad k�
 - **Trofeje:** v každém sektoru šest, za strážní lodě a milníky. Každá dává trvalý bonus. Sbírka i milníky jsou na Základně v části Trofeje.
 - **Zrychlení hry** (až 5×) si odemknete za krystaly na Základně v části Vylepšení. Rychlost se přepíná tlačítkem vpravo nahoře.
 - **Výzva týdne** (po třetím útoku; tlačítko vlevo na bojišti, v pauze, po skončení útoku a nahoře ve Volbách): pětiminutový útok s půjčenou flotilou, která je pro všechny stejná. Každé pondělí platí jiné pravidlo. Za dobytá patra jsou krystaly, každá odměna jednou za týden. Přihlášení hráči s přezdívkou se porovnají v **žebříčku**.
+- **Pochlubit se** (tlačítko u rekordu po útoku a ve výzvě týdne) pošle výsledek s odkazem na hru. Kdo otevře odkaz z výzvy, uvidí výsledek, který má překonat. Pozvat do hry bez výsledku jde z Voleb.
 - **Denní zásoby:** každý den, kdy hru otevřete, dostanete krystaly. Sedmý den nejvíc. Vynechaný den nevadí.
 - V **Dílně** jde kupovat po jedné úrovni, po deseti nebo kolik stačí kredity (tlačítko „kupovat“ vedle částí dílny).
 - Verzi hry, novinky a jazyk najdete ve Volbách nahoře.
@@ -51,6 +52,8 @@ Otevřete adresu hry v telefonu (po zveřejnění na GitHub Pages: `https://tron
 
 **iPhone (Safari):** otevřete nabídku **Sdílet** (čtvereček se šipkou, v novějším Safari pod tlačítkem •••), zvolte **Přidat na plochu** a potvrďte **Přidat**.
 
+Když se hra otevře uvnitř jiné aplikace, třeba Messengeru, zvolte nejdřív v její nabídce **Otevřít v prohlížeči**. Uvnitř aplikace se nejde přihlásit přes Google ani přidat hru na plochu.
+
 Bez přihlášení se postup ukládá jen v tom zařízení a prohlížeči, kde hrajete. Na iPhonu má hra přidaná na plochu vlastní úložiště, oddělené od Safari. S účtem Google (Volby → Účet) se postup přenáší mezi zařízeními. Na iPhonu je přihlášení zatím nevyzkoušené.
 
 ## Soubory
@@ -61,6 +64,7 @@ Bez přihlášení se postup ukládá jen v tom zařízení a prohlížeči, kde
 | `manifest.webmanifest` | název, barvy a ikony aplikace na ploše |
 | `sw.js` | offline režim: hra se načítá z mezipaměti a novou verzi si stáhne na pozadí |
 | `icons/icon.svg` | zdroj ikony |
+| `icons/nahled.png` | obrázek, který se ukáže u odkazu na hru ve zprávě |
 | `icons/make-icons.sh` | z `icon.svg` vyrobí PNG ikony (potřebuje Chrome a Python s Pillow) |
 | `CHANGELOG.md`, `CHANGELOG.en.md` | co je nového v každé verzi (česky, anglicky) |
 | `privacy.html` | zásady ochrany osobních údajů (česky a anglicky), odkazuje na ně Google i hra |

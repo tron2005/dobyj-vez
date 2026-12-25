@@ -86,6 +86,13 @@ Nový hráč viděl na první obrazovce 18 tlačítek, z toho 5 zamčených. Te�
 - Každou novou věc hra ohlásí po útoku a označí tečkou, dokud ji hráč neotevře. Kdo hrál už dřív, má všechno hned.
 - Drony a Fregaty létají navíc. Měření ukázalo, že první koupený Dron útok zhoršil (z 11 pater na 8), protože zabíral místo stíhačce. Teď druhý útok po nákupu ani v jednom z 96 zkušebních průchodů nevyšel hůř než první. Od 20. patra výš se výsledky změnily zhruba o jedno patro a výzva týdne vůbec.
 
+## 3.4 – Pozvánky (hotovo ve verzi 3.4.0)
+
+- Tlačítko Pochlubit se u rekordu po útoku a ve výzvě týdne, Pozvat do hry ve Volbách. Používá nabídku sdílení telefonu, jinde zprávu ke zkopírování.
+- Odkaz z výzvy končí `#v=<týden>-<výsledek>`, například `#v=2972-3480` je 34 pater a 80 % dalšího. Část za křížkem prohlížeč na server neposílá a není v ní nic o tom, kdo ji poslal. Hra si ji pamatuje jen v zařízení a jen do konce toho týdne.
+- Výsledek v odkazu nikdo neověřuje. Je to cíl pro kamaráda, do žebříčku se nepočítá.
+- Prohlížeč uvnitř jiné aplikace (Messenger, Instagram) hra pozná podle jeho podpisu a místo přihlášení poradí, jak ji otevřít jinde.
+
 ## Účet a přenos postupu podle hráče (hotovo ve verzi 2.6.0)
 
 Hotovo 24. 12. 2026: přihlášení přes Google, ukládání do Supabase, volba při rozporu, zálohy, odhlášení a smazání účtu, zásady ochrany údajů. Vrácení zálohy přímo ve hře je hotové ve verzi 2.7.0 (Volby, část Účet, Zálohy postupu). Zbývá: vyzkoušet přihlášení na iPhonu (aplikace na ploše).

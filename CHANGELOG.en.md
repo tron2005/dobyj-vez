@@ -2,6 +2,16 @@
 
 Czech version with older releases: [CHANGELOG.md](CHANGELOG.md).
 
+## 3.4.0 — 25 Dec 2026
+
+- **Share.** There’s a new button next to your record, after an attack and in the weekly challenge. It sends a friend your result with a link to the game through WhatsApp, Messenger or anything else your phone can share with. Where sharing isn’t available, the game shows the message so you can copy it.
+- **Challenge invitations.** Whoever opens a link from the weekly challenge sees the result to beat, and the game says so when they beat it. New players find it in the guide, and the challenge opens after their third attack as usual. The link holds only the week and the result, not your name.
+- **Invite friends** straight from Options, without a result.
+- Links to the game now show a picture and a short description in messages.
+- If the game opens inside another app, such as Messenger, it explains how to open it in a regular browser. Google sign-in doesn’t work inside such an app and progress could get lost.
+- After an update, the What’s new window stays until you close it. It used to count as read right away, so it could vanish when the game reloaded.
+- The privacy policy now covers invitations.
+
 ## 3.3.1 — 25 Dec 2026
 
 - **The crystal total after an attack adds up.** The line at the end of an attack and in the pause window now includes milestone crystals (floors 10, 25, 50 and up). You always got them, they were just missing from the total.

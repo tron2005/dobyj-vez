@@ -2,6 +2,16 @@
 
 Anglicky: [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## 3.4.0 — 25. 12. 2026
+
+- **Pochlubit se.** Vedle věty o rekordu je po útoku i ve výzvě týdne nové tlačítko. Pošle kamarádovi tvůj výsledek s odkazem na hru přes WhatsApp, Messenger nebo cokoliv, čím telefon umí sdílet. Kde sdílení není, hra zprávu ukáže a jde zkopírovat.
+- **Pozvánka do výzvy.** Kdo otevře odkaz z výzvy týdne, uvidí výsledek, který má překonat, a hra mu řekne, až se mu to povede. Nový hráč ho má v návodu a výzva se mu jako vždy otevře po třetím útoku. V odkazu je jen týden a výsledek, tvoje jméno ne.
+- **Pozvat do hry** jde i z Voleb, bez výsledku.
+- Odkaz na hru má ve zprávě obrázek a krátký popis.
+- Když se hra otevře uvnitř jiné aplikace, třeba Messengeru, poradí, jak ji otevřít v běžném prohlížeči. Přihlášení přes Google uvnitř takové aplikace nefunguje a postup by se mohl ztratit.
+- Okno s novinkami se po aktualizaci ukazuje, dokud ho nezavřeš. Dřív se počítalo za přečtené hned, takže mohlo zmizet, když se hra načetla znovu.
+- Zásady ochrany osobních údajů popisují i pozvánky.
+
 ## 3.3.1 — 25. 12. 2026
 
 - **Součet krystalů po útoku sedí.** Věta na konci útoku a v pauze teď počítá i krystaly za milník (10., 25., 50. patro a dál). Připisovaly se vždycky správně, jen v součtu chyběly.
