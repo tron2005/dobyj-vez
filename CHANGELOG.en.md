@@ -2,6 +2,11 @@
 
 Czech version with older releases: [CHANGELOG.md](CHANGELOG.md).
 
+## 3.3.1 — 25 Dec 2026
+
+- **The crystal total after an attack adds up.** The line at the end of an attack and in the pause window now includes milestone crystals (floors 10, 25, 50 and up). You always got them, they were just missing from the total.
+- **The guide in landscape.** If a new player opens the game with the phone held sideways, the whole guide fits without scrolling. Before, the bar with the buttons covered the end of it.
+
 ## 3.3.0 — 25 Dec 2026
 
 - **A calmer start for new players.** The game now opens up step by step. The first attack has just two purchases in the Workshop and one superweapon. After it, the Base opens with ships and upgrades. The second attack brings the rest of the Workshop, more superweapons, trophies, the overview and statistics, and the third one the weekly challenge with the leaderboard (it used to open at floor 10). After each attack the game tells you what’s new and marks it with a dot. If you already play, nothing disappears.

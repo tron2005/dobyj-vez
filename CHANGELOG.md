@@ -2,6 +2,11 @@
 
 Anglicky: [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## 3.3.1 — 25. 12. 2026
+
+- **Součet krystalů po útoku sedí.** Věta na konci útoku a v pauze teď počítá i krystaly za milník (10., 25., 50. patro a dál). Připisovaly se vždycky správně, jen v součtu chyběly.
+- **Návod na šířku.** Když nový hráč otevře hru s telefonem na šířku, vidí celý návod bez posouvání. Dřív mu konec zakryl spodní pruh s tlačítky.
+
 ## 3.3.0 — 25. 12. 2026
 
 - **Klidnější začátek pro nové hráče.** Hra se teď otevírá postupně. V prvním útoku jsou jen dva nákupy v Dílně a jedna superzbraň. Po něm se otevře Základna s loděmi a vylepšeními, po druhém útoku zbytek Dílny, další superzbraně, trofeje, přehled a statistiky a po třetím výzva týdne se žebříčkem (dřív se otevírala po 10. patře). Co je nové, hra po útoku napíše a označí tečkou. Kdo už hraje, tomu nic nezmizí.

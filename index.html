@@ -355,6 +355,9 @@ aside{background:var(--bg);height:42%;max-height:400px;display:flex;flex-directi
 @media(max-width:374px),(max-width:760px) and (max-height:500px){.sgr .seg button{flex:1 1 auto;padding:0 3px}}
 @media(min-width:560px) and (max-width:640px) and (max-height:500px){.t4 #tabs button{font-size:18px}.sgr .seg button{font-size:17px}#wkb b{font-size:8px}#abil{gap:3px}#abil button{width:46px}#bot{width:calc(100% - 213px)}}
 @media(max-height:480px){#help .stk{display:flex;flex-wrap:wrap;gap:0 8px}#help .stk p{flex-basis:100%}#help .stk button{flex:1;width:auto}}
+/* telefon na šířku: širší okno a jazyk vedle nadpisu, ať je celý návod vidět bez posouvání */
+@media(max-height:480px) and (min-width:520px){#help .card{max-width:640px;position:relative}#help h2{margin-bottom:16px}#help .lgr{position:absolute;top:10px;right:18px;margin:0}}
+@media(max-height:300px){#h-acct{display:none}}
 .hud,#abil{transition:opacity .25s}
 body.fly .hud,body.fly #abil{opacity:0;pointer-events:none}
 @media(max-width:819px) and (min-height:501px){body.fin aside{height:auto}body.fin #list{display:none}body.fin #tabs button[aria-selected=true]{background:none;color:var(--dim)}}
@@ -800,7 +803,9 @@ resume:'Pokračovat',pause:'Pozastavit','n.h':'NOVINKY VE VERZI {0}','n.v':'VERZ
 'm.30':'Za strážní lodě zničené už dřív máš <b>{0} {1}</b>. Sestavíš z nich <b>prototypy</b> v Laboratoři.',
 'm.22':'Některá vylepšení v <b>Dílně</b> se teď odemykají natrvalo za krystaly.','m.22b':' Co jsi měl v posledním útoku, zůstává odemčené: {0}.',
 'm.mig':'Vítej ve vesmírné verzi. Za postup ze starší verze dostáváš <b>{0} {1}</b>.',
-news:[{v:'3.3.0',l:['Drony a Fregaty teď létají navíc. Dřív braly místo stíhačkám, takže první koupené lodě útok spíš oslabily. Výzvy týdne se to netýká.',
+news:[{v:'3.3.1',l:['Součet na konci útoku počítá i krystaly za milník. Připisovaly se správně, jen v něm chyběly.',
+'Návod pro nové hráče je na telefonu na šířku vidět celý.']},
+{v:'3.3.0',l:['Drony a Fregaty teď létají navíc. Dřív braly místo stíhačkám, takže první koupené lodě útok spíš oslabily. Výzvy týdne se to netýká.',
 'Noví hráči mají klidnější začátek, hra se jim otevírá postupně během prvních tří útoků. Kdo už hraje, tomu nic nezmizí.']},
 {v:'3.2.2',l:['Výzvu týdne a žebříček teď snadno najdeš: vlevo na bojišti, v pauze, po každém útoku i nahoře ve Volbách.',
 'Když máš hru na jednom zařízení otevřenou dvakrát, hraje se jen v jednom okně a druhé počká. Dřív ti to mohlo vrátit starší postup nebo tě odhlásit.']},
@@ -1123,7 +1128,9 @@ resume:'Resume',pause:'Pause','n.h':'WHAT’S NEW IN {0}','n.v':'VERSION {0}',
 'm.30':'For the guard ships you’ve already destroyed you have <b>{0} {1}</b>. Build <b>prototypes</b> from them in the Lab.',
 'm.22':'Some <b>Workshop</b> upgrades now unlock for good with crystals.','m.22b':' What you had in your last attack stays unlocked: {0}.',
 'm.mig':'Welcome to the space version. For your progress in the older version you get <b>{0} {1}</b>.',
-news:[{v:'3.3.0',l:['Drones and Frigates now fly as extras. They used to take the place of Fighters, so the first ships you bought made the attack weaker. The weekly challenge isn’t affected.',
+news:[{v:'3.3.1',l:['The total after an attack now includes milestone crystals. You always got them, they were just missing from the total.',
+'New players can now see the whole guide with the phone held sideways.']},
+{v:'3.3.0',l:['Drones and Frigates now fly as extras. They used to take the place of Fighters, so the first ships you bought made the attack weaker. The weekly challenge isn’t affected.',
 'New players get a calmer start: the game opens up step by step over the first three attacks. If you already play, nothing disappears.']},
 {v:'3.2.2',l:['The weekly challenge and the leaderboard are easy to find now: on the left of the battlefield, in the pause window, after every attack and at the top of Options.',
 'If the game is open twice on one device, only one window plays and the other one waits. Before, this could bring back older progress or sign you out.']},
@@ -1186,7 +1193,7 @@ news:[{v:'3.3.0',l:['Drones and Frigates now fly as extras. They used to take th
 const $=i=>document.getElementById(i);
 const cv=$('cv'),cx=cv.getContext('2d'),field=$('field');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const KP='dobyj-vez-p2',KR='dobyj-vez-r2',KOLD='dobyj-vez-p1',VER='3.3.0';
+const KP='dobyj-vez-p2',KR='dobyj-vez-r2',KOLD='dobyj-vez-p1',VER='3.3.1';
 // Poslední tři chyby hry zůstanou v zařízení, ať je hráč může poslat v hlášení i po novém načtení stránky.
 const KE='dobyj-vez-err',errs=()=>{try{const l=JSON.parse(localStorage.getItem(KE)||'[]');return Array.isArray(l)?l:[]}catch(e){return []}};
 const eLog=m=>{m=String(m||'').slice(0,200);if(!m||/^(Script error|ResizeObserver)/.test(m))return;try{localStorage.setItem(KE,JSON.stringify([{m,at:Date.now(),v:VER}].concat(errs().filter(x=>x.m!==m)).slice(0,3)))}catch(e){}};
@@ -1445,7 +1452,7 @@ function trGive(s,k,quiet){
 function msCheck(s,f,quiet){
   let sum=0;
   MSF.forEach((m,i)=>{if(m>f||msGot(s,m))return;P.ms[s+'-'+m]=1;const c=msCr(i,s);P.cr+=c;P.st.cr+=c;sum+=c;
-    if(!quiet){text(TX,CY-84,t('ms.c',m),C.cry,3,24);text(TX,CY-62,'+'+c+' '+pw(c,'cry'),C.cry,3,22);snd('coin');vib([40,30,40])}
+    if(!quiet){S.got.cr+=c;text(TX,CY-84,t('ms.c',m),C.cry,3,24);text(TX,CY-62,'+'+c+' '+pw(c,'cry'),C.cry,3,22);snd('coin');vib([40,30,40])}
     const o=TK.find(x=>x.m===m);if(o)trGive(s,o.k,quiet)});
   return sum;
 }
