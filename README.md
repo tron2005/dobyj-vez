@@ -17,8 +17,9 @@ Všechny texty jsou ve slovnících `TXT` na začátku `index.html` (blok nad k�
 ## Jak hrát
 
 - Flotila letí k věži sama, krouží kolem ní a střílí. Věž se brání.
+- **Hra se otevírá postupně.** V prvním útoku jsou jen dva nákupy v Dílně a jedna superzbraň. Po něm se otevře Základna s loděmi a vylepšeními, po druhém útoku zbytek Dílny, další superzbraně, trofeje, přehled a statistiky, po třetím výzva týdne. Co je nové, hra po útoku napíše a označí tečkou.
 - Každý zásah věže přinese **kredity**. V **Dílně** (Útok, Odolnost, Hospodaření) za ně posílíte flotilu, ale jen do konce útoku.
-- Každé dobyté patro přinese **krystaly**. Na **Základně** za ně koupíte nové lodě (drony, fregaty, bombardéry, raketové křižníky, mateřské lodě), vylepšíte sílu a pancíř každého druhu lodi zvlášť a koupíte trvalá vylepšení a superzbraně. U každé lodi vidíte její čísla: útok, odolnost, rychlost, dosah a nabíjení.
+- Každé dobyté patro přinese **krystaly**. Na **Základně** za ně koupíte nové lodě (drony, fregaty, bombardéry, raketové křižníky, mateřské lodě), vylepšíte sílu a pancíř každého druhu lodi zvlášť a koupíte trvalá vylepšení a superzbraně. U každé lodi vidíte její čísla: útok, odolnost, rychlost, dosah a nabíjení. Drony a fregaty létají navíc, těžší lodě se střídají se stíhačkami.
 - Ztracené lodě berou **morálku**. Když jedno patro trvá déle než minutu (se strážní lodí déle než dvě), posádky se unaví a morálka klesá taky. Na nule flotila ustoupí a útok začne znovu od 1. patra. Krystaly a vše ze základny zůstávají.
 - Po útoku hra napíše, co flotilu zastavilo, a doporučí, co koupit. Předčasně útok ukončíte v pauze (tlačítko nahoře).
 - **Superzbraně** (Orbitální úder, EMP, Turbo, Opravná vlna) se nabíjejí a samy vystřelí. Jde je spustit i klepnutím.
@@ -33,7 +34,7 @@ Všechny texty jsou ve slovnících `TXT` na začátku `index.html` (blok nad k�
 - **Milníky** (10., 25., 50. patro a dál) dají jednou hodně krystalů.
 - **Trofeje:** v každém sektoru šest, za strážní lodě a milníky. Každá dává trvalý bonus. Sbírka i milníky jsou na Základně v části Trofeje.
 - **Zrychlení hry** (až 5×) si odemknete za krystaly na Základně v části Vylepšení. Rychlost se přepíná tlačítkem vpravo nahoře.
-- **Výzva týdne** (od 10. patra; tlačítko vlevo na bojišti, v pauze, po skončení útoku a nahoře ve Volbách): pětiminutový útok s půjčenou flotilou, která je pro všechny stejná. Každé pondělí platí jiné pravidlo. Za dobytá patra jsou krystaly, každá odměna jednou za týden. Přihlášení hráči s přezdívkou se porovnají v **žebříčku**.
+- **Výzva týdne** (po třetím útoku; tlačítko vlevo na bojišti, v pauze, po skončení útoku a nahoře ve Volbách): pětiminutový útok s půjčenou flotilou, která je pro všechny stejná. Každé pondělí platí jiné pravidlo. Za dobytá patra jsou krystaly, každá odměna jednou za týden. Přihlášení hráči s přezdívkou se porovnají v **žebříčku**.
 - **Denní zásoby:** každý den, kdy hru otevřete, dostanete krystaly. Sedmý den nejvíc. Vynechaný den nevadí.
 - V **Dílně** jde kupovat po jedné úrovni, po deseti nebo kolik stačí kredity (tlačítko „kupovat“ vedle částí dílny).
 - Verzi hry, novinky a jazyk najdete ve Volbách nahoře.
@@ -91,8 +92,10 @@ Bez přihlášení se postup ukládá jen v tom zařízení a prohlížeči, kde
 - `beamStep` a `mineStep`: otočný paprsek a miny. Síla dvou strážních lodí je ve `spawnGuard`.
 - `RS` a `XP`: výzkumy v laboratoři (cena, délka, nejvyšší úroveň) a prototypy. Účinky jsou zvlášť, hlavně v `dmgMul`, `hpMul`, `rateMul`, `hitTower`, `hitGuard`, `beamStep`, `mineStep` a `timeLoop`. Při změně procent je potřeba upravit obojí.
 - `tireAt`: po kolika sekundách na jednom patře se posádky unaví. Díky tomu každý útok skončí.
+- `spawn`: jaké lodě přilétají. Drony a fregaty (`XT`) létají navíc, poměr určuje `UT[…].w`. Kdyby braly místo stíhačkám, první koupené lodě by začátečníkovi útok oslabily. Ve výzvě týdne zůstává původní poměr, protože její pravidla jsou vyladěná na něj.
+- `ODN` a `RU0`: co se novému hráči otevře po kterém útoku a které dva nákupy má v Dílně od začátku. `P.od` je, kolik toho má odkryté (0 v prvním útoku, 3 = všechno), `P.nw` části, které ještě neotevřel (svítí u nich tečka). Kdo hrál už před verzí 3.3, má hned všechno. Nová část hry pro pokročilé patří do `ODN` taky.
 
-Podle simulace z prosince 2026 se sektor 2 otevře zhruba po 4 až 13 útocích. Sektor 10 otevře hráč, který používá laboratoř, zhruba po 20 až 40 útocích, bez laboratoře po 60 až 75.
+Podle simulace z prosince 2026 se sektor 2 otevře zhruba po 3 až 13 útocích. Sektor 10 otevře hráč, který používá laboratoř, zhruba po 20 až 40 útocích, bez laboratoře po 60 až 75.
 
 ## Laboratoř a prototypy
 

@@ -71,6 +71,21 @@ Domluveno 24. 12. 2026 po kontrole celé hry. Důvod: útok s pár vylepšeními
 - Žebříček přihlášených hráčů s přezdívkou, tento a minulý týden.
 - Výsledky stojí na důvěře. Kdyby hru hrálo hodně cizích lidí, bylo by potřeba je na serveru ověřovat.
 
+## 3.3 – Klidnější začátek (hotovo ve verzi 3.3.0)
+
+Nový hráč viděl na první obrazovce 18 tlačítek, z toho 5 zamčených. Teď se hra otevírá postupně:
+
+| Kdy | Co se objeví |
+|---|---|
+| První útok | jen boj, jedna superzbraň, dva nákupy v Dílně (Síla zbraní a Pancíř) a krátký návod |
+| Po prvním útoku | Základna s loděmi a vylepšeními |
+| Po druhém útoku | zbytek Dílny, další superzbraně, trofeje, přehled a statistiky |
+| Po třetím útoku | výzva týdne a žebříček |
+| Po 25. patře | Laboratoř, jako dosud |
+
+- Každou novou věc hra ohlásí po útoku a označí tečkou, dokud ji hráč neotevře. Kdo hrál už dřív, má všechno hned.
+- Drony a Fregaty létají navíc. Měření ukázalo, že první koupený Dron útok zhoršil (z 11 pater na 8), protože zabíral místo stíhačce. Teď druhý útok po nákupu ani v jednom z 96 zkušebních průchodů nevyšel hůř než první. Od 20. patra výš se výsledky změnily zhruba o jedno patro a výzva týdne vůbec.
+
 ## Účet a přenos postupu podle hráče (hotovo ve verzi 2.6.0)
 
 Hotovo 24. 12. 2026: přihlášení přes Google, ukládání do Supabase, volba při rozporu, zálohy, odhlášení a smazání účtu, zásady ochrany údajů. Vrácení zálohy přímo ve hře je hotové ve verzi 2.7.0 (Volby, část Účet, Zálohy postupu). Zbývá: vyzkoušet přihlášení na iPhonu (aplikace na ploše).

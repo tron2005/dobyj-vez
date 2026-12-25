@@ -2,6 +2,12 @@
 
 Anglicky: [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## 3.3.0 — 25. 12. 2026
+
+- **Klidnější začátek pro nové hráče.** Hra se teď otevírá postupně. V prvním útoku jsou jen dva nákupy v Dílně a jedna superzbraň. Po něm se otevře Základna s loděmi a vylepšeními, po druhém útoku zbytek Dílny, další superzbraně, trofeje, přehled a statistiky a po třetím výzva týdne se žebříčkem (dřív se otevírala po 10. patře). Co je nové, hra po útoku napíše a označí tečkou. Kdo už hraje, tomu nic nezmizí.
+- **Drony a Fregaty létají navíc.** Dřív braly místo stíhačkám, takže první koupené lodě útok spíš oslabily. Kdo má rekord mezi 10. a 20. patrem, dojde s nimi o několik pater dál. Ve vyšších patrech je rozdíl malý a ve výzvě týdne se nemění nic.
+- Návod před prvním útokem je kratší. Celý je pořád ve Volbách pod Jak se hraje.
+
 ## 3.2.2 — 25. 12. 2026
 
 - **Výzvu týdne a žebříček teď snadno najdeš.** Tlačítko vlevo na bojišti je výraznější a má v názvu i žebříček. Stejný vstup je i v okně pauzy, po skončení každého útoku a nahoře ve Volbách.

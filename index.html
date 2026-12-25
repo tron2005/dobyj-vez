@@ -114,6 +114,9 @@ button.hud{text-align:left}
 .two .sec{flex:1}.two .pri{flex:1.2}
 .why{border:1.5px solid var(--foe);padding:8px 10px;margin:0 0 10px;line-height:1.12}
 .why b{display:block;font:10px/1.6 "Press Start 2P",monospace;color:var(--foe);margin:0 0 3px}
+.nwb{border:1.5px solid var(--cry);padding:8px 10px;margin:0 0 10px;line-height:1.12}
+.nwb>b{display:block;font:10px/1.6 "Press Start 2P",monospace;color:var(--cry);margin:0 0 3px}
+.card .nwb ul{margin:0;padding:0 0 0 1em}.card .nwb li:last-child{margin-bottom:0}.nwb li:only-child{list-style:none;margin-left:-1em}.nwb .up{width:100%;margin:8px 0 0}
 #e-q{display:flex;flex-direction:column;gap:7px;margin:0 0 10px}
 #e-q h3,#e-q p{margin:0}
 #e-q .up{width:100%}
@@ -149,8 +152,8 @@ aside{background:var(--bg);height:42%;max-height:400px;display:flex;flex-directi
 #tabs small{display:block;font-size:16px}
 #tabs button,.seg button{position:relative}
 #tabs .nb{color:var(--ink)}#tabs .nb small{color:var(--cry)}
-#tabs .nb::after,.seg .af::after{content:"";position:absolute;top:5px;right:5px;width:8px;height:8px;background:var(--cry);box-shadow:0 0 6px var(--glow)}
-.seg .af::after{width:6px;height:6px;top:4px;right:4px}
+#tabs .nb::after,#tabs .nw::after,.seg .af::after,.seg .nw::after{content:"";position:absolute;top:5px;right:5px;width:8px;height:8px;background:var(--cry);box-shadow:0 0 6px var(--glow)}
+.seg .af::after,.seg .nw::after{width:6px;height:6px;top:4px;right:4px}
 #list{flex:1;overflow:auto;padding:8px 10px 14px;display:flex;flex-direction:column;gap:7px}
 #list>*{flex:none}
 .seg{grid-column:1/-1;display:flex;border:1.5px solid var(--ln)}
@@ -338,7 +341,7 @@ aside{background:var(--bg);height:42%;max-height:400px;display:flex;flex-directi
 .cores svg{flex:none;width:22px;height:22px}
 .note.wrn{color:var(--acc)}
 .t4 #tabs button{font-size:22px}
-.t4 #tabs .nb::after{top:3px;right:2px;width:7px;height:7px}
+.t4 #tabs .nb::after,.t4 #tabs .nw::after{top:3px;right:2px;width:7px;height:7px}
 @media(max-width:374px){.t4 #tabs button{font-size:19px}.t4 #tabs small{font-size:15px}}
 @media(max-width:400px){h1{font-size:10px}.st{font-size:23px}header{gap:6px;padding:6px 8px}}
 @media(max-width:374px){.st{font-size:21px;gap:3px}.st svg{width:16px;height:16px}}
@@ -348,6 +351,7 @@ aside{background:var(--bg);height:42%;max-height:400px;display:flex;flex-directi
 @media(max-width:819px) and (max-height:700px){aside{height:46%}}
 @media(max-width:819px) and (max-height:600px){#tabs small{display:none}#tabs button{min-height:42px}}
 @media(max-width:340px){.seg button{font-size:17px}}
+@media(max-width:374px){.s4 button{flex:1 1 auto;padding:0 2px}}
 @media(max-width:374px),(max-width:760px) and (max-height:500px){.sgr .seg button{flex:1 1 auto;padding:0 3px}}
 @media(min-width:560px) and (max-width:640px) and (max-height:500px){.t4 #tabs button{font-size:18px}.sgr .seg button{font-size:17px}#wkb b{font-size:8px}#abil{gap:3px}#abil button{width:46px}#bot{width:calc(100% - 213px)}}
 @media(max-height:480px){#help .stk{display:flex;flex-wrap:wrap;gap:0 8px}#help .stk p{flex-basis:100%}#help .stk button{flex:1;width:auto}}
@@ -403,8 +407,8 @@ body.fly .hud,body.fly #abil{opacity:0;pointer-events:none}
         <p class="mut" data-h="help.name" hidden></p>
         <div class="bulk lgr" role="group" aria-label="Language"><span data-t="lang.lbl"></span><span class="lgb"></span></div>
         <p id="h-mig" hidden></p>
-        <ul data-l="help.list"></ul>
-        <p class="mut" data-h="help.look"></p>
+        <ul id="h-l"></ul>
+        <p class="mut" id="h-lk" hidden></p>
         <div class="stk"><p class="mut" id="h-acct" data-t="h.acct" hidden></p>
         <p class="mut" id="h-accok" hidden></p>
         <button class="pri" id="h-go" data-t="help.go"></button>
@@ -415,6 +419,7 @@ body.fly .hud,body.fly #abil{opacity:0;pointer-events:none}
       <div class="card">
         <h2 data-t="end.h"></h2>
         <p id="e-t"></p>
+        <div class="nwb" id="e-nw" hidden></div>
         <div class="why" id="e-y" hidden><b data-t="end.why"></b><span id="e-yt"></span></div>
         <div id="e-q"></div>
         <div id="e-secrow" hidden><span data-t="end.sec"></span><span class="secs" id="e-sec"></span><span id="e-sn"></span></div>
@@ -579,11 +584,19 @@ lname:'Čeština',loc:'cs-CZ',dc:',',pc:' %',big:[' tis.',' mil.',' mld.',' bil.
 'Za dobytá patra dostáváš <b>krystaly</b>. Na <b>Základně</b> za ně koupíš nové lodě a trvalá vylepšení.',
 'Ztracené lodě a dlouhý boj o jedno patro berou <b>morálku</b>. Na nule útok skončí a začneš další, silnější.',
 'Každé 10. patro hlídá <b>strážní loď</b>. Po 25. patře se otevře další <b>sektor</b> a s druhým i <b>Laboratoř</b>.'],
+'help.first':[
+'Flotila letí k věži sama a střílí. Ty ji vylepšuješ.',
+'Za zásahy věže dostáváš <b>kredity</b>. V <b>Dílně</b> za ně flotilu posílíš.',
+'Když dojde <b>morálka</b>, útok skončí a začneš další, silnější.'],
 'help.look':'Kam až to jde, ukáže <b>Přehled</b>.','help.go':'Do útoku',
 'end.h':'FLOTILA USTOUPILA','end.sec':'Sektor dalšího útoku','end.go':'Znovu do útoku','end.base':'Na základnu',
 'end.t':'Flotila dobyla {0} {1} a přinesla {2}.','end.goin':'Útok za {0} s',
 'end.lab':'Laboratoř má volné místo','end.labd':'Vyber výzkum. Poběží, i když hru zavřeš.','end.labb':'Vybrat',
-'end.r':'Rekord v sektoru {0}: {1} {2}.','end.new':'Nový rekord v sektoru {0}!',
+'end.r':'Rekord v sektoru {0}: {1} {2}.','end.new1':'Nový rekord!','end.r1':'Tvůj rekord: {0} {1}.','end.new':'Nový rekord v sektoru {0}!',
+'od.h':'NOVĚ SE OTEVŘELO','od.tr':' (už máš {0})',
+'od.1':['<b>Základna</b>: nové lodě a vylepšení za krystaly. Zůstanou ti napořád.'],
+'od.2':['<b>Dílna</b>: další vylepšení ve třech částech. Pancíř je teď v Odolnosti.','<b>Základna</b>: superzbraně a trofeje{0}.','<b>Volby</b>: přehled, co všechno jde získat, a statistiky.'],
+'od.3':['<b>Výzva týdne</b>: pětiminutový útok, ve kterém mají všichni stejnou flotilu. Výsledek jde do žebříčku.'],
 'end.why':'CO TĚ ZASTAVILO',
 'end.wz':'Věž ničila lodě tak rychle, až došla morálka. {0}. patru zbývalo {1} života.',
 'end.wu':'{0}. patro trvalo moc dlouho. Posádky se unavily a došla morálka. Patru zbývalo {1} života.',
@@ -601,7 +614,7 @@ ok:'Rozumím',close:'Zavřít',
 'dz.d7':'7. den · nejvíc','dz.d':'{0}. den','dz.go':'Vyzvednout +{0}',
 'aw.h':'VÍTEJ ZPÁTKY','aw.go':'Pokračovat','aw.t':'Hra byla zavřená {0}. Flotila mezitím těžila v okolí a přinesla:',
 'aw.max':'Počítá se nejvýš {0} hodin. ','aw.lab':'Laboratoř dokončila: {0}.','aw.run':'Kredity se počítají jen během útoku. ','aw.rec':'Čím vyšší rekord, tím víc krystalů.',
-'tab.run':'Dílna<small>za kredity</small>','tab.base':'Základna<small>za krystaly</small>','tab.lab':'Laboratoř<small>výzkum</small>','tab.opt':'Volby<small>a přehled</small>','tab.free':'volné místo','tab.cry':'za krystaly','tab.can':'můžeš koupit',
+'tab.run':'Dílna<small>za kredity</small>','tab.base':'Základna<small>za krystaly</small>','tab.lab':'Laboratoř<small>výzkum</small>','tab.opt':'Volby<small>a přehled</small>','tab.set':'nastavení','tab.ovw':'a přehled','tab.free':'volné místo','tab.cry':'za krystaly','tab.can':'můžeš koupit',
 'cat.utok':'Útok','cat.obr':'Odolnost','cat.eko':'Hospodaření','cat.lode':'Lodě','cat.vyl':'Vylepšení','cat.zbr':'Superzbraně','cat.mil':'Trofeje','cat.nast':'Nastavení','cat.stat':'Statistiky','cat.max':'Přehled','cat.vyz':'Výzkum','cat.pro':'Prototypy',
 sk:{vektor:{n:'Bílý vektor'},fosfor:{n:'Zelený monitor'},jantar:{n:'Jantarový monitor'},osmibit:{n:'Osmibitové barvy'}},
 trait:{
@@ -647,8 +660,8 @@ p_off:{n:'Hlídky',d:'Víc kreditů a krystalů, když je hra zavřená.'},
 p_strop:{n:'Pokročilá dílna',d:'Vylepšení v dílně jdou dál: zvedne jejich nejvyšší úroveň.'}},
 ul:{
 u_stih:{n:'Stíhačky',d:'Základní loď. Krouží kolem věže a střílí laserem.'},
-u_dron:{n:'Drony',d:'Rychlé a levné. Narazí do věže a vybuchnou.'},
-u_freg:{n:'Fregaty',d:'Střílí paprskem z velké dálky.'},
+u_dron:{n:'Drony',d:'Rychlé a levné, létají navíc. Narazí do věže a vybuchnou.'},
+u_freg:{n:'Fregaty',d:'Létají navíc a střílí paprskem z velké dálky.'},
 u_bomb:{n:'Bombardéry',d:'Pomalé a odolné. Shazují těžké bomby.'},
 u_rak:{n:'Raketové křižníky',d:'Vypálí salvu čtyř raket, které věž zasáhnou ze všech stran.'},
 u_mat:{n:'Mateřské lodě',d:'Obří lodě, které vypouštějí drony. Létají nejvýš dvě naráz.'}},
@@ -693,7 +706,7 @@ vel:{n:'Velitelská loď',d:'Dokud letí, celá flotila střílí rychleji. Kdy�
 'wk.nickq':'Pod jakým jménem tě uvidí ostatní?','wk.nickd':'Stačí přezdívka. E-mail nikdo neuvidí.','wk.nicks':'Uložit',
 'wk.nbad':'Přezdívka má mít 2 až 14 znaků: písmena, číslice, mezery, tečky nebo pomlčky.','wk.ntaken':'Tuhle přezdívku už někdo má. Zkus jinou.','wk.nerr':'Teď se to nepovedlo. Zkus to znovu, až bude internet.',
 'wk.ned':'Změnit přezdívku','wk.nout':'Odejít ze žebříčku',
-'wk.open':'Otevřela se výzva týdne!','wk.30':'Posledních 30 sekund!','wk.rwt':'ODMĚNA ZA {0}. PATRO','wk.pass':'Jsi na {0}. místě!','wk.rwf':'odměna','wk.riv':'{0}. místo ({1})',
+'wk.30':'Posledních 30 sekund!','wk.rwt':'ODMĚNA ZA {0}. PATRO','wk.pass':'Jsi na {0}. místě!','wk.rwf':'odměna','wk.riv':'{0}. místo ({1})',
 'wk.note':'Teď běží výzva s půjčenou flotilou. Co koupíš tady, se projeví až v běžném útoku.',
 'wk.pz':'Výzva {0}, zbývá {1}. I v pauze můžeš nakupovat.','wk.pzq':'Výzva skončí a započítá se, kam se flotila dostala.','wk.quit':'Ukončit výzvu',
 'wk.card':'Výzva týdne: {0}','wk.show':'Ukázat','wk.ns':'V téhle výzvě superzbraně nefungují','wk.sw0':'vypnuto','rp.w':'Výzva: {0}, {1}. patro, zbývá {2}',
@@ -730,7 +743,7 @@ unlock:'Odemknout','s.join':'Tyto lodě se pak přidají do flotily.','s.rkt':'D
 'st.len':'Délka útoku','st.who':'Kdo udělal nejvíc poškození','st.rec':'REKORDY','st.secn':'Sektor {0}','st.tot':'CELKEM','st.runs':'Útoky',
 'st.gd':'Zničené strážní lodě','st.sw':'Použité superzbraně','st.gold':'Získané kredity','st.cr':'Získané krystaly','st.tr':'Trofeje','st.of':'{0} z {1}','st.co':'Získaná jádra','st.lab':'Dokončené výzkumy',
 'st.time':'Odehraný čas','st.since':'Celkové počty se sčítají od verze 2.1.',
-'l.run':'Kredity dostáváš za každý zásah věže. Co koupíš v dílně, platí jen do konce útoku. Zamčená vylepšení odemkneš natrvalo za krystaly.',
+'l.run':'Kredity dostáváš za každý zásah věže. Co koupíš v dílně, platí jen do konce útoku.','l.runl':'Zamčená vylepšení odemkneš natrvalo za krystaly.',
 'l.bulk':'Kolik úrovní kupovat','l.buy':'kupovat','l.max':'Max','l.auto':'sama','l.autob':'kupuje','l.autod':'Dílna nakupuje sama, vždycky to nejlevnější. Umí: {0}.',
 'lb.note':'Vyber, co se má zkoumat. Výzkum běží ve skutečném čase, i když je hra zavřená, a platí napořád.',
 'lb.flo':'FLOTILA','lb.vez':'PROTI VĚŽI','lb.zaz':'ZÁZEMÍ','lb.free':'Volné místo. Vyber výzkum níž.',
@@ -787,7 +800,9 @@ resume:'Pokračovat',pause:'Pozastavit','n.h':'NOVINKY VE VERZI {0}','n.v':'VERZ
 'm.30':'Za strážní lodě zničené už dřív máš <b>{0} {1}</b>. Sestavíš z nich <b>prototypy</b> v Laboratoři.',
 'm.22':'Některá vylepšení v <b>Dílně</b> se teď odemykají natrvalo za krystaly.','m.22b':' Co jsi měl v posledním útoku, zůstává odemčené: {0}.',
 'm.mig':'Vítej ve vesmírné verzi. Za postup ze starší verze dostáváš <b>{0} {1}</b>.',
-news:[{v:'3.2.2',l:['Výzvu týdne a žebříček teď snadno najdeš: vlevo na bojišti, v pauze, po každém útoku i nahoře ve Volbách.',
+news:[{v:'3.3.0',l:['Drony a Fregaty teď létají navíc. Dřív braly místo stíhačkám, takže první koupené lodě útok spíš oslabily. Výzvy týdne se to netýká.',
+'Noví hráči mají klidnější začátek, hra se jim otevírá postupně během prvních tří útoků. Kdo už hraje, tomu nic nezmizí.']},
+{v:'3.2.2',l:['Výzvu týdne a žebříček teď snadno najdeš: vlevo na bojišti, v pauze, po každém útoku i nahoře ve Volbách.',
 'Když máš hru na jednom zařízení otevřenou dvakrát, hraje se jen v jednom okně a druhé počká. Dřív ti to mohlo vrátit starší postup nebo tě odhlásit.']},
 {v:'3.2.1',l:['Když ze hry odejdeš, zamkneš telefon nebo ji zavřeš, útok se pozastaví. Po návratu počká, až klepneš na Pokračovat.']},
 {v:'3.2.0',l:['Výzva týdne: pětiminutový útok, ve kterém mají všichni stejnou půjčenou flotilu. Otevře se po dobytí 10. patra, tlačítko najdeš vlevo na bojišti.',
@@ -892,11 +907,19 @@ lname:'English',loc:'en-US',dc:'.',pc:'%',big:['k','M','B','T'],
 'Floors you take give <b>crystals</b>. At the <b>Base</b> they buy new ships and permanent upgrades.',
 'Lost ships and a long fight for one floor cost <b>morale</b>. At zero the attack ends and you start a new, stronger one.',
 'Every 10th floor is protected by a <b>guard ship</b>. After floor 25 the next <b>sector</b> opens, and with the second one the <b>Lab</b>.'],
+'help.first':[
+'Your fleet attacks on its own. You make it stronger.',
+'Hits on the tower give <b>credits</b>. Spend them in the <b>Workshop</b>.',
+'When <b>morale</b> runs out, the attack ends and you start a stronger one.'],
 'help.look':'The <b>Overview</b> shows how far it goes.','help.go':'Attack!',
 'end.h':'FLEET RETREATED','end.sec':'Next attack sector','end.go':'Attack again','end.base':'To the base',
 'end.t':'The fleet took {0} {1}, bringing back {2}.','end.goin':'Attack in {0} s',
 'end.lab':'The Lab has a free place','end.labd':'Pick a research. It runs even while the game is closed.','end.labb':'Pick',
-'end.r':'Sector {0} record: {1} {2}.','end.new':'A new record in sector {0}!',
+'end.r':'Sector {0} record: {1} {2}.','end.new1':'A new record!','end.r1':'Your record: {0} {1}.','end.new':'A new record in sector {0}!',
+'od.h':'NOW OPEN','od.tr':' (you already have {0})',
+'od.1':['<b>Base</b>: new ships and upgrades for crystals. They stay yours for good.'],
+'od.2':['<b>Workshop</b>: more upgrades in three groups. Armor is now under Defense.','<b>Base</b>: superweapons and trophies{0}.','<b>Options</b>: an overview of everything you can get, and statistics.'],
+'od.3':['<b>Weekly challenge</b>: a five-minute attack where everyone flies the same fleet. Your result goes on the leaderboard.'],
 'end.why':'WHAT STOPPED YOU',
 'end.wz':'The tower destroyed ships so fast that morale ran out. Floor {0} had {1} of its health left.',
 'end.wu':'Floor {0} took too long. The crews got tired and morale ran out. The floor had {1} of its health left.',
@@ -914,7 +937,7 @@ ok:'Got it',close:'Close',
 'dz.d7':'Day 7 · best','dz.d':'Day {0}','dz.go':'Collect +{0}',
 'aw.h':'WELCOME BACK','aw.go':'Continue','aw.t':'The game was closed for {0}. Meanwhile the fleet mined nearby and brought back:',
 'aw.max':'At most {0} hours count. ','aw.lab':'The Lab finished: {0}.','aw.run':'Credits only count during an attack. ','aw.rec':'The higher your record, the more crystals.',
-'tab.run':'Workshop<small>for credits</small>','tab.base':'Base<small>for crystals</small>','tab.lab':'Lab<small>research</small>','tab.opt':'Options<small>& overview</small>','tab.free':'free place','tab.cry':'for crystals','tab.can':'you can buy',
+'tab.run':'Workshop<small>for credits</small>','tab.base':'Base<small>for crystals</small>','tab.lab':'Lab<small>research</small>','tab.opt':'Options<small>& overview</small>','tab.set':'settings','tab.ovw':'& overview','tab.free':'free place','tab.cry':'for crystals','tab.can':'you can buy',
 'cat.utok':'Attack','cat.obr':'Defense','cat.eko':'Economy','cat.lode':'Ships','cat.vyl':'Upgrades','cat.zbr':'Weapons','cat.mil':'Trophies','cat.nast':'Settings','cat.stat':'Statistics','cat.max':'Overview','cat.vyz':'Research','cat.pro':'Prototypes',
 sk:{vektor:{n:'White vector'},fosfor:{n:'Green monitor'},jantar:{n:'Amber monitor'},osmibit:{n:'8-bit colors'}},
 trait:{
@@ -960,8 +983,8 @@ p_off:{n:'Patrols',d:'More credits and crystals while the game is closed.'},
 p_strop:{n:'Advanced workshop',d:'Workshop upgrades go further: raises their top level.'}},
 ul:{
 u_stih:{n:'Fighters',d:'The basic ship. Circles the tower and fires its laser.'},
-u_dron:{n:'Drones',d:'Fast and cheap. They ram the tower and explode.'},
-u_freg:{n:'Frigates',d:'Fire a beam from long range.'},
+u_dron:{n:'Drones',d:'Fast, cheap and flown as extras. They ram the tower and explode.'},
+u_freg:{n:'Frigates',d:'Flown as extras. They fire a beam from long range.'},
 u_bomb:{n:'Bombers',d:'Slow and tough. They drop heavy bombs.'},
 u_rak:{n:'Missile cruisers',d:'Fire a salvo of four missiles that hit the tower from all sides.'},
 u_mat:{n:'Motherships',d:'Huge ships that launch drones. At most two fly at once.'}},
@@ -1006,7 +1029,7 @@ vel:{n:'Command ship',d:'While it flies, the whole fleet fires faster. If the to
 'wk.nickq':'What name should the others see?','wk.nickd':'A nickname is enough. Nobody will see your e-mail.','wk.nicks':'Save',
 'wk.nbad':'Use 2 to 14 characters: letters, numbers, spaces, dots or hyphens.','wk.ntaken':'Someone already has this nickname. Try another one.','wk.nerr':'That didn’t work. Try again when you’re online.',
 'wk.ned':'Change nickname','wk.nout':'Leave leaderboard',
-'wk.open':'The weekly challenge is open!','wk.30':'Last 30 seconds!','wk.rwt':'REWARD FOR FLOOR {0}','wk.pass':'You’re number {0}!','wk.rwf':'reward','wk.riv':'place {0} ({1})',
+'wk.30':'Last 30 seconds!','wk.rwt':'REWARD FOR FLOOR {0}','wk.pass':'You’re number {0}!','wk.rwf':'reward','wk.riv':'place {0} ({1})',
 'wk.note':'A challenge with a borrowed fleet is running. What you buy here counts in your regular attack.',
 'wk.pz':'Challenge {0}, {1} left. You can shop while paused.','wk.pzq':'The challenge ends and counts how far the fleet got.','wk.quit':'End challenge',
 'wk.card':'Weekly challenge: {0}','wk.show':'Show','wk.ns':'Superweapons don’t work in this challenge','wk.sw0':'off','rp.w':'Challenge: {0}, floor {1}, {2} left',
@@ -1043,7 +1066,7 @@ unlock:'Unlock','s.join':'These ships then join the fleet.','s.rkt':'Missile typ
 'st.len':'Attack length','st.who':'Who did the most damage','st.rec':'RECORDS','st.secn':'Sector {0}','st.tot':'ALL TIME','st.runs':'Attacks',
 'st.gd':'Guard ships destroyed','st.sw':'Superweapons used','st.gold':'Credits earned','st.cr':'Crystals earned','st.tr':'Trophies','st.of':'{0} of {1}','st.co':'Cores earned','st.lab':'Research finished',
 'st.time':'Time played','st.since':'Totals are counted since version 2.1.',
-'l.run':'You get credits for every hit on the tower. What you buy in the workshop lasts until the attack ends. Locked upgrades unlock for good with crystals.',
+'l.run':'You get credits for every hit on the tower. What you buy in the workshop lasts until the attack ends.','l.runl':'Locked upgrades unlock for good with crystals.',
 'l.bulk':'How many levels to buy','l.buy':'buy','l.max':'Max','l.auto':'auto','l.autob':'buy','l.autod':'The workshop shops on its own, always the cheapest upgrade. It covers: {0}.',
 'lb.note':'Pick what to research. It runs in real time, even while the game is closed, and stays for good.',
 'lb.flo':'FLEET','lb.vez':'AGAINST THE TOWER','lb.zaz':'SUPPORT','lb.free':'Free place. Pick a research below.',
@@ -1100,7 +1123,9 @@ resume:'Resume',pause:'Pause','n.h':'WHAT’S NEW IN {0}','n.v':'VERSION {0}',
 'm.30':'For the guard ships you’ve already destroyed you have <b>{0} {1}</b>. Build <b>prototypes</b> from them in the Lab.',
 'm.22':'Some <b>Workshop</b> upgrades now unlock for good with crystals.','m.22b':' What you had in your last attack stays unlocked: {0}.',
 'm.mig':'Welcome to the space version. For your progress in the older version you get <b>{0} {1}</b>.',
-news:[{v:'3.2.2',l:['The weekly challenge and the leaderboard are easy to find now: on the left of the battlefield, in the pause window, after every attack and at the top of Options.',
+news:[{v:'3.3.0',l:['Drones and Frigates now fly as extras. They used to take the place of Fighters, so the first ships you bought made the attack weaker. The weekly challenge isn’t affected.',
+'New players get a calmer start: the game opens up step by step over the first three attacks. If you already play, nothing disappears.']},
+{v:'3.2.2',l:['The weekly challenge and the leaderboard are easy to find now: on the left of the battlefield, in the pause window, after every attack and at the top of Options.',
 'If the game is open twice on one device, only one window plays and the other one waits. Before, this could bring back older progress or sign you out.']},
 {v:'3.2.1',l:['When you leave the game, lock your phone or close the game, the attack pauses. Once you’re back, it waits until you tap Resume.']},
 {v:'3.2.0',l:['Weekly challenge: a five-minute attack where everyone flies the same borrowed fleet. It opens once you take floor 10. Look for the button on the left of the battlefield.',
@@ -1161,7 +1186,7 @@ news:[{v:'3.2.2',l:['The weekly challenge and the leaderboard are easy to find n
 const $=i=>document.getElementById(i);
 const cv=$('cv'),cx=cv.getContext('2d'),field=$('field');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const KP='dobyj-vez-p2',KR='dobyj-vez-r2',KOLD='dobyj-vez-p1',VER='3.2.2';
+const KP='dobyj-vez-p2',KR='dobyj-vez-r2',KOLD='dobyj-vez-p1',VER='3.3.0';
 // Poslední tři chyby hry zůstanou v zařízení, ať je hráč může poslat v hlášení i po novém načtení stránky.
 const KE='dobyj-vez-err',errs=()=>{try{const l=JSON.parse(localStorage.getItem(KE)||'[]');return Array.isArray(l)?l:[]}catch(e){return []}};
 const eLog=m=>{m=String(m||'').slice(0,200);if(!m||/^(Script error|ResizeObserver)/.test(m))return;try{localStorage.setItem(KE,JSON.stringify([{m,at:Date.now(),v:VER}].concat(errs().filter(x=>x.m!==m)).slice(0,3)))}catch(e){}};
@@ -1270,7 +1295,7 @@ const towerRng=f=>190+Math.min(60,f*3);
 const guns=f=>f>=TF.ctyri?4:f>=TF.tri?3:f>=TF.dve?2:1;
 
 const ST0=()=>({co:0,dmg:0,ln:0,lost:0,guards:0,sw:0,gold:0,cr:0,time:0,runs:0,floors:0});
-let P={cr:0,crf:0,best:0,bs:{},lv:{},un:{},ms:{},tr:{},lb:{s:1,j:[]},co:0,px:[],dz:{d:'',n:0},bulk:1,spd:1,help:0,skin:'vektor',crt:1,auto:1,sec:1,rkt:'trist',st:ST0()};
+let P={cr:0,crf:0,best:0,bs:{},lv:{},un:{},ms:{},tr:{},lb:{s:1,j:[]},co:0,px:[],dz:{d:'',n:0},bulk:1,spd:1,help:0,skin:'vektor',crt:1,auto:1,sec:1,rkt:'trist',nw:{},st:ST0()};
 let S=null;
 // Týdenní výzva: všichni v ní mají stejnou půjčenou flotilu. K = její výbava a pravidlo, null = hráč útočí s tím, co má.
 // S0 = běžný útok, který během výzvy čeká, S1 = útok výzvy. Co patří k běžné hře (Základna, Laboratoř, krystaly za dobu, kdy je hra zavřená), počítá own().
@@ -1278,6 +1303,16 @@ let K=null,S0=null,S1=null;
 const own=f=>{if(!K)return f();const k=K,s=S;K=null;S=S0;try{return f()}finally{K=k;S=s}};
 // kx = číslo z pravidla výzvy, isG = patro se strážní lodí, stq = kam se píšou celkové statistiky (výzva se do nich nepočítá)
 const kx=(id,d=1)=>K&&K[id]!=null?K[id]:d,isG=f=>f%kx('ge',10)===0,STX=ST0(),stq=()=>K?STX:P.st;
+// Nový hráč nevidí všechno najednou. P.od = kolik toho má odkryté: 0 v prvním útoku, 3 = všechno. Zvedne se po každém z prvních tří útoků.
+// Kdo hrál už před verzí 3.3, má 3 hned (viz start). P.nw = co se odkrylo a hráč to ještě neotevřel, na záložce u toho svítí tečka.
+const ODN={lode:1,vyl:1,obr:2,eko:2,zbr:2,mil:2,max:2,stat:2},RU0=['sila','zbroj'];
+const od=()=>K?3:P.od|0,cats=tb=>CATS[tb].filter(k=>od()>=(ODN[k]||0));
+const ruSee=o=>od()>1||RU0.includes(o.id),swSee=w=>od()>1||w.id==='uder',sec1=()=>od()<3&&secMax()<2;
+function opens(){
+  const n=Math.min(3,P.st.runs),o=P.od;if(n<=o)return 0;
+  for(const k in ODN)if(ODN[k]>o&&ODN[k]<=n)P.nw[k]=1;
+  return P.od=n;
+}
 // lv = úroveň v Dílně, pv = co má hráč trvale, ev = co platí v tomhle útoku
 const lv=id=>S.r[id]||0,pv=id=>P.lv[id]||0,ev=id=>K?K.lv[id]||0:pv(id);
 const secMax=()=>{let m=1;while(m<SECN&&(P.bs[m]||0)>=25)m++;return m};
@@ -1404,7 +1439,7 @@ function trCalc(){TRB={dmg:0,hp:0,gold:0,cr:0,sw:0,mor:0};for(const key in P.tr)
 function trGive(s,k,quiet){
   if(trGot(s,k))return 0;
   P.tr[s+'-'+k]=1;trCalc();const o=TK.find(x=>x.k===k);
-  if(!quiet){S.got.tr=(S.got.tr||0)+1;text(TX,CY+118,t('tr.got',trN(o,s)),C.gold,4,23);text(TX,CY+140,TBN[o.b](o.v),C.gold,4,20);tape();lastF=''}
+  if(!quiet&&od()>1){S.got.tr=(S.got.tr||0)+1;text(TX,CY+118,t('tr.got',trN(o,s)),C.gold,4,23);text(TX,CY+140,TBN[o.b](o.v),C.gold,4,20);tape();lastF=''}
   return 1;
 }
 function msCheck(s,f,quiet){
@@ -1455,7 +1490,7 @@ const WK0=2972,WKT=300; // první týden výzvy (od pondělí 21. 12. 2026) a ko
 const wkR=w=>WR[((w-WK0)%WR.length+WR.length)%WR.length],wkK=w=>Object.assign({s:1,g:.06,th:4,px:{},lv:WLV},wkR(w));
 // Číslo týdne od 1. 1. 1970. Týden začíná v pondělí v 0:00 světového času, ať je výzva pro všechny stejně dlouhá.
 const wkT=()=>Date.now()+(AC&&AC.dt||0),wkNow=()=>Math.floor((wkT()/864e5-4)/7),wkEnds=()=>((wkNow()+1)*7+4)*864e5-wkT();
-const wkOpen=()=>(P.best||0)>=10,wkLeft=()=>Math.max(0,WKT-S.t)*1e3;
+const wkOpen=()=>od()>2,wkLeft=()=>Math.max(0,WKT-S.t)*1e3;
 // Můj záznam: w týden, b nejlepší výsledek (dobytá patra × 100 + procenta dalšího), n pokusů, r vyzvednuté odměny.
 // wkRec ho na začátku nového týdne založí, wkMine se jen podívá.
 const wkMine=()=>P.wk&&P.wk.w===wkNow()?P.wk:{w:wkNow(),b:0,n:0,r:0},wkRec=()=>P.wk=wkMine();
@@ -1561,6 +1596,7 @@ function setLang(l){
   q('[data-ta]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.ta)));
   q('[data-tt]').forEach(e=>{e.title=t(e.dataset.tt)});
   q('.lgb').forEach(e=>{e.innerHTML=langBtns()});
+  odK='';if(helpOpen)helpUI();
 }
 function pickLang(){
   const a=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];
@@ -1721,11 +1757,18 @@ function mkUnit(k,x,y,o){
   const T=UT[k],hp=T.hp*hpMul()*shipB(k);S.st.ln++;stq().ln++;
   return Object.assign({id:++S.id,k,x,y,a:Math.atan2(CY-y,TX-x),hp,mx:hp,cd:Math.random()*(T.rate||1),dir:Math.random()<.5?1:-1,ro:(Math.random()-.5)*16,at:0},o);
 }
+const XT=['dron','freg'];
 function spawn(){
   let ks=Object.keys(UT).filter(k=>!UT[k].px&&(K?!K.u||K.u.includes(k):!UT[k].lock||P.un[UT[k].lock]));
   if(S.u.filter(u=>u.k==='mat').length>=2)ks=ks.filter(k=>k!=='mat');
-  let p=Math.random()*ks.reduce((s,k)=>s+UT[k].w,0),k=ks[0];
+  // Drony a Fregaty létají navíc. Kdyby braly místo stíhačkám, první koupené lodě by začátečníkovi útok oslabily.
+  // Ve výzvě zůstává poměr lodí stejný, ať se dají porovnat výsledky z celého týdne.
+  const ex=K?[]:ks.filter(k=>XT.includes(k));ks=ks.filter(k=>!ex.includes(k));
+  const w=ks.reduce((s,k)=>s+UT[k].w,0);let p=Math.random()*w,k=ks[0];
   for(const q of ks){p-=UT[q].w;if(p<=0){k=q;break}}
+  launch(k);for(const q of ex)if(Math.random()<UT[q].w/w)launch(q);
+}
+function launch(k){
   const [x,y]=edge();S.u.push(mkUnit(k,x,y));
   // Dvojitá loděnice: loď přiletí ve dvojici
   if(xb('lod')&&k!=='mat'&&Math.random()<.2+.07*xb('lod'))S.u.push(mkUnit(k,x+(x<TX?-16:16),y+(y<CY?-10:10)));
@@ -1757,7 +1800,7 @@ function hitTower(d,x,y,k){
   if(S.hp<=0)floorDown();
 }
 function floorDown(){
-  const f=S.f,b=isG(f)?3:1,bo=10*f*goldMul()*b*(1+.25*lv('odmena')),m0=secMax(),wo=wkOpen();let w=0;earn(bo);S.g=null;S.got.f++;
+  const f=S.f,b=isG(f)?3:1,bo=10*f*goldMul()*b*(1+.25*lv('odmena')),m0=secMax();let w=0;earn(bo);S.g=null;S.got.f++;
   if(!K){
     P.crf+=(1+Math.floor(f/4))*b*crMul()*(1+TRB.cr/100)*crLab()*(xb('son')?1.3+.1*xb('son'):1)*secCr(S.s);w=Math.floor(P.crf+1e-9);P.crf-=w;P.cr+=w;S.got.cr+=w;P.st.cr+=w;P.st.floors++;
     P.bs[S.s]=Math.max(P.bs[S.s]||0,f);P.best=Math.max(P.best,f);
@@ -1768,15 +1811,14 @@ function floorDown(){
   if(w)text(TX,CY+80,'+'+w+' '+pw(w,'cry'),C.cry,2,22);
   const tr=TRAITS.find(t=>t.f===S.f);if(tr)text(TX,CY+101,tr.d,C.foe,3.2,20);
   if(K)wkFloor(f);else msCheck(S.s,f);
-  if(!wo&&wkOpen())text(TX,CY+146,t('wk.open'),C.ok,4,23);
   if(secMax()>m0){S.got.sec=secMax();if(P.sec===m0)P.sec=S.got.sec;text(TX,CY+104,t('c.sec',secMax()),C.gold,3.5,23);if(m0===1)text(TX,CY+128,t('c.labo'),C.ok,4,23)}
   if(isG(S.f))spawnGuard();
   saveP();
 }
 // Proč útok skončil: q = ukončil ho hráč, t = vypršel čas výzvy, w = skončil její týden, g = strážní loď, u = únava posádek, z = ztracené lodě
 function endRun(q){
-  S.over=1;S.why=q||(S.g?'g':S.mf>S.ml?'u':'z');stq().runs++;sh=[];ar=[];bms=[];met=null;S.mn=[];S.pp.t=0;
-  setPause(false);if(K)wkDone();else showEnd(1);snd('end');vib([100,60,100]);saveRun();opts();
+  S.over=1;S.why=q||(S.g?'g':S.mf>S.ml?'u':'z');stq().runs++;S.od=K?0:opens();sh=[];ar=[];bms=[];met=null;S.mn=[];S.pp.t=0;
+  setPause(false);if(S.od)buildList();if(K)wkDone();else showEnd(1);snd('end');vib([100,60,100]);saveRun();opts();
 }
 function spawnGuard(){
   const two=S.f>=TF.dvojice,m=towerHp(S.f,S.s)*(two?.5:.3);
@@ -2292,18 +2334,18 @@ function buildAbil(){
 }
 function hud(){
   $('gold').textContent=fmt(S.gold);$('cr').textContent=fmt(P.cr);
-  $('floor').textContent=t('h.floor',S.f);const se=$('sect');se.textContent=K?cnt(wkLeft()):t('h.sec',S.s);se.className=!K?'mu':wkLeft()<30e3&&!S.over?'tmr low':'tmr';
+  $('floor').textContent=t('h.floor',S.f);const se=$('sect');se.textContent=K?cnt(wkLeft()):sec1()?'':t('h.sec',S.s);se.className=!K?'mu':wkLeft()<30e3&&!S.over?'tmr low':'tmr';
   $('hpt').textContent=fmt2(Math.max(0,S.hp),S.mx);
   $('hpb').style.width=Math.max(0,S.hp/S.mx)*100+'%';
   const mm=maxMor();$('mot').textContent=Math.ceil(S.mor)+'/'+mm;
   $('mob').style.width=Math.max(0,S.mor/mm)*100+'%';$('mobar').classList.toggle('low',S.mor/mm<.3);
   const left=tireAt(S.f)-S.ft;$('tire').hidden=!!S.over||left>20;$('tire').textContent=left>0?t('h.tin',Math.ceil(left)):t('h.tired');$('bot').classList.toggle('tir',!S.over&&left<=0);
-  const key=S.f+(S.g?'g':'');
+  const key=S.f+(S.g?'g':'')+od();
   if(lastF!==key){
     lastF=key;
     const on=TRAITS.filter(t=>t.f<=S.f),nx=TRAITS.find(t=>t.f>S.f),ge=kx('ge',10),nb=S.f%ge?(Math.floor(S.f/ge)+1)*ge:0,nm=K?WKF.find((m,i)=>m>=S.f&&!(wkMine().r>>i&1)):MSF.find(m=>m>=S.f&&!msGot(S.s,m)),up={},rv=K&&wkRiv(S.f).pop();
     const add=(f,t)=>{if(f)(up[f]=up[f]||[]).push(t)};
-    const nt=K?0:TK.filter(t=>!trGot(S.s,t.k)&&(t.g||t.m)>=S.f).map(t=>t.g||t.m).sort((a,b)=>a-b)[0];
+    const nt=K||od()<2?0:TK.filter(t=>!trGot(S.s,t.k)&&(t.g||t.m)>=S.f).map(t=>t.g||t.m).sort((a,b)=>a-b)[0];
     if(nx)add(nx.f,nx.n.toLowerCase());add(nb,t(nb>=TF.dvojice?'h.guards':'h.guard'));add(nm,t(K?'wk.rwf':'h.ms'));add(nt,t('h.tr'));if(rv)add(Math.floor(rv.s/100)+1,t('wk.riv',rv.p,escH(rv.n)));
     $('traits').innerHTML=(on.length?'<b style="width:100%">'+t('h.can')+' '+on.length+'/'+TRAITS.length+'</b>':'')+on.map(t=>'<span>'+t.n+'</span>').join('')+'<small>'+Object.keys(up).sort((a,b)=>a-b).map(f=>t('h.at',f)+up[f].join(', ')).join('<br>')+'</small>';
   }
@@ -2311,13 +2353,22 @@ function hud(){
   if(S.g){$('gn').textContent=t(S.g.b?'ui.guards':'ui.guard');$('gt').textContent=fmt(Math.max(0,S.g.hp));$('gbar').style.width=Math.max(0,S.g.hp/S.g.mx)*100+'%'}
   for(const w of SW){
     const b=$('a-'+w.id),lk=!swOn(w),c=S.cd[w.id],cd=swCd(w.id);
+    b.hidden=!swSee(w);
     b.classList.toggle('lock',lk);
     $('al-'+w.id).textContent=lk?t(K?'wk.sw0':'lock'):w.sh;
     const i=$('ac-'+w.id);
     if(!lk&&c>0){i.style.setProperty('--p',Math.min(1,c/cd));i.textContent=Math.ceil(c)}else i.textContent='';
     b.classList.toggle('rdy',!lk&&c<=0&&!S.over);
   }
-  labTick();refresh();badge();labTab();wkChip();
+  labTick();refresh();badge();labTab();odUI();wkChip();
+}
+// Co je na hlavní obrazovce podle toho, kolik toho má hráč odkryté
+let odK='';
+function odUI(){
+  const n=od(),k=LG+n+tab+Object.keys(P.nw);if(k===odK)return;odK=k;
+  $('t-base').hidden=$('speed').hidden=n<1;$('tr').disabled=n<2;
+  $('t-opt').querySelector('small').textContent=t(n<2?'tab.set':'tab.ovw');
+  for(const q of ['run','base','opt'])$('t-'+q).classList.toggle('nw',cats(q).some(c=>P.nw[c]));
 }
 const CATS={run:['utok','obr','eko'],base:['lode','vyl','zbr','mil'],lab:['vyz','pro'],opt:['nast','max','stat']};
 const num=v=>v<10?dec(v,1):v<1e3?String(Math.round(v)):fmt(v);
@@ -2349,7 +2400,7 @@ function statsHtml(){
     +kv(t('st.ln'),fmt(T.ln))+kv(t('st.lost'),fmt(T.lost))+kv(t('st.sw'),fmt(T.sw))+kv(t('st.gold'),fmt(T.gold))+kv(t('st.cr'),fmt(T.cr))+kv(t('st.tr'),t('st.of',Object.keys(P.tr).length,TK.length*SECN))+kv(t('st.time'),dur(T.time))
     +'<p class="note">'+t('st.since')+'</p>';
 }
-const seg=tb=>'<div class="seg'+(CATS[tb].length>3?' s4':'')+'" role="group">'+CATS[tb].map(k=>'<button data-sub="'+k+'" aria-pressed="'+(sub[tb]===k)+'">'+t('cat.'+k)+'</button>').join('')+'</div>';
+const seg=tb=>cats(tb).length<2?'':'<div class="seg'+(cats(tb).length>3?' s4':'')+'" role="group">'+cats(tb).map(k=>'<button data-sub="'+k+'"'+(P.nw[k]?' class="nw"':'')+' aria-pressed="'+(sub[tb]===k)+'">'+t('cat.'+k)+'</button>').join('')+'</div>';
 const item=(id,n,d,ic)=>'<button class="up" id="b-'+id+'" data-id="'+id+'">'+(ic||'')+'<span class="tx"><b>'+n+'</b> <em id="l-'+id+'"></em><span class="ds">'+d+'</span><span class="ch" id="c-'+id+'"></span></span><span class="pr" id="p-'+id+'"></span></button>';
 const opt=(id,n,d,lab)=>'<div class="opt"><span><b>'+n+'</b><small>'+d+'</small></span><button class="tg" id="'+id+'">'+(lab||'')+'</button></div>';
 function swatch(k){const s=SK[k];return '<i style="background:'+s.bg+';color:'+(s.fleet||s.ink)+'">'+shipSvg('stih')+'</i>'}
@@ -2450,8 +2501,10 @@ function buildList(){
   if(K&&tab!=='run'){own(buildList);return}
   let h;
   const wn=S0?'<p class="note wrn">'+t('wk.note')+'</p>':'';
+  delete P.nw[sub[tab]];
   if(tab==='run'){
-    h='<div class="sgr">'+seg('run')+'<button class="blk" id="blk"></button></div><p class="note" id="auv" hidden></p>'+(P.st.floors<5&&!K?'<p class="note">'+t('l.run')+'</p>':'')+RU.filter(o=>o.c===sub.run&&!(K&&K.no||[]).includes(o.id)).map(o=>item(o.id,o.n,o.d)).join('');
+    const al=od()>1;
+    h=(al?'<div class="sgr">'+seg('run')+'<button class="blk" id="blk"></button></div><p class="note" id="auv" hidden></p>':'')+(P.st.floors<5&&!K?'<p class="note">'+t('l.run')+(al?' '+t('l.runl'):'')+'</p>':'')+RU.filter(o=>(al?o.c===sub.run:ruSee(o))&&!(K&&K.no||[]).includes(o.id)).map(o=>item(o.id,o.n,o.d)).join('');
   }else if(tab==='base'){
     const nw=!Object.keys(P.lv).length&&!Object.keys(P.un).length;
     h=seg('base')+wn+(nw?'<p class="note">'+t('l.base')+'</p>':'');
@@ -2468,7 +2521,7 @@ function buildList(){
         +MSF.map((m,i)=>{const g=msGot(q,m),r=m-b;return '<div class="msr'+(g?' got':'')+'"><b>'+t('l.flo',m)+'</b><span><span class="bar"><i style="width:'+(Math.min(1,b/m)*100).toFixed(1)+'%"></i></span><small>'+(g?t('got'):t('l.miss',r,pw(r,'fl')))+'</small></span><em>'+(g?'✓':'+'+fmt(msCr(i,q))+ICO.cry)+'</em></div>'}).join('');
     }
     else h+=SW.map(w=>'<h3>'+w.n.toUpperCase()+'</h3>'+(swOn(w)?item('w_'+w.id+'_a',t('pow'),w.ad)+item('w_'+w.id+'_b',t('l.fast'),t('l.fastd')):item('w_'+w.id,t('unlock'),w.d,ICO[w.id]))).join('');
-    if(sub.base!=='mil')h+=opt('o-max',t('mx.row'),t('mx.rowd'),t('o.open'));
+    if(sub.base!=='mil'&&od()>1)h+=opt('o-max',t('mx.row'),t('mx.rowd'),t('o.open'));
   }else if(tab==='lab')h=seg('lab')+wn+labHtml();
   else if(sub.opt==='stat'){
     h=wkRow()+seg('opt')+'<div id="stv"></div>';
@@ -2482,7 +2535,7 @@ function buildList(){
      +'<h3>'+t('o.look')+'</h3><div class="skins">'+Object.keys(SK).map(k=>'<button class="skin" data-skin="'+k+'" aria-pressed="'+(P.skin===k)+'">'+swatch(k)+'<span>'+SK[k].n+'</span></button>').join('')+'</div>'
      +opt('o-crt',t('o.crt'),t('o.crtd'))
      +'<h3>'+t('o.game')+'</h3>'+opt('o-auto',t('o.auto'),t('o.autod'))+(RM?'':opt('o-fly',t('o.fly'),t('o.flyd')))+(lb('aut')>=4?opt('o-next',t('o.next'),t('o.nextd')):'')+(canWake?opt('o-wake',t('o.wake'),t('o.waked')):'')
-     +'<div class="opt sc"><span><b>'+t('o.sec')+'</b><small id="o-sn"></small></span><span class="secs" id="o-sec"></span></div>'
+     +(sec1()?'':'<div class="opt sc"><span><b>'+t('o.sec')+'</b><small id="o-sn"></small></span><span class="secs" id="o-sec"></span></div>')
      +'<h3>'+t('o.sound')+'</h3>'+opt('o-snd',t('o.snd'),t('o.sndd'))+(navigator.vibrate?opt('o-vib',t('o.vib'),t('o.vibd')):'')
      +'<h3>'+t('o.more')+'</h3>'+opt('howto',t('o.how'),t('o.howd'),t('o.open'))
      +'<div class="opt" id="o-insrow" hidden><span><b>'+t('o.ins')+'</b><small>'+t('o.insd')+'</small></span><button class="tg" id="o-ins">'+t('o.add')+'</button></div>'
@@ -2492,7 +2545,7 @@ function buildList(){
   }
   $('list').innerHTML=h;bdK=lbK='';bulkUI();opts();
   for(const k of ['run','base','lab','opt'])$('t-'+k).setAttribute('aria-selected',tab===k);
-  refresh();
+  refresh();odUI();
 }
 const tg=(id,on,a=t('on'),b=t('offv'))=>{const e=$(id);if(e){e.textContent=on?a:b;e.setAttribute('aria-pressed',on)}};
 function secBtns(cur){let h='';for(let s=1;s<=secMax();s++)h+='<button data-s="'+s+'" aria-pressed="'+(cur===s)+'" aria-label="'+t('st.secn',s)+'">'+s+'</button>';return h}
@@ -2581,7 +2634,7 @@ function baseCosts(){
 let bdK='';
 function badge(){
   if(tab==='base'&&(innerWidth>=820||innerHeight<=500||!document.body.classList.contains('fin')))P.sn=P.cr;else if((P.sn||0)>P.cr)P.sn=P.cr;
-  const A=own(baseCosts).filter(x=>x[1]<=P.cr),nw=A.some(x=>x[1]>(P.sn||0)),af=[...new Set(A.map(x=>x[0]))],k=LG+tab+nw+af;
+  const vi=cats('base'),A=own(baseCosts).filter(x=>x[1]<=P.cr&&vi.includes(x[0])),nw=A.some(x=>x[1]>(P.sn||0)),af=[...new Set(A.map(x=>x[0]))],k=LG+tab+nw+af;
   if(k===bdK)return;bdK=k;
   const b=$('t-base');b.classList.toggle('nb',nw);b.querySelector('small').textContent=t(nw?'tab.can':'tab.cry');
   if(tab==='base')document.querySelectorAll('#list [data-sub]').forEach(e=>e.classList.toggle('af',af.includes(e.dataset.sub)));
@@ -2598,7 +2651,7 @@ function refresh(){
   if(K&&tab!=='run'&&(tab!=='opt'||sub.opt!=='stat')){own(refresh);return}
   if(tab==='run'){
     for(const o of RU){
-      if(o.c!==sub.run)continue;
+      if(od()>1&&o.c!==sub.run)continue;
       const b=$('b-'+o.id);if(!b)continue;const k=!ruOk(o);b.classList.toggle('lk',k);
       if(k){setItem(o.id,t('lock'),t('lv.unl'),ICO.cry+o.u,P.cr<o.u,0,P.cr>=o.u);continue}
       const {l,n,c,mx}=ruPlan(o),a=lvTxt({max:mx,v:o.v},l,c,ICO.coin,S.over?-1:S.gold);
@@ -2673,27 +2726,35 @@ function pzUI(){
   $('pz-wk').hidden=!!K||!wkOpen();$('pz-wk').innerHTML=ICO.zeb+t('wk.menu');
 }
 function showNews(pre){$('i-h').textContent=t('n.h',VER);$('i-t').innerHTML=(pre||'')+t('news').slice(0,2).map(n=>'<h3>'+t('n.v',n.v)+'</h3><ul>'+n.l.map(x=>'<li>'+x+'</li>').join('')+'</ul>').join('');infoOpen=true;$('info').hidden=false}
-function showHelp(){helpOpen=true;$('help').hidden=false;aUI()}
+// Před prvním útokem stačí tři věty. Celý návod je pak ve Volbách.
+function helpUI(){$('h-l').innerHTML=t(od()<1?'help.first':'help.list').map(x=>'<li>'+x+'</li>').join('');$('h-lk').innerHTML=t('help.look');$('h-lk').hidden=od()<2}
+function showHelp(){helpOpen=true;$('help').hidden=false;helpUI();aUI()}
 // Co koupit za krystaly proti tomu, co útok zastavilo. Nejdřív to, na co hráč má. Když nemá na nic, ukáže nejbližší cíl.
 function tips(){
   const L=[],loss=S.why==='z';
   const add=(id,n,d,c,w,l,m)=>L.push({id,n,d,c,w:c*w,l,m});
-  const ru=(id,w)=>{const o=RU.find(x=>x.id===id);if(!ruOk(o))add(id,o.n,o.d+' '+t('end.shop'),o.u,w)};
+  const ru=(id,w)=>{const o=RU.find(x=>x.id===id);if(ruSee(o)&&!ruOk(o))add(id,o.n,o.d+' '+t('end.shop'),o.u,w)};
   const pu=(id,w)=>{const o=PU.find(x=>x.id===id),l=pv(id);if(!o.max||l<o.max)add(id,o.n,o.d,cost(o,l),w,l,o.max)};
-  const sw=(id,w)=>{const o=wOf(id),l=swA(id);if(!swOn(o))add('w_'+id,o.n,o.d,o.c,w);else if(l<o.ma)add('w_'+id+'_a',o.n+': '+low(t('pow')),o.ad,cost(SWA,l),1.4,l,o.ma)};
+  const sw=(id,w)=>{const o=wOf(id),l=swA(id);if(od()<2)return;if(!swOn(o))add('w_'+id,o.n,o.d,o.c,w);else if(l<o.ma)add('w_'+id+'_a',o.n+': '+low(t('pow')),o.ad,cost(SWA,l),1.4,l,o.ma)};
   // loď, která tentokrát udělala nejvíc práce
   const top=Object.entries(S.st.by).filter(a=>UT[a[0]]&&(a[0]==='stih'||P.un['u_'+a[0]])).sort((a,b)=>b[1]-a[1])[0],k=top?top[0]:'stih';
   const sh=q=>{const o=SUP(k),id='s_'+k+'_'+q,l=pv(id);if(l<o.max)add(id,plName(k)+': '+low(q==='b'?t('s.arm'):k==='mat'?t('s.dpow'):t('pow')),q==='b'?t('s.armd'):k==='mat'?t('s.dpowd'):t('s.powd'),cost(o,l),1.2,l,o.max)};
-  if(loss){ru('stit',.3);ru('verb',.31);ru('opravy',.4);ru('obnova',.7);pu('p_zbroj',1);pu('p_prap',1.1);sh('b');sw('emp',.7);sw('oprava',.7)}
-  else{for(const o of UL)if(o.c&&!P.un[o.id])add(o.id,o.n,o.d,o.c,.4);ru('verb',.3);ru('krit',.5);if(P.un.r_krit)ru('kritsila',.8);pu('p_sila',1);pu('p_kas',1.2);sh('a');sw('uder',1);sw('turbo',.8)}
+  const nl=()=>{for(const o of UL)if(o.c&&!P.un[o.id])add(o.id,o.n,o.d,o.c,.4)};
+  if(loss){if(od()<2)nl();ru('stit',.3);ru('verb',.31);ru('opravy',.4);ru('obnova',.7);pu('p_zbroj',1);pu('p_prap',1.1);sh('b');sw('emp',.7);sw('oprava',.7)}
+  else{nl();ru('verb',.3);ru('krit',.5);if(P.un.r_krit)ru('kritsila',.8);pu('p_sila',1);pu('p_kas',1.2);sh('a');sw('uder',1);sw('turbo',.8)}
   const can=L.filter(o=>o.c<=P.cr).sort((a,b)=>a.w-b.w);
   return can.length?can.slice(0,2):L.sort((a,b)=>a.c-b.c).slice(0,1);
+}
+// Vchod k výzvě v okně po útoku. Když se zrovna otevřela, je rovnou u oznámení (showEnd).
+function wkCard(){
+  const R=wkR(wkNow()),m=wkMine(),f=Math.floor(m.b/100);
+  return '<button class="up ok" data-wk><span class="tx"><b>'+(m.n?t('wk.menu'):t('wk.card',R.n))+'</b><span class="ds">'+(m.n?f?t('wk.top',f,pw(f,'fl')):t('wk.menud'):R.d)+'</span></span><span class="pr">'+t('wk.show')+'</span></button>';
 }
 function endTips(){
   const L=tips(),no=L.length&&L[0].c>P.cr,miss=no?L[0].c-P.cr:0;
   $('e-q').innerHTML=L.length?'<h3>'+t('end.help')+'</h3>'+L.map(o=>'<button class="up'+(no?'':' ok')+'" data-tip="'+o.id+'"'+(no?' disabled':'')+'><span class="tx"><b>'+o.n+'</b> <em>'+(o.l===undefined?t('lock'):lvN(o.l,o.m))+'</em><span class="ds">'+o.d+'</span></span><span class="pr">'+ICO.cry+fmt(o.c)+'</span></button>').join('')
     +(no?'<p class="mut">'+t('end.save',fmt(miss),pw(miss,'cry'))+'</p>':''):'';
-  if(wkOpen()){const R=wkR(wkNow()),m=wkMine(),f=Math.floor(m.b/100);$('e-q').innerHTML+='<button class="up ok" data-wk><span class="tx"><b>'+(m.n?t('wk.menu'):t('wk.card',R.n))+'</b><span class="ds">'+(m.n?f?t('wk.top',f,pw(f,'fl')):t('wk.menud'):R.d)+'</span></span><span class="pr">'+t('wk.show')+'</span></button>'}
+  if(wkOpen()&&S.od!==3)$('e-q').innerHTML+=wkCard();
   if(labCan())$('e-q').innerHTML+='<button class="up ok" data-lab><span class="tx"><b>'+t('end.lab')+'</b><span class="ds">'+t('end.labd')+'</span></span><span class="pr">'+t('end.labb')+'</span></button>';
 }
 // Autopilot 4: další útok začne sám, když do okna nikdo neklepne.
@@ -2703,10 +2764,12 @@ const andL=a=>{try{return new Intl.ListFormat(LG,{type:'conjunction'}).format(a)
 function showEnd(first){
   const R=S.st,w=S.why,nt=S.got.tr||0,f=S.got.f,b=P.bs[S.s]||0,G=w==='g'&&S.g;
   const got=[[S.got.cr,'cry'],[labOpen()&&S.got.co||0,'core'],[nt,'tr']].filter((x,i)=>!i||x[0]).map(x=>fmt(x[0])+' '+pw(x[0],x[1]));
-  $('e-t').textContent=t('end.t',f,pw(f,'fl'),andL(got))+' '+(f>S.b0?t('end.new',S.s):t('end.r',S.s,b,pw(b,'fl')));
+  $('e-t').textContent=t('end.t',f,pw(f,'fl'),andL(got))+' '+(sec1()?f>S.b0?t('end.new1'):t('end.r1',b,pw(b,'fl')):f>S.b0?t('end.new',S.s):t('end.r',S.s,b,pw(b,'fl')));
   $('e-y').hidden=!(w==='u'||w==='z'||G);
   if(!$('e-y').hidden)$('e-yt').textContent=t('end.w'+w,S.f,pc(Math.max(1,Math.ceil((G?G.hp/G.mx:S.hp/S.mx)*100))));
   endTips();
+  // Co se po tomhle útoku novému hráči odkrylo
+  $('e-nw').hidden=!S.od;if(S.od){const n=Object.keys(P.tr).length;$('e-nw').innerHTML='<b>'+t('od.h')+'</b><ul>'+t('od.'+S.od).map(x=>'<li>'+x.replace('{0}',n?t('od.tr',n):'')+'</li>').join('')+'</ul>'+(S.od===3?wkCard():'')}
   // Nově otevřený sektor patří nahoru, jinak je jeho volba až pod radami.
   $(S.got.sec?'e-t':'e-q').after($('e-secrow'));$('e-secrow').hidden=secMax()<2;endSec();
   $('e-s').innerHTML='<div class="es3"><span><small>'+t('st.dmg')+'</small>'+fmt(R.dmg)+'</span><span><small>'+t('st.ln')+'</small>'+fmt(R.ln)+'</span><span><small>'+t('st.lost')+'</small>'+fmt(R.lost)+'</span></div>'+shares(R.by,3);
@@ -2762,9 +2825,10 @@ $('abil').addEventListener('click',e=>{
   if(S.over||paused||S.cd[w.id]>0)return;cast(w);
 });
 $('e-sec').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;P.sec=+b.dataset.s;endSec();opts();saveP()});
+$('e-nw').addEventListener('click',e=>{if(e.target.closest('[data-wk]'))wkShow()});
 $('e-q').addEventListener('click',e=>{if(e.target.closest('[data-lab]')){setTab('lab','vyz');return}if(e.target.closest('[data-wk]')){wkShow();return}const b=e.target.closest('[data-tip]');if(!b||b.disabled)return;buy(b.dataset.tip);endTips()});
 // Panel „Věž umí“ otevře v přehledu rovnou schopnosti věže.
-$('tr').addEventListener('click',()=>{setTab('opt','max');const l=$('list'),e=$('mx-ab');l.scrollTop=e?e.getBoundingClientRect().top-l.getBoundingClientRect().top+l.scrollTop-4:0});
+$('tr').addEventListener('click',()=>{if(od()<2)return;setTab('opt','max');const l=$('list'),e=$('mx-ab');l.scrollTop=e?e.getBoundingClientRect().top-l.getBoundingClientRect().top+l.scrollTop-4:0});
 for(const k of ['run','base','lab','opt'])$('t-'+k).addEventListener('click',()=>setTab(k));
 $('pause').addEventListener('click',()=>setPause(!paused));
 $('pz-go').addEventListener('click',()=>setPause(false));
@@ -2785,7 +2849,7 @@ addEventListener('pointerdown',autoStop,true);
 $('e-camp').addEventListener('click',()=>setTab('base'));
 $('i-go').addEventListener('click',()=>{infoOpen=false;$('info').hidden=true;snd('coin');if(awayPend){const s=awayPend;awayPend=0;away(s)}maybeDaily()});
 function maybeDaily(){
-  if(!P.help||helpOpen||infoOpen||awayOpen||dailyOpen||syncOpen||bkOpen||elseOpen||vyzOpen||!$('xfer').hidden||(P.dz||{}).d===today())return;
+  if(!P.help||od()<1||helpOpen||infoOpen||awayOpen||dailyOpen||syncOpen||bkOpen||elseOpen||vyzOpen||!$('xfer').hidden||(P.dz||{}).d===today())return;
   const k=(P.dz.n||0)%7;
   $('dz').innerHTML=DZ0.map((_,i)=>'<span class="'+(i<k?'got':i===k?'now':'')+(i===6?' d7':'')+'"><small>'+(i===6?t('dz.d7'):t('dz.d',i+1))+'</small>'+(i<k?'✓':ICO.cry+fmt(dzAmt(i)))+'</span>').join('');
   $('dz-go').textContent=t('dz.go',fmt(dzAmt(k)));
@@ -3425,6 +3489,10 @@ function start(d){
     S.ft=S.ml=S.mf=0;S.b0=P.bs[S.s]||0;
     if(!S.over){const m=fHp(S.f,S.s);S.hp=m*Math.min(1,S.hp/S.mx||1);S.mx=m;if(S.g){const G=S.g,q=towerHp(S.f,S.s)*.3;G.hp=q*Math.min(1,G.hp/G.mx||1);G.mx=q;G.dm=towerDmg(S.f,S.s)}S.mor=Math.min(S.mor,maxMor())}
   }
+  // Kdo už hrál před verzí 3.3, má všechno odkryté jako dosud. opens() dožene útoky odehrané ve starší verzi na jiném zařízení.
+  P.nw=Object.assign({},P.nw);
+  if(P.od===undefined)P.od=P.help?3:0;
+  if(wr||P.wk)P.od=3;else opens();
   P.ms=Object.assign({},P.ms);
   const n0=Object.keys(P.tr).length;
   let back=0;for(let k=1;k<=SECN;k++)back+=msCheck(k,P.bs[k]||0,1);
