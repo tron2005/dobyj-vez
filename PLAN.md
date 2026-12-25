@@ -102,10 +102,11 @@ Podnět z iPhonu: výzva týdne nešla najít a na hlavní obrazovce bylo všech
 - Výzva týdne se otevírá už po prvním útoku. Po třetím útoku se otevře Přehled (postup, trofeje, statistiky).
 - Vylepšení do Dílny se odemykají na Základně, v boji se jen nakupuje.
 - Boj samotný se nezměnil.
+- 4.0.1: na iPhonu se přihlásil jiný účet Google než na Androidu, hra začala od nuly a výzvu schovala. Teď se Google vždy zeptá na účet, hra prázdný účet pozná a řekne to a účet je v Nastavení nahoře.
 
 ## Účet a přenos postupu podle hráče (hotovo ve verzi 2.6.0)
 
-Hotovo 24. 12. 2026: přihlášení přes Google, ukládání do Supabase, volba při rozporu, zálohy, odhlášení a smazání účtu, zásady ochrany údajů. Vrácení zálohy přímo ve hře je hotové ve verzi 2.7.0 (Volby, část Účet, Zálohy postupu). Zbývá: vyzkoušet přihlášení na iPhonu (aplikace na ploše).
+Hotovo 24. 12. 2026: přihlášení přes Google, ukládání do Supabase, volba při rozporu, zálohy, odhlášení a smazání účtu, zásady ochrany údajů. Vrácení zálohy přímo ve hře je hotové ve verzi 2.7.0 (Volby, část Účet, Zálohy postupu). Přihlášení na iPhonu funguje v Chromu (25. 12. 2026). Zbývá vyzkoušet ho ve hře přidané na plochu.
 
 Cíl: postup patří hráči, ne telefonu. Hráč se přihlásí na telefonu i na počítači a na obou má stejnou hru. Účet je dobrovolný a hra jde hrát i bez něj a bez internetu.
 

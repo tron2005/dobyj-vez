@@ -2,6 +2,13 @@
 
 Czech version with older releases: [CHANGELOG.md](CHANGELOG.md).
 
+## 4.0.1 — 25 Dec 2026
+
+- **Sign in with the right account.** Google now always asks which account to use. The browser could pick one on its own before, even if you played with a different one on another device, and the game started from scratch without explaining why.
+- **The game tells you when an account is empty.** If the chosen account has no progress, the game says so right away, suggests the same account you use on your other device, and offers a Choose another account button.
+- **Your account is at the top of Settings.** Backups and deleting the account are lower down, under Saved progress.
+- The “Progress loaded” message no longer covers the What’s new window.
+
 ## 4.0.0 — 25 Dec 2026
 
 - **A new main menu.** The game opens in a clear menu, and everything starts there: the attack, the weekly challenge, the Base, the Lab, the Overview, signing in and Settings. Each row says what’s inside or what’s waiting for you, and anything that has just opened is marked “new”.

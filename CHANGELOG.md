@@ -2,6 +2,13 @@
 
 Anglicky: [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## 4.0.1 — 25. 12. 2026
+
+- **Přihlášení správným účtem.** Google se teď vždycky zeptá, který účet použít. Dřív ho prohlížeč mohl zvolit sám, i když na jiném zařízení hraješ s jiným, a hra pak začala od nuly bez vysvětlení.
+- **Prázdný účet hra pozná a řekne to.** Když ve zvoleném účtu žádný postup není, hra to hned napíše, poradí použít stejný účet jako na druhém zařízení a nabídne tlačítko Zvolit jiný účet.
+- **Účet je v Nastavení hned nahoře.** Zálohy postupu a smazání účtu jsou níž v části Uložený postup.
+- Zpráva „Postup z účtu načten“ už nepřekrývá okno s novinkami.
+
 ## 4.0.0 — 25. 12. 2026
 
 - **Nová hlavní nabídka.** Hra se otevře v přehledné nabídce a odtud jde všechno: útok, Výzva týdne, Základna, Laboratoř, Přehled, přihlášení do účtu a Nastavení. U každé položky je napsané, co v ní najdeš nebo co tam na tebe čeká, a co se právě otevřelo, má značku „nové“.

@@ -6,7 +6,7 @@ Hra běží v prohlížeči a dá se přidat na plochu telefonu jako aplikace (P
 
 Hra je česky a anglicky. Jazyk se přepíná v Nastavení nebo v návodu.
 
-Postup se dá uložit do účtu Google (v hlavní nabídce, nebo Nastavení → Účet). Pak je stejný na telefonu i na počítači. Bez přihlášení zůstává jen v zařízení.
+Postup se dá uložit do účtu Google (v hlavní nabídce, nebo Nastavení → Účet). Pak je stejný na telefonu i na počítači, když se na obou přihlásíte stejným účtem. Bez přihlášení zůstává jen v zařízení.
 
 **English:** *Dobyj věž* (“Conquer the Tower”) is a reverse tower defense in space with a retro vector look: instead of defending the tower, you send your fleet to take it floor by floor. Play it at https://tron2005.github.io/dobyj-vez/ – it switches to English automatically when your phone is not set to Czech.
 
@@ -55,7 +55,7 @@ Otevřete adresu hry v telefonu (po zveřejnění na GitHub Pages: `https://tron
 
 Když se hra otevře uvnitř jiné aplikace, třeba Messengeru, zvolte nejdřív v její nabídce **Otevřít v prohlížeči**. Uvnitř aplikace se nejde přihlásit přes Google ani přidat hru na plochu.
 
-Bez přihlášení se postup ukládá jen v tom zařízení a prohlížeči, kde hrajete. Na iPhonu má hra přidaná na plochu vlastní úložiště, oddělené od Safari. S účtem Google (Nastavení → Účet) se postup přenáší mezi zařízeními. Na iPhonu je přihlášení zatím nevyzkoušené.
+Bez přihlášení se postup ukládá jen v tom zařízení a prohlížeči, kde hrajete. Na iPhonu má hra přidaná na plochu vlastní úložiště, oddělené od Safari. S účtem Google (Nastavení → Účet) se postup přenáší mezi zařízeními. Na iPhonu je přihlášení vyzkoušené v Chromu, ve hře přidané na plochu zatím ne.
 
 ## Soubory
 
@@ -74,13 +74,14 @@ Bez přihlášení se postup ukládá jen v tom zařízení a prohlížeči, kde
 
 - **Server:** projekt `dobyj-vez` v Supabase (Frankfurt, zdarma), adresa `https://lbjvnwjknpgwywdhwfjx.supabase.co`. Ve hře je jen veřejný klíč (`SBK`), který sám nic neodemkne.
 - **Tabulky:** `saves` (jeden řádek na hráče: postup, rekord, krystaly, verze, čas) a `save_backups` (nejvýš 5 starších verzí). Každý hráč smí číst a měnit jen svůj řádek, nepřihlášený nic. Zálohy zapisuje jen databáze sama: nejvýš jednou za 6 hodin, vždy když by se snížil rekord a vždy když hráč při rozporu přepíše postup v účtu.
-- **Zálohy ve hře:** Nastavení → Účet → Zálohy postupu (okno `#baks`). Ukáže zálohu v zařízení (`localStorage` klíč `dobyj-vez-bak`, vzniká při převzetí postupu z účtu a při vrácení zálohy) a zálohy v účtu (`save_backups`, hra je jen čte). Vrácenou zálohu hra u přihlášeného zapíše do účtu jako přepsání, takže databáze uloží nahrazený postup. Nastavení (vzhled, zvuk, vibrace, ovládání, jazyk), denní zásoby a přečtené novinky zůstávají ze současného postupu.
+- **Zálohy ve hře:** Nastavení → Uložený postup → Zálohy postupu (okno `#baks`). Ukáže zálohu v zařízení (`localStorage` klíč `dobyj-vez-bak`, vzniká při převzetí postupu z účtu a při vrácení zálohy) a zálohy v účtu (`save_backups`, hra je jen čte). Vrácenou zálohu hra u přihlášeného zapíše do účtu jako přepsání, takže databáze uloží nahrazený postup. Nastavení (vzhled, zvuk, vibrace, ovládání, jazyk), denní zásoby a přečtené novinky zůstávají ze současného postupu.
 - **Žebříček výzvy:** tabulky `players` (přezdívka) a `challenge_results` (nejlepší výsledek hráče v každém týdnu). Přímo se k nim přes API nikdo nedostane, hra volá čtyři funkce: `challenge_board(p_week)` vrátí prvních deset a volajícího, `challenge_submit(p_week, p_score, p_version)` zapíše lepší výsledek (jen běžící týden, první den i minulý), `set_nick(p_nick)` nastaví přezdívku a `leave_board()` smaže přezdívku i výsledky. Ven jde jen přezdívka a výsledek, nikdy e-mail ani id.
 - **Víc otevřených oken:** okna jednoho prohlížeče sdílejí `localStorage`, ale každé drží postup i přihlášení v paměti. Ukládat proto smí jen to, které právě hraje (`wOk`). Značku má v klíči `dobyj-vez-okno` a drží k ní zámek (Web Locks, `wTake`). Schované okno nic nezapisuje. Po návratu se ověří zámek (`wBack`): když ho okno pořád má, pokračuje, jinak počká, až se úložiště přestane měnit, a načte se znovu (`wGo`). Čekání je nutné, protože karta, kterou telefon úplně zastavil, vidí po probuzení chvíli stará data. Hraje-li se zároveň v jiném okně, ukáže se okno `#jinde` (`wStop`).
 - **Smazání účtu:** funkce `delete_my_account()` smaže účet volajícího i s postupem, zálohami, přezdívkou a výsledky.
 - **Přihlášení:** Google, klíč je v Google Cloud v projektu „Dobyj vez“. Návratová adresa po přihlášení musí být v Supabase povolená (`https://tron2005.github.io/dobyj-vez/**`).
 - **V kódu:** blok „účet Google a ukládání postupu“ v `index.html`. Každé uložení má značku a seznam předchozích značek. Podle nich zařízení pozná, jestli postup v účtu navazuje na jeho vlastní (pak ho převezme), nebo jestli se hrálo zvlášť (pak se hráče zeptá). Uložení, které může být ještě na cestě (`AC.tr`), si pamatuje, dokud účet nepostoupí, aby se po novém načtení stránky neptala na vlastní postup. Při návratu (znovu zobrazená hra, nebo první klepnutí po 20 s klidu v otevřeném okně) porovnává postup z okamžiku návratu, ne z chvíle, kdy účet odpoví a útok už zase běží.
 - **Dvě zařízení najednou:** uložení nese i čas posledního dotyku hráče (`ia`, v čase serveru). Když se dvě otevřené hry rozejdou, platí ta, na kterou hráč sáhl později. Na opuštěném zařízení se hra pozastaví (okno `#jinde`, tlačítko Hrát tady načte postup z účtu). Zeptá se, jen když by se zahodilo víc než 150 s běžící hry nebo něco, co tam hráč sám udělal, když druhé zařízení hraje verzi starší než 3.1, nebo když se zařízení o postup přetahují. Otevření hry je dotyk, návrat k ní až po pěti sekundách, načtení po aktualizaci ne.
+- **Účet bez postupu:** Google se při přihlášení vždy zeptá na účet (`prompt=select_account`). Když je zvolený účet prázdný, hra to řekne v návodu, v okně po přihlášení nebo v nabídce a nabídne jiný (`aNew`, `aNone`).
 - **Prázdný postup** (nezavřený návod, nebo nejvýš 1. patro bez nákupů) se nikdy neptá: prázdné zařízení převezme postup z účtu a prázdný postup v účtu přepíše zařízení s odehraným postupem.
 - **Hlášení chyb:** Nastavení → Nahlásit chybu nebo nápad (okno `#rep`). Zpráva se jen zobrazí a hráč ji sám pošle (`navigator.share`) nebo zkopíruje. Poslední tři chyby hry drží `localStorage` klíč `dobyj-vez-err`.
 - **Pauza při odchodu:** `setPause(p, a)`, kde `a` = 1 je pauza, kterou si hra dala sama při odchodu (`visibilitychange`) nebo po otevření (`autoP`). Když se po návratu ukáže jiné okno, útok se rozběhne jeho zavřením (`unP`). Když se stránka načte sama (aktualizace, převzetí postupu), stav pauzy přenese `sessionStorage` klíč `dv-re` (`reGo`).
