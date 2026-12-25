@@ -4,9 +4,9 @@ Obrácená tower defense hra ve vesmíru, v retro stylu starých vektorových au
 
 Hra běží v prohlížeči a dá se přidat na plochu telefonu jako aplikace (PWA). Funguje na Androidu i na iPhonu a po prvním spuštění i bez internetu.
 
-Hra je česky a anglicky. Jazyk se přepíná ve Volbách nebo v návodu.
+Hra je česky a anglicky. Jazyk se přepíná v Nastavení nebo v návodu.
 
-Postup se dá uložit do účtu Google (Volby → Účet). Pak je stejný na telefonu i na počítači. Bez přihlášení zůstává jen v zařízení.
+Postup se dá uložit do účtu Google (v hlavní nabídce, nebo Nastavení → Účet). Pak je stejný na telefonu i na počítači. Bez přihlášení zůstává jen v zařízení.
 
 **English:** *Dobyj věž* (“Conquer the Tower”) is a reverse tower defense in space with a retro vector look: instead of defending the tower, you send your fleet to take it floor by floor. Play it at https://tron2005.github.io/dobyj-vez/ – it switches to English automatically when your phone is not set to Czech.
 
@@ -16,45 +16,46 @@ Všechny texty jsou ve slovnících `TXT` na začátku `index.html` (blok nad k�
 
 ## Jak hrát
 
+- Hra se otevře v **hlavní nabídce**. Odtud jde do útoku a do všech ostatních částí. V boji je vidět jen to, co k němu patří, a zpátky do nabídky se jde přes pauzu nebo tlačítkem Zpět v telefonu. Rozehraný útok mezitím počká.
 - Flotila letí k věži sama, krouží kolem ní a střílí. Věž se brání.
-- **Hra se otevírá postupně.** V prvním útoku jsou jen dva nákupy v Dílně a jedna superzbraň. Po něm se otevře Základna s loděmi a vylepšeními, po druhém útoku zbytek Dílny, další superzbraně, trofeje, přehled a statistiky, po třetím výzva týdne. Co je nové, hra po útoku napíše a označí tečkou.
+- **Hra se otevírá postupně.** V prvním útoku jsou jen dva nákupy v Dílně a jedna superzbraň. Po něm se otevře výzva týdne a Základna s loděmi a vylepšeními, po druhém útoku zbytek Dílny a další superzbraně, po třetím Přehled s postupem, trofejemi a statistikami. Co je nové, hra po útoku napíše a v nabídce označí slovem „nové“.
 - Každý zásah věže přinese **kredity**. V **Dílně** (Útok, Odolnost, Hospodaření) za ně posílíte flotilu, ale jen do konce útoku.
 - Každé dobyté patro přinese **krystaly**. Na **Základně** za ně koupíte nové lodě (drony, fregaty, bombardéry, raketové křižníky, mateřské lodě), vylepšíte sílu a pancíř každého druhu lodi zvlášť a koupíte trvalá vylepšení a superzbraně. U každé lodi vidíte její čísla: útok, odolnost, rychlost, dosah a nabíjení. Drony a fregaty létají navíc, těžší lodě se střídají se stíhačkami.
 - Ztracené lodě berou **morálku**. Když jedno patro trvá déle než minutu (se strážní lodí déle než dvě), posádky se unaví a morálka klesá taky. Na nule flotila ustoupí a útok začne znovu od 1. patra. Krystaly a vše ze základny zůstávají.
 - Po útoku hra napíše, co flotilu zastavilo, a doporučí, co koupit. Předčasně útok ukončíte v pauze (tlačítko nahoře).
 - **Superzbraně** (Orbitální úder, EMP, Turbo, Opravná vlna) se nabíjejí a samy vystřelí. Jde je spustit i klepnutím.
 - Každé 10. patro hlídá **strážní loď**, od 70. patra dvě. Dokud létá, věž dostává jen slabší zásahy.
-- Po dobytí 25. patra se otevře další **sektor**: věž v něm sílí rychleji, ale dává víc kreditů a krystalů. Sektorů je deset a každý má jinak tvarovanou věž.
-- Na začátku útoku **kamera sjede podél věže** z výšky dolů, v novém sektoru je průlet delší. Přeskočíte ho klepnutím, vypnout jde ve Volbách.
-- **Přehled** (Volby → Přehled) ukazuje, kam až to jde: sektory, milníky, trofeje, nejvyšší úrovně výbavy a co věž umí od kterého patra. Věž sama poslední patro nemá.
-- Záložka **Základna** se ozve, když máte krystaly na něco nového.
+- Po dobytí 25. patra se otevře další **sektor**: věž v něm sílí rychleji, ale dává víc kreditů a krystalů. Sektorů je deset a každý má jinak tvarovanou věž. Vybírají se v hlavní nabídce šipkami u věže.
+- Na začátku útoku **kamera sjede podél věže** z výšky dolů, v novém sektoru je průlet delší. Přeskočíte ho klepnutím, vypnout jde v Nastavení.
+- **Přehled** ukazuje, kam až to jde: sektory, milníky, trofeje, nejvyšší úrovně výbavy a co věž umí od kterého patra. Věž sama poslední patro nemá.
+- **Základna** se v nabídce zvýrazní, když máte krystaly na něco nového.
 - **Laboratoř** se otevře s druhým sektorem. Výzkumy platíte krystaly a běží ve skutečném čase, i když je hra zavřená. Na začátku běží jeden naráz a tři můžou čekat ve frontě, další dvě pracoviště se dají koupit.
 - **Prototypy** (Laboratoř → Prototypy) jsou vzácné kusy výbavy, které změní boj. Sestavíte je z **jader** ze zničených strážních lodí. Zapnuté můžou být dva, od šestého sektoru tři.
 - Výzkum **Autopilot** naučí Dílnu nakupovat sama a nakonec začne i další útok.
 - **Milníky** (10., 25., 50. patro a dál) dají jednou hodně krystalů.
-- **Trofeje:** v každém sektoru šest, za strážní lodě a milníky. Každá dává trvalý bonus. Sbírka i milníky jsou na Základně v části Trofeje.
+- **Trofeje:** v každém sektoru šest, za strážní lodě a milníky. Každá dává trvalý bonus. Sbírka i milníky jsou v Přehledu v části Trofeje.
 - **Zrychlení hry** (až 5×) si odemknete za krystaly na Základně v části Vylepšení. Rychlost se přepíná tlačítkem vpravo nahoře.
-- **Výzva týdne** (po třetím útoku; tlačítko vlevo na bojišti, v pauze, po skončení útoku a nahoře ve Volbách): pětiminutový útok s půjčenou flotilou, která je pro všechny stejná. Každé pondělí platí jiné pravidlo. Za dobytá patra jsou krystaly, každá odměna jednou za týden. Přihlášení hráči s přezdívkou se porovnají v **žebříčku**.
-- **Pochlubit se** (tlačítko u rekordu po útoku a ve výzvě týdne) pošle výsledek s odkazem na hru. Kdo otevře odkaz z výzvy, uvidí výsledek, který má překonat. Pozvat do hry bez výsledku jde z Voleb.
+- **Výzva týdne** (v hlavní nabídce nahoře, otevře se po prvním útoku): pětiminutový útok s půjčenou flotilou, která je pro všechny stejná. Každé pondělí platí jiné pravidlo. Za dobytá patra jsou krystaly, každá odměna jednou za týden. Přihlášení hráči s přezdívkou se porovnají v **žebříčku**.
+- **Pochlubit se** (tlačítko u rekordu po útoku a ve výzvě týdne) pošle výsledek s odkazem na hru. Kdo otevře odkaz z výzvy, uvidí výsledek, který má překonat. Pozvat do hry bez výsledku jde z Nastavení.
 - **Denní zásoby:** každý den, kdy hru otevřete, dostanete krystaly. Sedmý den nejvíc. Vynechaný den nevadí.
 - V **Dílně** jde kupovat po jedné úrovni, po deseti nebo kolik stačí kredity (tlačítko „kupovat“ vedle částí dílny).
-- Verzi hry, novinky a jazyk najdete ve Volbách nahoře.
-- V **Dílně** jsou od začátku jen základní vylepšení, ostatní se odemykají natrvalo za krystaly. Nejvyšší úroveň vylepšení zvedne Pokročilá dílna na Základně.
+- Verzi hry, novinky a jazyk najdete v Nastavení.
+- V **Dílně** jsou od začátku jen základní vylepšení, ostatní se odemykají natrvalo za krystaly na Základně v části Vylepšení. Nejvyšší úroveň vylepšení zvedne Pokročilá dílna na Základně.
 - Když dáte hru na pozadí, zamknete telefon nebo ji zavřete, útok se **pozastaví** a po návratu počká na klepnutí.
 - Když hru zavřete, flotila dál sbírá kredity a krystaly, nejvýš za 8 hodin (výzkum Dlouhé hlídky to prodlouží až na 16).
-- Ve **Volbách** si vyberete vzhled (bílý vektor, zelený monitor, jantarový monitor, osmibitové barvy) a zapnete nebo vypnete zvuk, vibrace, efekt starého monitoru a volbu Nechat displej zapnutý (displej pak během útoku sám nezhasne).
+- V **Nastavení** si vyberete vzhled (bílý vektor, zelený monitor, jantarový monitor, osmibitové barvy) a zapnete nebo vypnete zvuk, vibrace, efekt starého monitoru a volbu Nechat displej zapnutý (displej pak během útoku sám nezhasne).
 
 ## Instalace na telefon
 
 Otevřete adresu hry v telefonu (po zveřejnění na GitHub Pages: `https://tron2005.github.io/dobyj-vez/`).
 
-**Android (Chrome):** ve hře v záložce **Volby** klepněte na **Přidat**, nebo v nabídce Chromu ⋮ zvolte **Přidat na plochu** / **Nainstalovat aplikaci**.
+**Android (Chrome):** ve hře v **Nastavení** klepněte na **Přidat**, nebo v nabídce Chromu ⋮ zvolte **Přidat na plochu** / **Nainstalovat aplikaci**.
 
 **iPhone (Safari):** otevřete nabídku **Sdílet** (čtvereček se šipkou, v novějším Safari pod tlačítkem •••), zvolte **Přidat na plochu** a potvrďte **Přidat**.
 
 Když se hra otevře uvnitř jiné aplikace, třeba Messengeru, zvolte nejdřív v její nabídce **Otevřít v prohlížeči**. Uvnitř aplikace se nejde přihlásit přes Google ani přidat hru na plochu.
 
-Bez přihlášení se postup ukládá jen v tom zařízení a prohlížeči, kde hrajete. Na iPhonu má hra přidaná na plochu vlastní úložiště, oddělené od Safari. S účtem Google (Volby → Účet) se postup přenáší mezi zařízeními. Na iPhonu je přihlášení zatím nevyzkoušené.
+Bez přihlášení se postup ukládá jen v tom zařízení a prohlížeči, kde hrajete. Na iPhonu má hra přidaná na plochu vlastní úložiště, oddělené od Safari. S účtem Google (Nastavení → Účet) se postup přenáší mezi zařízeními. Na iPhonu je přihlášení zatím nevyzkoušené.
 
 ## Soubory
 
@@ -73,7 +74,7 @@ Bez přihlášení se postup ukládá jen v tom zařízení a prohlížeči, kde
 
 - **Server:** projekt `dobyj-vez` v Supabase (Frankfurt, zdarma), adresa `https://lbjvnwjknpgwywdhwfjx.supabase.co`. Ve hře je jen veřejný klíč (`SBK`), který sám nic neodemkne.
 - **Tabulky:** `saves` (jeden řádek na hráče: postup, rekord, krystaly, verze, čas) a `save_backups` (nejvýš 5 starších verzí). Každý hráč smí číst a měnit jen svůj řádek, nepřihlášený nic. Zálohy zapisuje jen databáze sama: nejvýš jednou za 6 hodin, vždy když by se snížil rekord a vždy když hráč při rozporu přepíše postup v účtu.
-- **Zálohy ve hře:** Volby → Účet → Zálohy postupu (okno `#baks`). Ukáže zálohu v zařízení (`localStorage` klíč `dobyj-vez-bak`, vzniká při převzetí postupu z účtu a při vrácení zálohy) a zálohy v účtu (`save_backups`, hra je jen čte). Vrácenou zálohu hra u přihlášeného zapíše do účtu jako přepsání, takže databáze uloží nahrazený postup. Nastavení (vzhled, zvuk, vibrace, ovládání, jazyk), denní zásoby a přečtené novinky zůstávají ze současného postupu.
+- **Zálohy ve hře:** Nastavení → Účet → Zálohy postupu (okno `#baks`). Ukáže zálohu v zařízení (`localStorage` klíč `dobyj-vez-bak`, vzniká při převzetí postupu z účtu a při vrácení zálohy) a zálohy v účtu (`save_backups`, hra je jen čte). Vrácenou zálohu hra u přihlášeného zapíše do účtu jako přepsání, takže databáze uloží nahrazený postup. Nastavení (vzhled, zvuk, vibrace, ovládání, jazyk), denní zásoby a přečtené novinky zůstávají ze současného postupu.
 - **Žebříček výzvy:** tabulky `players` (přezdívka) a `challenge_results` (nejlepší výsledek hráče v každém týdnu). Přímo se k nim přes API nikdo nedostane, hra volá čtyři funkce: `challenge_board(p_week)` vrátí prvních deset a volajícího, `challenge_submit(p_week, p_score, p_version)` zapíše lepší výsledek (jen běžící týden, první den i minulý), `set_nick(p_nick)` nastaví přezdívku a `leave_board()` smaže přezdívku i výsledky. Ven jde jen přezdívka a výsledek, nikdy e-mail ani id.
 - **Víc otevřených oken:** okna jednoho prohlížeče sdílejí `localStorage`, ale každé drží postup i přihlášení v paměti. Ukládat proto smí jen to, které právě hraje (`wOk`). Značku má v klíči `dobyj-vez-okno` a drží k ní zámek (Web Locks, `wTake`). Schované okno nic nezapisuje. Po návratu se ověří zámek (`wBack`): když ho okno pořád má, pokračuje, jinak počká, až se úložiště přestane měnit, a načte se znovu (`wGo`). Čekání je nutné, protože karta, kterou telefon úplně zastavil, vidí po probuzení chvíli stará data. Hraje-li se zároveň v jiném okně, ukáže se okno `#jinde` (`wStop`).
 - **Smazání účtu:** funkce `delete_my_account()` smaže účet volajícího i s postupem, zálohami, přezdívkou a výsledky.
@@ -81,10 +82,18 @@ Bez přihlášení se postup ukládá jen v tom zařízení a prohlížeči, kde
 - **V kódu:** blok „účet Google a ukládání postupu“ v `index.html`. Každé uložení má značku a seznam předchozích značek. Podle nich zařízení pozná, jestli postup v účtu navazuje na jeho vlastní (pak ho převezme), nebo jestli se hrálo zvlášť (pak se hráče zeptá). Uložení, které může být ještě na cestě (`AC.tr`), si pamatuje, dokud účet nepostoupí, aby se po novém načtení stránky neptala na vlastní postup. Při návratu (znovu zobrazená hra, nebo první klepnutí po 20 s klidu v otevřeném okně) porovnává postup z okamžiku návratu, ne z chvíle, kdy účet odpoví a útok už zase běží.
 - **Dvě zařízení najednou:** uložení nese i čas posledního dotyku hráče (`ia`, v čase serveru). Když se dvě otevřené hry rozejdou, platí ta, na kterou hráč sáhl později. Na opuštěném zařízení se hra pozastaví (okno `#jinde`, tlačítko Hrát tady načte postup z účtu). Zeptá se, jen když by se zahodilo víc než 150 s běžící hry nebo něco, co tam hráč sám udělal, když druhé zařízení hraje verzi starší než 3.1, nebo když se zařízení o postup přetahují. Otevření hry je dotyk, návrat k ní až po pěti sekundách, načtení po aktualizaci ne.
 - **Prázdný postup** (nezavřený návod, nebo nejvýš 1. patro bez nákupů) se nikdy neptá: prázdné zařízení převezme postup z účtu a prázdný postup v účtu přepíše zařízení s odehraným postupem.
-- **Hlášení chyb:** Volby → Nahlásit chybu nebo nápad (okno `#rep`). Zpráva se jen zobrazí a hráč ji sám pošle (`navigator.share`) nebo zkopíruje. Poslední tři chyby hry drží `localStorage` klíč `dobyj-vez-err`.
+- **Hlášení chyb:** Nastavení → Nahlásit chybu nebo nápad (okno `#rep`). Zpráva se jen zobrazí a hráč ji sám pošle (`navigator.share`) nebo zkopíruje. Poslední tři chyby hry drží `localStorage` klíč `dobyj-vez-err`.
 - **Pauza při odchodu:** `setPause(p, a)`, kde `a` = 1 je pauza, kterou si hra dala sama při odchodu (`visibilitychange`) nebo po otevření (`autoP`). Když se po návratu ukáže jiné okno, útok se rozběhne jeho zavřením (`unP`). Když se stránka načte sama (aktualizace, převzetí postupu), stav pauzy přenese `sessionStorage` klíč `dv-re` (`reGo`).
 - **Skryté prvky:** pravidlo `[hidden]{display:none!important}` drží skryté i prvky, kterým styl nastavuje `display` (třeba tlačítka `.pri` a `.sec`).
 - **Pozor:** bezplatný projekt Supabase se uspí, když ho týden nikdo nepoužije. V přehledu Supabase ho jde probudit.
+
+## Obrazovky
+
+- `tab` říká, kde hráč je: `home` hlavní nabídka, `run` boj nebo jeho výsledek, `base`, `lab`, `ovw` a `opt` stránky z nabídky. Části stránek jsou v `CATS`. Po otevření hry je hráč v nabídce, jen úplně nový jde rovnou do prvního útoku.
+- `view()` nastaví podle `tab` třídu na `body` (`v-home`, `v-run`, `v-end`, `v-page`) a styl podle ní ukáže jen to, co na obrazovku patří. Útok běží jen v boji, jinde stojí.
+- Řádky nabídky skládá `menuUI()`: název, co na hráče v té části čeká a případně značka „nové“. Zvýrazněný řádek znamená, že tam má hráč co udělat.
+- `hist()` drží u každé obrazovky kromě nabídky jeden záznam v historii prohlížeče. Díky tomu tlačítko nebo gesto Zpět zavře okno nebo vrátí hráče do nabídky a hru nezavře.
+- Krátké zprávy vypisuje `say()`: v boji nad věží, jinde nahoře na displeji.
 
 ## Vyvážení hry
 
@@ -97,7 +106,7 @@ Bez přihlášení se postup ukládá jen v tom zařízení a prohlížeči, kde
 - `RS` a `XP`: výzkumy v laboratoři (cena, délka, nejvyšší úroveň) a prototypy. Účinky jsou zvlášť, hlavně v `dmgMul`, `hpMul`, `rateMul`, `hitTower`, `hitGuard`, `beamStep`, `mineStep` a `timeLoop`. Při změně procent je potřeba upravit obojí.
 - `tireAt`: po kolika sekundách na jednom patře se posádky unaví. Díky tomu každý útok skončí.
 - `spawn`: jaké lodě přilétají. Drony a fregaty (`XT`) létají navíc, poměr určuje `UT[…].w`. Kdyby braly místo stíhačkám, první koupené lodě by začátečníkovi útok oslabily. Ve výzvě týdne zůstává původní poměr, protože její pravidla jsou vyladěná na něj.
-- `ODN` a `RU0`: co se novému hráči otevře po kterém útoku a které dva nákupy má v Dílně od začátku. `P.od` je, kolik toho má odkryté (0 v prvním útoku, 3 = všechno), `P.nw` části, které ještě neotevřel (svítí u nich tečka). Kdo hrál už před verzí 3.3, má hned všechno. Nová část hry pro pokročilé patří do `ODN` taky.
+- `ODN` a `RU0`: co se novému hráči otevře po kterém útoku a které dva nákupy má v Dílně od začátku. `P.od` je, kolik toho má odkryté (0 v prvním útoku, 3 = všechno), `P.nw` části, které ještě neotevřel (v nabídce mají značku „nové“). Kdo hrál už před verzí 3.3, má hned všechno. Nová část hry pro pokročilé patří do `ODN` taky.
 
 Podle simulace z prosince 2026 se sektor 2 otevře zhruba po 3 až 13 útocích. Sektor 10 otevře hráč, který používá laboratoř, zhruba po 20 až 40 útocích, bez laboratoře po 60 až 75.
 
@@ -132,5 +141,5 @@ Pak otevřete `http://localhost:8000/`. Offline režim funguje jen přes `http:/
 ## Nová verze
 
 1. Do `CHANGELOG.md` i `CHANGELOG.en.md` připište nahoru sekci s novinkami a do slovníků `TXT` (`cs` i `en`) položku `news`.
-2. Zvyšte číslo verze v `sw.js` (`CACHE`) a v `index.html` (`VER`, ukazuje se ve Volbách).
+2. Zvyšte číslo verze v `sw.js` (`CACHE`) a v `index.html` (`VER`, ukazuje se v Nastavení).
 3. Nahrajte změny na GitHub. Hráči dostanou novou verzi při druhém spuštění hry po nahrání.

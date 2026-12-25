@@ -2,6 +2,16 @@
 
 Czech version with older releases: [CHANGELOG.md](CHANGELOG.md).
 
+## 4.0.0 — 25 Dec 2026
+
+- **A new main menu.** The game opens in a clear menu, and everything starts there: the attack, the weekly challenge, the Base, the Lab, the Overview, signing in and Settings. Each row says what’s inside or what’s waiting for you, and anything that has just opened is marked “new”.
+- **A clean battle screen.** During an attack you only see what belongs to it: the floor, the tower’s health, morale, superweapons and the Workshop. To get back to the menu, pause the game. Your attack waits, and one tap takes you back into it.
+- **The weekly challenge is easy to find.** It comes first in the menu and opens after your first attack instead of the third.
+- **Sector:** pick it in the menu with the arrows next to the tower.
+- **The Back button or gesture** on your phone returns to the menu. It used to close the game.
+- **New names.** Options are now called Settings. Progress, trophies and statistics are together in the Overview. You unlock more Workshop upgrades at the Base, under Upgrades.
+- Battles, prices and rewards haven’t changed.
+
 ## 3.4.0 — 25 Dec 2026
 
 - **Share.** There’s a new button next to your record, after an attack and in the weekly challenge. It sends a friend your result with a link to the game through WhatsApp, Messenger or anything else your phone can share with. Where sharing isn’t available, the game shows the message so you can copy it.

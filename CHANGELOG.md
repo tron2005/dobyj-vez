@@ -2,6 +2,16 @@
 
 Anglicky: [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## 4.0.0 — 25. 12. 2026
+
+- **Nová hlavní nabídka.** Hra se otevře v přehledné nabídce a odtud jde všechno: útok, Výzva týdne, Základna, Laboratoř, Přehled, přihlášení do účtu a Nastavení. U každé položky je napsané, co v ní najdeš nebo co tam na tebe čeká, a co se právě otevřelo, má značku „nové“.
+- **Čistá obrazovka v boji.** Při útoku vidíš jen to, co k němu patří: patro, život věže, morálku, superzbraně a Dílnu. Zpátky do nabídky se dostaneš přes pauzu. Rozehraný útok na tebe počká a jedním klepnutím v něm pokračuješ.
+- **Výzvu týdne najdeš hned.** V nabídce je první a otevře se už po prvním útoku, dřív až po třetím.
+- **Sektor** si vybereš v nabídce šipkami u věže.
+- **Tlačítko nebo gesto Zpět** v telefonu vrací do nabídky. Dřív hru rovnou zavřelo.
+- **Nové názvy.** Volby se jmenují Nastavení. Postup, trofeje a statistiky jsou pohromadě v Přehledu. Další vylepšení do Dílny odemykáš na Základně v části Vylepšení.
+- Boj, ceny ani odměny se nezměnily.
+
 ## 3.4.0 — 25. 12. 2026
 
 - **Pochlubit se.** Vedle věty o rekordu je po útoku i ve výzvě týdne nové tlačítko. Pošle kamarádovi tvůj výsledek s odkazem na hru přes WhatsApp, Messenger nebo cokoliv, čím telefon umí sdílet. Kde sdílení není, hra zprávu ukáže a jde zkopírovat.

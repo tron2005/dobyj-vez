@@ -93,6 +93,16 @@ Nový hráč viděl na první obrazovce 18 tlačítek, z toho 5 zamčených. Te�
 - Výsledek v odkazu nikdo neověřuje. Je to cíl pro kamaráda, do žebříčku se nepočítá.
 - Prohlížeč uvnitř jiné aplikace (Messenger, Instagram) hra pozná podle jeho podpisu a místo přihlášení poradí, jak ji otevřít jinde.
 
+## 4.0 – Hlavní nabídka (hotovo ve verzi 4.0.0)
+
+Podnět z iPhonu: výzva týdne nešla najít a na hlavní obrazovce bylo všechno najednou.
+
+- Hra se otevře v hlavní nabídce, ne uprostřed boje. Nahoře je Výzva týdne, pod ní Základna, Laboratoř, Přehled, účet a Nastavení, dole velké tlačítko do útoku a výběr sektoru.
+- V boji zůstalo patro, život věže, morálka, superzbraně a Dílna. Všechno ostatní je v nabídce, kam se jde přes pauzu nebo tlačítkem Zpět.
+- Výzva týdne se otevírá už po prvním útoku. Po třetím útoku se otevře Přehled (postup, trofeje, statistiky).
+- Vylepšení do Dílny se odemykají na Základně, v boji se jen nakupuje.
+- Boj samotný se nezměnil.
+
 ## Účet a přenos postupu podle hráče (hotovo ve verzi 2.6.0)
 
 Hotovo 24. 12. 2026: přihlášení přes Google, ukládání do Supabase, volba při rozporu, zálohy, odhlášení a smazání účtu, zásady ochrany údajů. Vrácení zálohy přímo ve hře je hotové ve verzi 2.7.0 (Volby, část Účet, Zálohy postupu). Zbývá: vyzkoušet přihlášení na iPhonu (aplikace na ploše).
