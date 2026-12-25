@@ -2,6 +2,11 @@
 
 Czech version with older releases: [CHANGELOG.md](CHANGELOG.md).
 
+## 3.2.2 — 25 Dec 2026
+
+- **The weekly challenge and the leaderboard are easy to find now.** The button on the left of the battlefield stands out more and names the leaderboard too. The same way in is also in the pause window, after every attack and at the top of Options.
+- **Having the game open twice no longer harms your progress.** If the game is open in two windows on one device, for example from the home screen icon and in the browser at the same time, only one of them plays and saves. The other one waits and loads the latest progress by itself when you come back to it. Before, the older window could overwrite newer progress or sign you out.
+
 ## 3.2.1 — 24 Dec 2026
 
 - **The attack waits for you.** When you put the game in the background, lock your phone or close the game, the attack pauses. Once you’re back, it carries on when you tap Resume. Before, it started again as soon as the game was back on screen. If another window comes first, such as the one with crystals earned while the game wasn’t open, the attack starts right after you close it.

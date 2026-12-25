@@ -2,6 +2,11 @@
 
 Anglicky: [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## 3.2.2 — 25. 12. 2026
+
+- **Výzvu týdne a žebříček teď snadno najdeš.** Tlačítko vlevo na bojišti je výraznější a má v názvu i žebříček. Stejný vstup je i v okně pauzy, po skončení každého útoku a nahoře ve Volbách.
+- **Hra otevřená dvakrát už nepokazí postup.** Když máš hru na jednom zařízení otevřenou ve dvou oknech, třeba z ikony na ploše a zároveň v prohlížeči, hraje se a ukládá jen v jednom z nich. Druhé počká a po návratu si samo načte nejnovější postup. Dřív mohlo starší okno přepsat novější postup nebo tě odhlásit z účtu.
+
 ## 3.2.1 — 24. 12. 2026
 
 - **Útok na tebe počká.** Když dáš hru na pozadí, zamkneš telefon nebo ji úplně zavřeš, útok se pozastaví. Po návratu pokračuje, až klepneš na Pokračovat. Dřív se rozběhl hned, jak se hra znovu ukázala. Když po návratu přijde jiné okno, třeba s krystaly za dobu, kdy hra nebyla otevřená, hraje se hned po jeho zavření.
