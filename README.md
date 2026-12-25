@@ -28,9 +28,9 @@ Všechny texty jsou ve slovnících `TXT` na začátku `index.html` (blok nad k�
 - Po dobytí 25. patra se otevře další **sektor**: věž v něm sílí rychleji, ale dává víc kreditů a krystalů. Sektorů je deset a každý má jinak tvarovanou věž. Vybírají se v hlavní nabídce šipkami u věže.
 - Na začátku útoku **kamera sjede podél věže** z výšky dolů, v novém sektoru je průlet delší. Přeskočíte ho klepnutím, vypnout jde v Nastavení.
 - **Přehled** ukazuje, kam až to jde: sektory, milníky, trofeje, nejvyšší úrovně výbavy a co věž umí od kterého patra. Věž sama poslední patro nemá.
-- **Základna** se v nabídce zvýrazní, když máte krystaly na něco nového.
+- **Základna** se v nabídce zvýrazní, když máte krystaly na něco nového. Od deseti nákupů výš tam jde **nakoupit naráz**: hra ukáže seznam a cenu a po potvrzení koupí všechno od nejlevnějšího.
 - **Laboratoř** se otevře s druhým sektorem. Výzkumy platíte krystaly a běží ve skutečném čase, i když je hra zavřená. Na začátku běží jeden naráz a tři můžou čekat ve frontě, další dvě pracoviště se dají koupit.
-- **Prototypy** (Laboratoř → Prototypy) jsou vzácné kusy výbavy, které změní boj. Sestavíte je z **jader** ze zničených strážních lodí. Zapnuté můžou být dva, od šestého sektoru tři.
+- **Prototypy** (Laboratoř → Prototypy) jsou vzácné kusy výbavy, které změní boj. Sestavíte je z **jader**. Ta dávají zničené strážní lodě a jdou za ně vyměnit i krystaly, každá další výměna ten den zdraží. Zapnuté můžou být dva, od šestého sektoru tři.
 - Výzkum **Autopilot** naučí Dílnu nakupovat sama a nakonec začne i další útok.
 - **Milníky** (10., 25., 50. patro a dál) dají jednou hodně krystalů.
 - **Trofeje:** v každém sektoru šest, za strážní lodě a milníky. Každá dává trvalý bonus. Sbírka i milníky jsou v Přehledu v části Trofeje.
@@ -40,9 +40,9 @@ Všechny texty jsou ve slovnících `TXT` na začátku `index.html` (blok nad k�
 - **Denní zásoby:** každý den, kdy hru otevřete, dostanete krystaly. Sedmý den nejvíc. Vynechaný den nevadí.
 - V **Dílně** jde kupovat po jedné úrovni, po deseti nebo kolik stačí kredity (tlačítko „kupovat“ vedle částí dílny).
 - Verzi hry, novinky a jazyk najdete v Nastavení.
-- V **Dílně** jsou od začátku jen základní vylepšení, ostatní se odemykají natrvalo za krystaly na Základně v části Vylepšení. Nejvyšší úroveň vylepšení zvedne Pokročilá dílna na Základně.
+- V **Dílně** jsou od začátku jen základní vylepšení, ostatní se odemykají natrvalo za krystaly na Základně v části Vylepšení. Každé vylepšení má strop. Nad ním jde kupovat dál, ale mnohem dráž. Strop zvedne Pokročilá dílna, na Základně nebo přímo v boji.
 - Když dáte hru na pozadí, zamknete telefon nebo ji zavřete, útok se **pozastaví** a po návratu počká na klepnutí.
-- Když hru zavřete, flotila dál sbírá kredity a krystaly, nejvýš za 8 hodin (výzkum Dlouhé hlídky to prodlouží až na 16).
+- Když hru zavřete, flotila dál sbírá kredity a krystaly, jen pomaleji než při hraní a nejvýš za 8 hodin (výzkum Dlouhé hlídky to prodlouží až na 16).
 - V **Nastavení** si vyberete vzhled (bílý vektor, zelený monitor, jantarový monitor, osmibitové barvy) a zapnete nebo vypnete zvuk, vibrace, efekt starého monitoru a volbu Nechat displej zapnutý (displej pak během útoku sám nezhasne).
 
 ## Instalace na telefon
@@ -101,6 +101,9 @@ Bez přihlášení se postup ukládá jen v tom zařízení a prohlížeči, kde
 Čísla, která určují obtížnost, jsou v `index.html` pohromadě u `TRAITS` a `SECH`:
 
 - `SECH` a `SECK`: kolikrát víc života má věž na 25. patře sektoru proti sektoru 1 a kolikrát víc dává krystalů. Rozdíl nabíhá plynule od 1. do 25. patra (`secUp`).
+- `crB` a `OFFK`: `crB` je „hodina těžby“ podle nejlepšího rekordu. Počítají se z ní denní zásoby, odměny výzvy, výměna za jádra a cena dokončení výzkumu. Se zavřenou hrou přibývá jen její část `OFFK`.
+- `OVC`: kolikrát zdraží každá úroveň v Dílně nad stropem. Strop počítá `rMax`, cenu i s přirážkou `rCost`. Ve výzvě týdne je strop napevno (`rLim`).
+- `SHM`: od kolika možných nákupů se nabízí Nakoupit naráz. Seznam počítá `shopPlan` na kopii úrovní, takže sám nic nekoupí.
 - `HPL` a `DML`: jak věži roste život a síla střel s každým patrem.
 - `TRAITS`: na kterém patře se věž naučí novou schopnost. Do 32. patra to jsou schopnosti důležité pro postup sektory, další (37., 43., 54., 66., 84., 97.) jsou pro lov milníků v nižších sektorech.
 - `beamStep` a `mineStep`: otočný paprsek a miny. Síla dvou strážních lodí je ve `spawnGuard`.
@@ -109,13 +112,13 @@ Bez přihlášení se postup ukládá jen v tom zařízení a prohlížeči, kde
 - `spawn`: jaké lodě přilétají. Drony a fregaty (`XT`) létají navíc, poměr určuje `UT[…].w`. Kdyby braly místo stíhačkám, první koupené lodě by začátečníkovi útok oslabily. Ve výzvě týdne zůstává původní poměr, protože její pravidla jsou vyladěná na něj.
 - `ODN` a `RU0`: co se novému hráči otevře po kterém útoku a které dva nákupy má v Dílně od začátku. `P.od` je, kolik toho má odkryté (0 v prvním útoku, 3 = všechno), `P.nw` části, které ještě neotevřel (v nabídce mají značku „nové“). Kdo hrál už před verzí 3.3, má hned všechno. Nová část hry pro pokročilé patří do `ODN` taky.
 
-Podle simulace z prosince 2026 se sektor 2 otevře zhruba po 3 až 13 útocích. Sektor 10 otevře hráč, který používá laboratoř, zhruba po 20 až 40 útocích, bez laboratoře po 60 až 75.
+Podle simulace z prosince 2026 se sektor 2 otevře zhruba po 3 až 13 útocích. Sektor 10 otevře hráč, který používá laboratoř a všechno utrácí, zhruba po 15 až 40 útocích, bez laboratoře po 50 až 75.
 
 ## Laboratoř a prototypy
 
 - `P.lv['l_…']` je zaplacená úroveň výzkumu, `P.lb` pracoviště a běžící i čekající výzkumy s časem začátku a konce. Úroveň se zaplatí hned, ale platí až po čase konce.
 - Jestli je výzkum hotový, pozná hra jen podle hodin (`labCalc`). Díky tomu běží i se zavřenou hrou, server k tomu není potřeba a dvě zařízení se stejným účtem se nerozejdou.
-- `P.co` jsou jádra, `P.lv['x_…']` úrovně prototypů a `P.px` seznam zapnutých.
+- `P.co` jsou jádra, `P.lv['x_…']` úrovně prototypů a `P.px` seznam zapnutých. `P.xc` je den poslední výměny krystalů za jádra a kolikátá ten den byla, cena je v `xcCost`.
 
 ## Výzva týdne
 

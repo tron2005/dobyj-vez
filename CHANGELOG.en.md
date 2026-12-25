@@ -2,6 +2,16 @@
 
 Czech version with older releases: [CHANGELOG.md](CHANGELOG.md).
 
+## 4.1.0 — 25 Dec 2026
+
+- **There’s always something to buy in the Workshop.** When an upgrade reaches its cap, you can keep buying, and every level above it costs a lot more. Before, all you could do was wait for the attack to end, and your credits were lost even if you had millions.
+- **Raise the cap right in battle.** As soon as something in the Workshop is at its cap, Advanced workshop appears at the top. It costs crystals and stays yours for good. The game also suggests it after an attack.
+- **Buy all at once.** With crystals for ten or more upgrades, you can buy them together at the Base or after an attack, always starting with the cheapest. You see the list and the price first. The main menu shows how many upgrades you can afford.
+- **Trade crystals for cores** in the Lab, under Prototypes. Each trade on the same day costs more, and the price drops again the next day. When you have cores for your first prototype, the game tells you after an attack.
+- **Crystals come in more slowly.** While the game is closed, the fleet mines a quarter of what it used to, so a night brings about as much as one or two attacks. From sector 4 up, the crystal multiplier per floor is lower too (27× instead of 60× in sector 10). You keep everything you have.
+- Finishing research right away costs fewer crystals than before.
+- The battle in the weekly challenge hasn’t changed.
+
 ## 4.0.1 — 25 Dec 2026
 
 - **Sign in with the right account.** Google now always asks which account to use. The browser could pick one on its own before, even if you played with a different one on another device, and the game started from scratch without explaining why.

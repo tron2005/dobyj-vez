@@ -104,6 +104,18 @@ Podnět z iPhonu: výzva týdne nešla najít a na hlavní obrazovce bylo všech
 - Boj samotný se nezměnil.
 - 4.0.1: na iPhonu se přihlásil jiný účet Google než na Androidu, hra začala od nuly a výzvu schovala. Teď se Google vždy zeptá na účet, hra prázdný účet pozná a řekne to a účet je v Nastavení nahoře.
 
+## 4.1 – Za co utrácet (hotovo ve verzi 4.1.0)
+
+Podnět od hráčů: krystalů i kreditů bylo po chvíli moc a nebylo za co je utratit.
+
+- **Kredity v Dílně:** když bylo všechno na stropu, zbývalo jen čekat na konec útoku. V simulaci propadlo 87 až 99 % kreditů. Teď jde kupovat i nad strop, každá další úroveň stojí dvojnásobek navíc. Propadne 2 až 9 % a útok dojde o něco dál.
+- **Pokročilá dílna v boji:** jakmile je něco na stropu, jde ho za krystaly zvednout rovnou v Dílně.
+- **Nakoupit naráz:** od deseti možných nákupů výš. Hra kupuje pořád dokola to nejlevnější, předem ukáže seznam a cenu.
+- **Krystaly za jádra:** prototypy jsou drahé a jader přibývalo málo. Výměna je v Laboratoři, každá další ten den zdraží o čtvrtinu.
+- **Pomalejší těžba:** se zavřenou hrou čtvrtina toho co dřív, od 4. sektoru výš menší násobek krystalů za patro. Hráč s pěti útoky denně, který všechno utrácí, má pořád co kupovat a desátý sektor otevře čtvrtý den.
+- Čtvrté platidlo nevzniklo. Kredity teď skoro nepropadají a pro přebytečné krystaly jsou jádra, která už ve hře byla.
+- Výzva týdne se nezměnila: strop v ní platí napevno, ať jsou výsledky srovnatelné.
+
 ## Účet a přenos postupu podle hráče (hotovo ve verzi 2.6.0)
 
 Hotovo 24. 12. 2026: přihlášení přes Google, ukládání do Supabase, volba při rozporu, zálohy, odhlášení a smazání účtu, zásady ochrany údajů. Vrácení zálohy přímo ve hře je hotové ve verzi 2.7.0 (Volby, část Účet, Zálohy postupu). Přihlášení na iPhonu funguje v Chromu (25. 12. 2026). Zbývá vyzkoušet ho ve hře přidané na plochu.

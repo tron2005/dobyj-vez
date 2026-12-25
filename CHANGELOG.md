@@ -2,6 +2,16 @@
 
 Anglicky: [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## 4.1.0 — 25. 12. 2026
+
+- **V Dílně je pořád co kupovat.** Když vylepšení narazí na strop, jde kupovat dál, jen každá další úroveň stojí mnohem víc. Dřív zbývalo jen čekat na konec útoku a kredity propadly, i když jich byly miliony.
+- **Strop zvedneš rovnou v boji.** Jakmile je v Dílně něco na stropu, objeví se nahoře Pokročilá dílna. Platí se krystaly a zůstane ti napořád. Hra ji doporučí i po útoku.
+- **Nakoupit naráz.** Když máš krystaly aspoň na deset nákupů, koupíš je na Základně nebo po útoku najednou, vždycky od nejlevnějšího. Nejdřív uvidíš seznam a cenu. Hlavní nabídka ukazuje, na kolik nákupů krystaly stačí.
+- **Výměna krystalů za jádra** je v Laboratoři v části Prototypy. Každá další výměna ten den zdraží, druhý den cena zase klesne. Když máš jádra na první prototyp, hra to po útoku řekne.
+- **Krystalů přibývá pomaleji.** Se zavřenou hrou natěží flotila čtvrtinu toho co dřív, takže noc vynese zhruba tolik co jeden až dva útoky. Od 4. sektoru výš je menší i násobek krystalů za patro (v 10. sektoru 27× místo 60×). Co už máš, ti zůstane.
+- Dokončit výzkum hned stojí méně krystalů než dřív.
+- Boj ve Výzvě týdne se nemění.
+
 ## 4.0.1 — 25. 12. 2026
 
 - **Přihlášení správným účtem.** Google se teď vždycky zeptá, který účet použít. Dřív ho prohlížeč mohl zvolit sám, i když na jiném zařízení hraješ s jiným, a hra pak začala od nuly bez vysvětlení.
