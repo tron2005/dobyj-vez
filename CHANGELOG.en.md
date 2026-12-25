@@ -2,6 +2,12 @@
 
 Czech version with older releases: [CHANGELOG.md](CHANGELOG.md).
 
+## 4.1.1 — 25 Dec 2026
+
+- **More complete bug and idea reports.** The message from Settings now also adds the time, the full screen size, how smoothly the battle runs, sound, vibration, speed and look, and how many credits, crystals and cores you have. You see all of it before you send it. Your e-mail and nickname are not in it.
+- The Close button in the report window stays visible, even on a small screen.
+- The privacy page describes what is new in the report.
+
 ## 4.1.0 — 25 Dec 2026
 
 - **There’s always something to buy in the Workshop.** When an upgrade reaches its cap, you can keep buying, and every level above it costs a lot more. Before, all you could do was wait for the attack to end, and your credits were lost even if you had millions.

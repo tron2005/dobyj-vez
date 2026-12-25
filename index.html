@@ -130,7 +130,7 @@ body:not(.v-run) :is(#pause,#speed,#flr,#gold-s,.hud),body:not(.v-page) #nav,bod
 .stk p{margin:8px 0 0;font-size:18px;line-height:1.15;overflow-wrap:anywhere}
 .note a{color:var(--acc)}
 .full{position:fixed;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
-#help .card,#end .card,#info .card,#nak .card,#daily .card,#baks .card,#vyz .card{padding-bottom:0}
+#help .card,#end .card,#info .card,#nak .card,#daily .card,#baks .card,#vyz .card,#rep .card{padding-bottom:0}
 #i-t p{margin:0 0 10px}
 .stk{position:sticky;bottom:-14px;background:var(--bg);padding:2px 3px 30px;margin:12px -3px 0}
 .stk::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:12px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
@@ -397,7 +397,7 @@ aside{background:var(--bg);height:42%;max-height:400px;display:flex;flex-directi
 @media(max-width:374px){.s4 button{flex:1 1 auto;padding:0 2px}}
 @media(max-width:374px),(max-width:760px) and (max-height:500px){.v-run #bar .seg button{flex:1 1 auto;padding:0 3px}}
 @media(min-width:560px) and (max-width:640px) and (max-height:500px){.v-run #bar .seg button{font-size:17px}}
-@media(max-height:480px){#help .stk{display:flex;flex-wrap:wrap;gap:0 8px}#help .stk p{flex-basis:100%}#help .stk button{flex:1;width:auto}}
+@media(max-height:480px){#rep .stk{position:static}#rep .stk::before{display:none}#help .stk{display:flex;flex-wrap:wrap;gap:0 8px}#help .stk p{flex-basis:100%}#help .stk button{flex:1;width:auto}}
 /* telefon na šířku: širší okno a jazyk vedle nadpisu, ať je celý návod vidět bez posouvání */
 @media(max-height:480px) and (min-width:520px){#help .card{max-width:640px;position:relative}#help h2{margin-bottom:16px}#help .lgr{position:absolute;top:10px;right:18px;margin:0}}
 @media(max-height:300px){#h-acct{display:none}}
@@ -578,7 +578,7 @@ body.v-page aside{position:absolute;inset:0;z-index:6;height:auto;max-height:non
         <p id="rp-n" role="status"></p>
         <p class="mut" data-t="rp.pic"></p>
         <p class="mut" id="rp-l"></p>
-        <button class="sec" id="rp-z" data-t="close"></button>
+        <div class="stk"><button class="sec" id="rp-z" data-t="close"></button></div>
       </div>
     </div>
     <div class="over full" id="baks" hidden>
@@ -855,8 +855,9 @@ unlock:'Odemknout','s.join':'Tyto lodě se pak přidají do flotily.','s.rkt':'D
 'rp.t':'Napiš, co se stalo nebo co by šlo udělat lépe. Zprávu pak pošli tomu, od koho hru máš, třeba přes WhatsApp.',
 'rp.ph':'Co se stalo? Co bylo těsně předtím?','rp.pic':'Hodně pomůže, když přiložíš i snímek obrazovky.','rp.add':'Ke zprávě se samo přidá:',
 'rp.send':'Poslat','rp.copy':'Kopírovat','rp.ok':'Zkopírováno. Teď to vlož do zprávy.','rp.done':'Hotovo, díky!','rp.bad':'Zkopírovat se to nepovedlo. Celá zpráva je v políčku, zkopíruj ji odtud.',
-'rp.sub':'Dobyj věž: chyba nebo nápad','rp.no':'(bez popisu)','rp.v':'Verze hry {0} ({1})','rp.app':'nainstalovaná','rp.web':'v prohlížeči',
-'rp.d':'Displej {0} × {1}','rp.p':'Sektor {0}, {1}. patro, rekord {2}. patro, dokončené útoky: {3}','rp.l':'Výzkumy v laboratoři: {0}','rp.na':'Hraje bez účtu','rp.e':'Chyba ve verzi {1} {2}: {0}',
+'rp.sub':'Dobyj věž: chyba nebo nápad','rp.no':'(bez popisu)','rp.v':'Verze hry {0} ({1}), napsáno {2}','rp.app':'nainstalovaná','rp.web':'v prohlížeči','rp.in':'uvnitř jiné aplikace',
+'rp.d':'Displej {0} × {1} z {2} × {3}, hustota {4}','rp.f':', v boji {0} snímků za vteřinu','rp.s':'Zvuk: {0}, rychlost {1}×, vzhled {2}','rp.vb':', vibrace: {0}','rp.rm':', systém omezuje animace',
+'rp.m':'Kredity {0}, krystaly {1}','rp.mj':', jádra {0}','rp.p':'Sektor {0}, {1}. patro, rekord {2}. patro, dokončené útoky: {3}','rp.l':'Výzkumy v laboratoři: {0}','rp.na':'Hraje bez účtu','rp.e':'Chyba ve verzi {1} {2}: {0}',
 'o.more':'DALŠÍ','o.how':'Jak se hraje','o.howd':'Krátký návod ke hře.','o.open':'Otevřít',
 'o.ins':'Hra na plochu','o.insd':'Otevírá se jako aplikace a funguje i bez internetu.','o.add':'Přidat','o.dev':'TESTOVACÍ REŽIM','o.exp':'Kód postupu',
 'o.expd':'Celý postup jako text: krystaly, vylepšení, trofeje i rozehraný útok. Pošli si ho do druhého zařízení.','o.copy':'Kopírovat',
@@ -887,7 +888,8 @@ resume:'Pokračovat',pause:'Pozastavit','n.h':'NOVINKY VE VERZI {0}','n.v':'VERZ
 'm.30':'Za strážní lodě zničené už dřív máš <b>{0} {1}</b>. Sestavíš z nich <b>prototypy</b> v Laboratoři.',
 'm.22':'Některá vylepšení v <b>Dílně</b> se teď odemykají natrvalo za krystaly.','m.22b':' Co jsi měl v posledním útoku, zůstává odemčené: {0}.',
 'm.mig':'Vítej ve vesmírné verzi. Za postup ze starší verze dostáváš <b>{0} {1}</b>.',
-news:[{v:'4.1.0',l:['V Dílně jde teď nakupovat i <b>nad strop</b>, jen o dost dráž. Kredity už na konci útoku neleží ladem. A strop zvedneš za krystaly rovnou v boji.',
+news:[{v:'4.1.1',l:['Když z Nastavení pošleš chybu nebo nápad, zpráva teď sama řekne víc o tvém zařízení a o hře. Opravy pak půjdou rychleji.']},
+{v:'4.1.0',l:['V Dílně jde teď nakupovat i <b>nad strop</b>, jen o dost dráž. Kredity už na konci útoku neleží ladem. A strop zvedneš za krystaly rovnou v boji.',
 '<b>Nakoupit naráz:</b> když máš krystaly aspoň na deset nákupů, stačí na Základně nebo po útoku pár klepnutí. Než zaplatíš, uvidíš seznam.',
 'Krystaly jde v Laboratoři vyměnit za <b>jádra</b> a sestavit z nich prototypy. Každá další výměna ten den zdraží.',
 'Krystalů přibývá pomaleji, hlavně se zavřenou hrou a od 4. sektoru výš. Co už máš, ti zůstane.']},
@@ -1210,8 +1212,9 @@ unlock:'Unlock','s.join':'These ships then join the fleet.','s.rkt':'Missile typ
 'rp.t':'Write what happened or what could be better. Then send the message to whoever gave you the game, for example on WhatsApp.',
 'rp.ph':'What happened? What came just before it?','rp.pic':'A screenshot helps a lot, too.','rp.add':'Added to the message for you:',
 'rp.send':'Send','rp.copy':'Copy','rp.ok':'Copied. Now paste it into a message.','rp.done':'Done, thank you!','rp.bad':'Copying didn’t work. The whole message is in the box, copy it from there.',
-'rp.sub':'Dobyj věž: bug or idea','rp.no':'(no description)','rp.v':'Game version {0} ({1})','rp.app':'installed','rp.web':'in the browser',
-'rp.d':'Screen {0} × {1}','rp.p':'Sector {0}, floor {1}, best floor {2}, finished attacks: {3}','rp.l':'Research in the lab: {0}','rp.na':'Playing without an account','rp.e':'Error in version {1} {2}: {0}',
+'rp.sub':'Dobyj věž: bug or idea','rp.no':'(no description)','rp.v':'Game version {0} ({1}), written {2}','rp.app':'installed','rp.web':'in the browser','rp.in':'inside another app',
+'rp.d':'Screen {0} × {1} of {2} × {3}, density {4}','rp.f':', {0} frames per second in battle','rp.s':'Sound: {0}, speed {1}×, look {2}','rp.vb':', vibration: {0}','rp.rm':', reduced motion on',
+'rp.m':'Credits {0}, crystals {1}','rp.mj':', cores {0}','rp.p':'Sector {0}, floor {1}, best floor {2}, finished attacks: {3}','rp.l':'Research in the lab: {0}','rp.na':'Playing without an account','rp.e':'Error in version {1} {2}: {0}',
 'o.more':'MORE','o.how':'How to play','o.howd':'A short guide to the game.','o.open':'Open',
 'o.ins':'Install the game','o.insd':'Opens like an app and works offline too.','o.add':'Add','o.dev':'TEST MODE','o.exp':'Progress code',
 'o.expd':'All your progress as text: crystals, upgrades, trophies and the current attack. Send it to your other device.','o.copy':'Copy',
@@ -1242,7 +1245,8 @@ resume:'Resume',pause:'Pause','n.h':'WHAT’S NEW IN {0}','n.v':'VERSION {0}',
 'm.30':'For the guard ships you’ve already destroyed you have <b>{0} {1}</b>. Build <b>prototypes</b> from them in the Lab.',
 'm.22':'Some <b>Workshop</b> upgrades now unlock for good with crystals.','m.22b':' What you had in your last attack stays unlocked: {0}.',
 'm.mig':'Welcome to the space version. For your progress in the older version you get <b>{0} {1}</b>.',
-news:[{v:'4.1.0',l:['The Workshop now sells upgrades <b>above the cap</b>, they just cost a lot more. Your credits no longer sit idle at the end of an attack. And you can raise the cap for crystals right in battle.',
+news:[{v:'4.1.1',l:['When you send a bug or an idea from Settings, the message now says more about your device and your game. That makes fixes faster.']},
+{v:'4.1.0',l:['The Workshop now sells upgrades <b>above the cap</b>, they just cost a lot more. Your credits no longer sit idle at the end of an attack. And you can raise the cap for crystals right in battle.',
 '<b>Buy all at once:</b> with crystals for ten or more upgrades, a few taps at the Base or after an attack buy them all. You see the list before you pay.',
 'Trade crystals for <b>cores</b> in the Lab and build prototypes from them. Each trade on the same day costs more.',
 'Crystals come in more slowly, mainly while the game is closed and from sector 4 up. You keep everything you have.']},
@@ -1320,7 +1324,7 @@ news:[{v:'4.1.0',l:['The Workshop now sells upgrades <b>above the cap</b>, they 
 const $=i=>document.getElementById(i);
 const cv=$('cv'),cx=cv.getContext('2d'),field=$('field');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const KP='dobyj-vez-p2',KR='dobyj-vez-r2',KOLD='dobyj-vez-p1',VER='4.1.0';
+const KP='dobyj-vez-p2',KR='dobyj-vez-r2',KOLD='dobyj-vez-p1',VER='4.1.1';
 // Poslední tři chyby hry zůstanou v zařízení, ať je hráč může poslat v hlášení i po novém načtení stránky.
 const KE='dobyj-vez-err',errs=()=>{try{const l=JSON.parse(localStorage.getItem(KE)||'[]');return Array.isArray(l)?l:[]}catch(e){return []}};
 const eLog=m=>{m=String(m||'').slice(0,200);if(!m||/^(Script error|ResizeObserver)/.test(m))return;try{localStorage.setItem(KE,JSON.stringify([{m,at:Date.now(),v:VER}].concat(errs().filter(x=>x.m!==m)).slice(0,3)))}catch(e){}};
@@ -3202,11 +3206,14 @@ async function repDev(){
     ||m(/Chrome\/(\d+)/,k=>'Chrome '+k[1])||(sf?'Safari '+sf:'');
   return [d,b].filter(Boolean).join(', ')||u.slice(0,90);
 }
-const repInf=()=>[t('rp.v',VER,t(standalone?'rp.app':'rp.web')),repDv,t('rp.d',innerWidth,innerHeight),
-  t('rp.p',(S0||S).s,(S0||S).f,bestOf(P),fmt(P.st.runs)),K?t('rp.w',wkR(S.w).n,S.f,cnt(wkLeft())):'',P.lb.j.length?t('rp.l',P.lb.j.length):'',!canAcc?'':aOn()?aStTxt():t('rp.na')]
+const repOn=x=>t(x===0?'offv':'on').toLowerCase();
+const repInf=()=>[t('rp.v',VER,t(standalone?'rp.app':'rp.web'),new Date().toLocaleString(nf.resolvedOptions().locale,{dateStyle:'medium',timeStyle:'short'})),
+  repDv+(inApp?', '+t('rp.in'):''),t('rp.d',innerWidth,innerHeight,screen.width,screen.height,dec(devicePixelRatio||1,2))+(fpA?t('rp.f',Math.round(1/fpA)):''),
+  t('rp.s',repOn(P.snd),speed,(SK[P.skin]||SK.vektor).n)+(navigator.vibrate?t('rp.vb',repOn(P.vib)):'')+(RM?t('rp.rm'):''),
+  t('rp.p',(S0||S).s,(S0||S).f,bestOf(P),fmt(P.st.runs)),t('rp.m',fmt(S.gold),fmt(P.cr))+(labOpen()?t('rp.mj',fmt(P.co||0)):''),K?t('rp.w',wkR(S.w).n,S.f,cnt(wkLeft())):'',P.lb.j.length?t('rp.l',P.lb.j.length):'',!canAcc?'':aOn()?aStTxt():t('rp.na')]
   .concat(errs().map(e=>t('rp.e',e.m,e.v,agoT(e.at)))).filter(Boolean);
 const repTxt=()=>{const v=$('rp-c').value.trim();return repAll?v:[t('rp.sub'),'',v||t('rp.no'),''].concat(repInf()).join('\n')};
-const repUI=()=>{$('rp-l').innerHTML='<b>'+t('rp.add')+'</b><br>'+repInf().map(escH).join('<br>')};
+const repUI=()=>{$('rp-l').innerHTML='<b>'+t('rp.add')+'</b><br>'+repInf().map(x=>escH(x).replace(/(\d\.) (?=\d)/g,'$1\u00a0')).join('<br>')};
 function repOpen(){
   if(repAll||repOk){repAll=repOk=0;$('rp-c').value=''}
   $('rp-n').textContent='';$('rp-c').placeholder=t('rp.ph');$('rp-l').hidden=false;
@@ -3769,14 +3776,15 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if
 $('w-go').addEventListener('click',()=>{awayOpen=false;$('away').hidden=true;snd('coin');maybeDaily()});
 addEventListener('pagehide',()=>{saveRun();saveP();aHide();if(wOk){wMark(0);wOk=0}});
 
+let fpA=0;  // průměrná doba jednoho snímku v boji za posledních pár vteřin, jen do hlášení
 function frame(ts){
-  const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;tNow=ts/1000;
+  const rd=(ts-(last||ts))/1000,dt=Math.min(.05,rd);last=ts;tNow=ts/1000;
   const win=winUp();recen();
   if(fly){if(win||paused||S.over||tab!=='run')flyEnd();else if((fly.t+=dt)>=fly.du)flyEnd(1)}
   const run=tab==='run'&&!fly&&!paused&&!win&&!S.over;
   if(autoT>0&&S.over&&!win&&!paused){autoT-=dt;if(autoT>0)goTxt();else nextRun()}
   wake(run||!!fly||autoT>0);
-  if(run){stq().time+=dt;unT+=dt;let t=dt*speed;while(t>1e-6&&!S.over){const s=Math.min(t,1/45);step(s);t-=s}}
+  if(run){if(rd>0&&rd<.5)fpA+=(rd-fpA)*(fpA?.004:1);stq().time+=dt;unT+=dt;let t=dt*speed;while(t>1e-6&&!S.over){const s=Math.min(t,1/45);step(s);t-=s}}
   if(!paused)fx(dt*speed);
   draw(tNow);
   hudT-=dt;if(hudT<=0){hudT=.15;if(K&&!S.over&&S.w!==wkNow())endRun('w');hud()}

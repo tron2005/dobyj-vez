@@ -2,6 +2,12 @@
 
 Anglicky: [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## 4.1.1 — 25. 12. 2026
+
+- **Úplnější hlášení chyby nebo nápadu.** Zpráva z Nastavení sama přidá i čas, velikost celého displeje, plynulost v boji, zvuk, vibrace, rychlost a vzhled a kolik máš kreditů, krystalů a jader. Všechno uvidíš dřív, než ji pošleš. E-mail ani přezdívka v ní nejsou.
+- Tlačítko Zavřít je v okně hlášení pořád vidět, i na malém displeji.
+- Zásady ochrany osobních údajů popisují, co je v hlášení nově.
+
 ## 4.1.0 — 25. 12. 2026
 
 - **V Dílně je pořád co kupovat.** Když vylepšení narazí na strop, jde kupovat dál, jen každá další úroveň stojí mnohem víc. Dřív zbývalo jen čekat na konec útoku a kredity propadly, i když jich byly miliony.
