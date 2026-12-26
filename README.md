@@ -96,7 +96,7 @@ Bez přihlášení se postup ukládá jen v tom zařízení a prohlížeči, kde
 - Řádky nabídky skládá `menuUI()`: název, co na hráče v té části čeká a případně značka „nové“. Zvýrazněný řádek znamená, že tam má hráč co udělat.
 - `hist()` drží u každé obrazovky kromě nabídky jeden záznam v historii prohlížeče. Díky tomu tlačítko nebo gesto Zpět zavře okno nebo vrátí hráče do nabídky a hru nezavře.
 - Krátké zprávy vypisuje `say()`: v boji nad věží, jinde nahoře na displeji.
-- Hlášky přímo v boji dělá `text()`. Místo si najde sama: nepřekryje jinou hlášku, řádky nahoře ani tlačítka superzbraní, která na telefonu leží přes hřiště (`freeY`). Co si má hráč přečíst i při zrychlené hře, dostane `r:1`. Druhý řádek patří do `d`, ne do další hlášky, a `k` označí druh, ze kterého má zůstat vidět jen ta poslední.
+- Hlášky přímo v boji dělá `text()`. Místo si najde sama: nepřekryje jinou hlášku, řádky nahoře ani tlačítka superzbraní, která na telefonu leží přes hřiště (`freeY`). Co si má hráč přečíst i při zrychlené hře, dostane `r:1`. Druhý řádek patří do `d`, ne do další hlášky, a `k` označí druh, ze kterého má zůstat vidět jen ta poslední. Nápisy menší než 19 (KRIT) se kreslí první, hlášky až přes ně na tmavém podkladu.
 
 ## Vyvážení hry
 

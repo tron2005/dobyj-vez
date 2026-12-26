@@ -2,6 +2,10 @@
 
 Czech version with older releases: [CHANGELOG.md](CHANGELOG.md).
 
+## 4.3.2 — 26 Dec 2026
+
+- **You can read battle messages even in the biggest fights.** They have a dark backing, so they don’t get lost among your ships, and the CRIT labels stay underneath.
+
 ## 4.3.1 — 26 Dec 2026
 
 - **Battle messages are easy to read.** They no longer overlap, and on a phone the superweapon buttons don’t cover them.

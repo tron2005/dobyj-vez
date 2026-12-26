@@ -929,7 +929,8 @@ resume:'Pokračovat',pause:'Pozastavit','n.h':'NOVINKY VE VERZI {0}','n.v':'VERZ
 'm.30':'Za strážní lodě zničené už dřív máš <b>{0} {1}</b>. Sestavíš z nich <b>prototypy</b> v Laboratoři.',
 'm.22':'Některá vylepšení v <b>Dílně</b> se teď odemykají natrvalo za krystaly.','m.22b':' Co jsi měl v posledním útoku, zůstává odemčené: {0}.',
 'm.mig':'Vítej ve vesmírné verzi. Za postup ze starší verze dostáváš <b>{0} {1}</b>.',
-news:[{v:'4.3.1',l:['Hlášky v boji se nepřekrývají a na telefonu je nezakrývají tlačítka superzbraní. Ty důležité, třeba o trofeji nebo novém sektoru, přečteš i při zrychlené hře.']},
+news:[{v:'4.3.2',l:['Hlášky v boji přečteš i v největší bitvě. Mají tmavý podklad, takže se neztrácejí mezi loděmi, a nápisy KRIT zůstávají pod nimi.']},
+{v:'4.3.1',l:['Hlášky v boji se nepřekrývají a na telefonu je nezakrývají tlačítka superzbraní. Ty důležité, třeba o trofeji nebo novém sektoru, přečteš i při zrychlené hře.']},
 {v:'4.3.0',l:['<b>Velká věž.</b> Otevře se, až v 10. sektoru dobudeš 25. patro. Má 250 pater v 10 částech a jako jediná jde dobýt celá. Na každou část stačí jeden vyhraný útok a zůstane ti napořád.',
 '<b>Odměna za každou část.</b> Síla a odolnost lodí, místo pro další prototypy a za celou věž vzhled Zlatý. Pak vyroste nová, ještě silnější.',
 'Co už máš dobyté a co tě čeká, ukáže hlavní nabídka a Přehled.',
@@ -1319,7 +1320,8 @@ resume:'Resume',pause:'Pause','n.h':'WHAT’S NEW IN {0}','n.v':'VERSION {0}',
 'm.30':'For the guard ships you’ve already destroyed you have <b>{0} {1}</b>. Build <b>prototypes</b> from them in the Lab.',
 'm.22':'Some <b>Workshop</b> upgrades now unlock for good with crystals.','m.22b':' What you had in your last attack stays unlocked: {0}.',
 'm.mig':'Welcome to the space version. For your progress in the older version you get <b>{0} {1}</b>.',
-news:[{v:'4.3.1',l:['Battle messages no longer overlap, and on a phone the superweapon buttons don’t cover them. Important ones, such as a trophy or a new sector, stay long enough to read even when the game is sped up.']},
+news:[{v:'4.3.2',l:['You can read battle messages even in the biggest fights. They have a dark backing, so they don’t get lost among your ships, and the CRIT labels stay underneath.']},
+{v:'4.3.1',l:['Battle messages no longer overlap, and on a phone the superweapon buttons don’t cover them. Important ones, such as a trophy or a new sector, stay long enough to read even when the game is sped up.']},
 {v:'4.3.0',l:['<b>The Great Tower.</b> It opens once you take floor 25 in sector 10. It has 250 floors in 10 parts and it is the only tower you can take whole. Each part takes one winning attack and stays yours.',
 '<b>A reward for every part.</b> Ship power and health, room for more prototypes and, for the whole tower, the Gold look. Then a new, tougher one goes up.',
 'The main menu and the Overview show what you have taken and what comes next.',
@@ -1407,7 +1409,7 @@ news:[{v:'4.3.1',l:['Battle messages no longer overlap, and on a phone the super
 const $=i=>document.getElementById(i);
 const cv=$('cv'),cx=cv.getContext('2d'),field=$('field');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const KP='dobyj-vez-p2',KR='dobyj-vez-r2',KOLD='dobyj-vez-p1',VER='4.3.1';
+const KP='dobyj-vez-p2',KR='dobyj-vez-r2',KOLD='dobyj-vez-p1',VER='4.3.2';
 // Poslední tři chyby hry zůstanou v zařízení, ať je hráč může poslat v hlášení i po novém načtení stránky.
 const KE='dobyj-vez-err',errs=()=>{try{const l=JSON.parse(localStorage.getItem(KE)||'[]');return Array.isArray(l)?l:[]}catch(e){return []}};
 const eLog=m=>{m=String(m||'').slice(0,200);if(!m||/^(Script error|ResizeObserver)/.test(m))return;try{localStorage.setItem(KE,JSON.stringify([{m,at:Date.now(),v:VER}].concat(errs().filter(x=>x.m!==m)).slice(0,3)))}catch(e){}};
@@ -2897,10 +2899,13 @@ function draw(now){
   }
   }
   g.globalAlpha=1;g.textAlign='center';g.lineJoin='round';
-  for(const t of texts){
-    g.globalAlpha=Math.min(1,t.l*1.5);g.lineWidth=4;g.strokeStyle=C.bg;g.fillStyle=t.c;
+  // Nejdřív drobné nápisy (KRIT) a přes ně hlášky na tmavém podkladu, ať jdou přečíst i mezi stovkou lodí. Znak písma je široký 0,4 jeho výšky.
+  for(const b of [0,1])for(const t of texts)if(b===+(t.s>=19)){
+    const a=Math.min(1,t.l*1.5),d=t.d;
+    if(b){const w=Math.max(t.t.length*t.s,d?d[0].length*d[1]:0)*.2+5;g.globalAlpha=a*.8;g.fillStyle=C.bg;g.fillRect(t.x-w,t.y-t.s*.72,w*2,t.s*.72+t.h+(d?d[1]:t.s)*.22)}
+    g.globalAlpha=a;g.lineWidth=4;g.strokeStyle=C.bg;g.fillStyle=t.c;
     g.font=t.s+'px VT323,monospace';g.strokeText(t.t,t.x,t.y);g.fillText(t.t,t.x,t.y);
-    if(t.d){g.font=t.d[1]+'px VT323,monospace';g.strokeText(t.d[0],t.x,t.y+t.h);g.fillText(t.d[0],t.x,t.y+t.h)}
+    if(d){g.font=d[1]+'px VT323,monospace';g.strokeText(d[0],t.x,t.y+t.h);g.fillText(d[0],t.x,t.y+t.h)}
   }
   }
   g.globalAlpha=1;

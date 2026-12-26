@@ -2,6 +2,10 @@
 
 Anglicky: [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## 4.3.2 — 26. 12. 2026
+
+- **Hlášky v boji jdou přečíst i v největší bitvě.** Mají tmavý podklad, takže se neztrácejí mezi loděmi, a nápisy KRIT zůstávají pod nimi.
+
 ## 4.3.1 — 26. 12. 2026
 
 - **Hlášky v boji jdou přečíst.** Nepřekrývají se a na telefonu je nezakrývají tlačítka superzbraní.
