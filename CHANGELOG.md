@@ -2,6 +2,12 @@
 
 Anglicky: [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## 4.3.1 — 26. 12. 2026
+
+- **Hlášky v boji jdou přečíst.** Nepřekrývají se a na telefonu je nezakrývají tlačítka superzbraní.
+- Důležité hlášky, třeba o trofeji, milníku nebo novém sektoru, zůstanou na displeji stejně dlouho i při zrychlené hře. Když jich přijde víc naráz, počkají na sebe.
+- Když ve Velké věži dobudeš část, řádek o posledním patře zmizí hned, jak věž začne hořet.
+
 ## 4.3.0 — 26. 12. 2026
 
 - **Velká věž, cíl po 10. sektoru.** Otevře se, až v 10. sektoru dobudeš 25. patro. Má 250 pater rozdělených na 10 částí a jako jediná jde dobýt celá. Na každou část stačí jeden vyhraný útok a co dobudeš, už ti zůstane.

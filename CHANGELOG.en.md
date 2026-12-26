@@ -2,6 +2,12 @@
 
 Czech version with older releases: [CHANGELOG.md](CHANGELOG.md).
 
+## 4.3.1 — 26 Dec 2026
+
+- **Battle messages are easy to read.** They no longer overlap, and on a phone the superweapon buttons don’t cover them.
+- Important messages, such as a trophy, a milestone or a new sector, stay on screen just as long when the game is sped up. When several come at once, they take turns.
+- When you take a part of the Great Tower, the line about the last floor goes away as soon as the tower starts to burn.
+
 ## 4.3.0 — 26 Dec 2026
 
 - **The Great Tower, a goal past sector 10.** It opens once you take floor 25 in sector 10. It has 250 floors split into 10 parts, and it is the only tower you can take whole. Each part takes one winning attack, and what you take stays yours.

@@ -168,6 +168,7 @@ Podnět: poslední sektor neměl za sebou další cíl. Simulace dlouhé hry uk�
 - Milníky a trofeje zůstávají jen v sektorech, věž má místo nich vlastní odměny. Výzva týdne odměny z věže nepočítá, výsledky zůstávají srovnatelné.
 - Postup ve věži se neukládá zvlášť, část je sektor s číslem 11 a výš. Starší verze na druhém zařízení proto postup přečte a nic neztratí.
 - Zákaz strojového překladu stránky (`translate="no"` a značka `notranslate`): Chrome s automatickým překladem by anglickou hru přeložil po svém a jména věcí by neseděla.
+- 4.3.1: hlášky v boji se nepřekrývají a vyhýbají se tlačítkům superzbraní i řádkům nahoře. Důležité (trofej, milník, nový sektor, změna věže) mají čas ve skutečných vteřinách, takže jdou přečíst i při 5× rychlosti, a když není místo, počkají na sebe. Ukázala to zkouška Velké věže na telefonu.
 
 ## Účet a přenos postupu podle hráče (hotovo ve verzi 2.6.0)
 
