@@ -31,12 +31,13 @@ Všechny texty jsou ve slovnících `TXT` na začátku `index.html` (blok nad k�
 - **Přehled** ukazuje, kam až to jde: sektory, milníky, trofeje, nejvyšší úrovně výbavy, části a odměny Velké věže, co umí věže v jednotlivých sektorech a co každá věž umí od kterého patra. Věže v sektorech poslední patro nemají.
 - **Základna** se v nabídce zvýrazní, když máte krystaly na něco nového. Od deseti nákupů výš tam jde **nakoupit naráz**: hra ukáže seznam a cenu a po potvrzení koupí všechno od nejlevnějšího.
 - **Laboratoř** se otevře s druhým sektorem. Výzkumy platíte krystaly a běží ve skutečném čase, i když je hra zavřená. Na začátku běží jeden naráz a tři můžou čekat ve frontě, další dvě pracoviště se dají koupit.
-- **Prototypy** (Laboratoř → Prototypy) jsou vzácné kusy výbavy, které změní boj. Sestavíte je z **jader**. Ta dávají zničené strážní lodě a jdou za ně vyměnit i krystaly, každá další výměna ten den zdraží. Zapnuté můžou být dva, od šestého sektoru tři a další tři místa dá Velká věž.
+- **Prototypy** (Laboratoř → Prototypy) jsou vzácné kusy výbavy, které změní boj. Sestavíte je z **jader**. Ta dávají zničené strážní lodě a úkoly na den a jdou za ně vyměnit i krystaly, každá další výměna ten den zdraží. Zapnuté můžou být dva, od šestého sektoru tři a další tři místa dá Velká věž.
 - Výzkum **Autopilot** naučí Dílnu nakupovat sama a nakonec začne i další útok.
 - **Milníky** (10., 25., 50. patro a dál) dají jednou hodně krystalů.
 - **Trofeje:** v každém sektoru šest, za strážní lodě a milníky. Každá dává trvalý bonus. Sbírka i milníky jsou v Přehledu v části Trofeje.
 - **Zrychlení hry** (až 5×) si odemknete za krystaly na Základně v části Vylepšení. Rychlost se přepíná tlačítkem vpravo nahoře.
 - **Výzva týdne** (v hlavní nabídce nahoře, otevře se po prvním útoku): pětiminutový útok s půjčenou flotilou, která je pro všechny stejná. Každé pondělí platí jiné pravidlo. Za dobytá patra jsou krystaly, každá odměna jednou za týden. Přihlášení hráči s přezdívkou se porovnají v **žebříčku**.
+- **Úkoly na den** (v hlavní nabídce, otevřou se s Laboratoří): každý den tři krátké úkoly za jádra, za třetí je odměna dvojnásobná. Stačí na ně jeden až dva útoky a odměna se připíše sama. Když má hráč dobývat bez jedné superzbraně, samočinná střelba ji v tom sektoru nechá stranou.
 - **Pochlubit se** (tlačítko u rekordu po útoku a ve výzvě týdne) pošle výsledek s odkazem na hru. Kdo otevře odkaz z výzvy, uvidí výsledek, který má překonat. Pozvat do hry bez výsledku jde z Nastavení.
 - **Denní zásoby:** každý den, kdy hru otevřete, dostanete krystaly. Sedmý den nejvíc. Vynechaný den nevadí.
 - V **Dílně** jde kupovat po jedné úrovni, po deseti nebo kolik stačí kredity (tlačítko „kupovat“ vedle částí dílny).
@@ -84,7 +85,7 @@ Bez přihlášení se postup ukládá jen v tom zařízení a prohlížeči, kde
 - **Dvě zařízení najednou:** uložení nese i čas posledního dotyku hráče (`ia`, v čase serveru). Když se dvě otevřené hry rozejdou, platí ta, na kterou hráč sáhl později. Na opuštěném zařízení se hra pozastaví (okno `#jinde`, tlačítko Hrát tady načte postup z účtu). Zeptá se, jen když by se zahodilo víc než 150 s běžící hry nebo něco, co tam hráč sám udělal, když druhé zařízení hraje verzi starší než 3.1, nebo když se zařízení o postup přetahují. Otevření hry je dotyk, návrat k ní až po pěti sekundách, načtení po aktualizaci ne.
 - **Účet bez postupu:** Google se při přihlášení vždy zeptá na účet (`prompt=select_account`). Když je zvolený účet prázdný, hra to řekne v návodu, v okně po přihlášení nebo v nabídce a nabídne jiný (`aNew`, `aNone`).
 - **Prázdný postup** (nezavřený návod, nebo nejvýš 1. patro bez nákupů) se nikdy neptá: prázdné zařízení převezme postup z účtu a prázdný postup v účtu přepíše zařízení s odehraným postupem.
-- **Hlášení chyb:** Nastavení → Nahlásit chybu nebo nápad (okno `#rep`). Zpráva se jen zobrazí a hráč ji sám pošle (`navigator.share`) nebo zkopíruje. Skládá ji `repInf`: verze a čas, zařízení a prohlížeč (`repDev`), displej a plynulost v boji (`fpA`), nastavení, postup, kredity, krystaly a jádra, výzva, výzkumy a účet. Z účtu v ní není nic, jen jestli se postup uložil. Poslední tři chyby hry drží `localStorage` klíč `dobyj-vez-err`.
+- **Hlášení chyb:** Nastavení → Nahlásit chybu nebo nápad (okno `#rep`). Zpráva se jen zobrazí a hráč ji sám pošle (`navigator.share`) nebo zkopíruje. Skládá ji `repInf`: verze a čas, zařízení a prohlížeč (`repDev`), displej a plynulost v boji (`fpA`), nastavení, postup, kredity, krystaly a jádra, výzva, výzkumy, dnešní úkoly a účet. Z účtu v ní není nic, jen jestli se postup uložil. Poslední tři chyby hry drží `localStorage` klíč `dobyj-vez-err`.
 - **Pauza při odchodu:** `setPause(p, a)`, kde `a` = 1 je pauza, kterou si hra dala sama při odchodu (`visibilitychange`) nebo po otevření (`autoP`). Když se po návratu ukáže jiné okno, útok se rozběhne jeho zavřením (`unP`). Když se stránka načte sama (aktualizace, převzetí postupu), stav pauzy přenese `sessionStorage` klíč `dv-re` (`reGo`).
 - **Skryté prvky:** pravidlo `[hidden]{display:none!important}` drží skryté i prvky, kterým styl nastavuje `display` (třeba tlačítka `.pri` a `.sec`).
 - **Pozor:** bezplatný projekt Supabase se uspí, když ho týden nikdo nepoužije. V přehledu Supabase ho jde probudit.
@@ -133,6 +134,16 @@ Podle simulace z prosince 2026 se sektor 2 otevře zhruba po 3 až 13 útocích.
 - `P.wk` je záznam hráče: `w` týden, `b` nejlepší výsledek, `n` počet pokusů, `r` vybrané odměny.
 - Obtížnost pravidel je vyladěná simulací tak, aby dobrý hráč došel na 37. až 41. patro a kdo skoro nenakupuje, na 18. až 25. Po změně čísel je potřeba ji přeměřit. Velikost displeje na výsledek skoro nemá vliv.
 - Výsledky počítá hra u hráče, server hlídá jen týden, rozsah a přezdívku. Žebříček tedy stojí na důvěře.
+
+## Úkoly na den
+
+- `P.uk` je `{d, v, t}`: den, jestli je hráč už viděl, a tři úkoly (k tomu někdy `b`, viz níž). Úkol má `k` druh, `n` kolik je potřeba, `c` kolik už je, `r` odměnu, `u` = 1, když je odměna v krystalech, `x` vylepšení nebo superzbraň a `s` sektor.
+- Losuje je `ukDay` podle data, takže na všech zařízeních stejného účtu vyjdou stejně. Z každé skupiny v `UKT` je jeden a včerejší druh se neopakuje. Jak velký úkol bude, počítá `UKM` z toho, kam hráč došel. Když by ho dnes splnit nemohl, vrátí nic a vezme se jiný.
+- Nové úkoly přijdou s novým dnem v nabídce nebo s dalším útokem. Kdo hraje přes půlnoc, dokončí ty rozdělané.
+- Počítá se přes `ukAdd` a `ukSet` přímo tam, kde se to ve hře stane. Nový druh úkolu znamená: přidat ho do `UKT`, velikost do `UKM`, text `uk.<druh>` do obou slovníků a zavolat `ukAdd` na správném místě.
+- Tlačítko u úkolu v dobytém sektoru začne útok rovnou tam. `P.uk.b` je sektor, ze kterého hráč odešel; po splnění se výběr vrátí tam, pokud ho mezitím nezměnil sám (`setSec`). S útokem rozehraným jinde je místo tlačítka rada, co s ním.
+- `ukNo` řekne, jestli má samočinná střelba superzbraň vynechat (úkol `bez`). `S.uz` jsou superzbraně, které v útoku už vystřelily.
+- Odměna je za den čtyřikrát `secMax()` jader. Podle simulace to tempo sektorů ani Velké věže skoro nezmění, jen prototypy rostou rychleji.
 
 ## Průlet podél věže
 

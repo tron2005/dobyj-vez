@@ -171,6 +171,17 @@ Podnět: poslední sektor neměl za sebou další cíl. Simulace dlouhé hry uk�
 - 4.3.1: hlášky v boji se nepřekrývají a vyhýbají se tlačítkům superzbraní i řádkům nahoře. Důležité (trofej, milník, nový sektor, změna věže) mají čas ve skutečných vteřinách, takže jdou přečíst i při 5× rychlosti, a když není místo, počkají na sebe. Ukázala to zkouška Velké věže na telefonu.
 - 4.3.2: hlášky mají tmavý podklad a kreslí se až přes nápisy KRIT. Při zkoušce 4.3.1 na telefonu se v bitvě se stovkou lodí ztrácely mezi loděmi.
 
+## 4.4 – Úkoly na den (hotovo 26. 12. 2026)
+
+Proč: hráč má každý den důvod hru otevřít a zkusit něco jiného než jen další útok v posledním sektoru.
+
+- Tři úkoly denně, otevřou se s Laboratoří. První jde skoro sám (patra, strážní lodě, nákupy v Dílně), druhý chce něco konkrétního (superzbraň, útrata, výzkum, výzva týdne), třetí je těžší a dá dvojnásobek (dobytý sektor, útok bez jedné superzbraně, dlouhý útok).
+- Odměna jsou jádra, ne krystaly. Těch bylo moc (připomínka z 25. 12. 2026). Za den je to čtyřikrát číslo nejvyššího sektoru.
+- Tempo podle simulace, dva útoky denně: sektor 10 kolem 7. až 8. dne a první část Velké věže kolem 10. až 11. dne, s úkoly i bez nich. Kdo si úkolů nevšímá, splní asi dva ze tří.
+- Každý úkol jde splnit. Patnáct pater bez kterékoli superzbraně vyjde i v nejtěžším dobytém sektoru na jeden útok, nejhůř vyšlo 23 pater.
+- Úkol v dobytém sektoru má tlačítko, které tam hráče rovnou pošle. Po splnění se výběr sektoru sám vrátí a konec útoku nabídne „Zpět do sektoru 7“. Hledat sektor šipkami by bylo zdlouhavé a s rozehraným útokem šipky v nabídce nejsou.
+- Co ukázalo zkoušení: nákupy, které dělá Dílna sama, se musí počítat taky, a Opravná vlna sama střílí jen při nízké morálce, takže stačí třikrát.
+
 ## Účet a přenos postupu podle hráče (hotovo ve verzi 2.6.0)
 
 Hotovo 24. 12. 2026: přihlášení přes Google, ukládání do Supabase, volba při rozporu, zálohy, odhlášení a smazání účtu, zásady ochrany údajů. Vrácení zálohy přímo ve hře je hotové ve verzi 2.7.0 (Volby, část Účet, Zálohy postupu). Přihlášení na iPhonu funguje v Chromu (25. 12. 2026). Zbývá vyzkoušet ho ve hře přidané na plochu.
@@ -196,3 +207,8 @@ Cíl: postup patří hráči, ne telefonu. Hráč se přihlásí na telefonu i n
 - **Na co dát pozor:**
   - Bezplatný projekt Supabase se uspí, když ho týden nikdo nepoužije. Při hraní se to nestane; jinak ho jde jedním klepnutím probudit.
   - Postup je uložený u hráče v prohlížeči, takže by šel ručně upravit. U hry pro jednoho hráče to nevadí. Žebříček výzvy týdne (od verze 3.2) proto stojí na důvěře mezi hráči.
+
+## Nápady na později
+
+- Aliance: hráči se spojí do skupiny. Otevřou se až na určité úrovni, ne hned na začátku; na které, se teprve rozhodne. Zatím jen zapsaný nápad (26. 12. 2026), nic z toho není navržené ani začaté.
+- Obchod Google Play: až bude hra v pořádku a hratelná.

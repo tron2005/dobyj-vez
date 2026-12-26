@@ -2,6 +2,15 @@
 
 Czech version with older releases: [CHANGELOG.md](CHANGELOG.md).
 
+## 4.4.0 — 26 Dec 2026
+
+- **Daily tasks.** Every day, three short tasks wait for you in the main menu, for example “Destroy 3 guard ships”. Each one pays cores for prototypes, and the third pays double. The reward is added as soon as you finish the task.
+- The tasks open together with the Lab and match what you can already do, so one or two attacks are enough. The whole day counts, in attacks and in the weekly challenge.
+- Some send you back to a sector you have already taken. The button on the task takes you straight there, and once the task is done, your sector choice goes back to where it was.
+- Sometimes you have to attack without one of the superweapons. If your superweapons fire on their own, the game holds that one back and crosses out its button.
+- Once all your prototypes are at the top level, you get crystals instead of cores.
+- The Overview now counts finished tasks too.
+
 ## 4.3.2 — 26 Dec 2026
 
 - **You can read battle messages even in the biggest fights.** They have a dark backing, so they don’t get lost among your ships, and the CRIT labels stay underneath.

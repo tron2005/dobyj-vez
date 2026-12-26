@@ -2,6 +2,15 @@
 
 Anglicky: [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## 4.4.0 — 26. 12. 2026
+
+- **Úkoly na den.** V hlavní nabídce čekají každý den tři krátké úkoly, třeba „Znič 3 strážní lodě“. Za každý dostaneš jádra na prototypy, za ten třetí dvojnásobek. Odměna se připíše sama, hned jak úkol splníš.
+- Úkoly se otevřou s Laboratoří a řídí se tím, co už zvládneš, takže na ně stačí jeden až dva útoky. Počítá se celý den, v útoku i ve výzvě týdne.
+- Některé tě pošlou zpátky do dobytého sektoru. Tlačítko u úkolu tě tam vezme rovnou a po splnění se výběr sektoru sám vrátí tam, kde byl.
+- Někdy je potřeba dobývat bez jedné superzbraně. Když ti superzbraně střílí samy, hra ji nechá stranou a její tlačítko přeškrtne.
+- Kdo už má všechny prototypy na nejvyšší úrovni, dostane místo jader krystaly.
+- Přehled nově počítá i splněné úkoly.
+
 ## 4.3.2 — 26. 12. 2026
 
 - **Hlášky v boji jdou přečíst i v největší bitvě.** Mají tmavý podklad, takže se neztrácejí mezi loděmi, a nápisy KRIT zůstávají pod nimi.
