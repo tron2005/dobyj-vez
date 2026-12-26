@@ -143,6 +143,32 @@ Každá věž umí od 1. patra jednu věc navíc. Je vidět na bojišti, mění 
 - Výzva týdne a první sektor se nemění, výsledky zůstávají srovnatelné.
 - Co hráče čeká, uvidí předem: otazník u jména věže v hlavní nabídce a v pauze, představení v průletu před prvním útokem, Přehled.
 
+## 4.3 – Velká věž (hotovo ve verzi 4.3.0)
+
+Podnět: poslední sektor neměl za sebou další cíl. Simulace dlouhé hry ukázala, že po 20. dni zbývají asi tři nákupy denně a po 35. dni skoro žádný.
+
+- Po 25. patře 10. sektoru se otevře Velká věž: 10 částí po 25 patrech. Část padne jedním vyhraným útokem a zůstane dobytá. Nabízí se vždycky jen ta první nedobytá.
+- Každá část umí dvě věci naráz, poslední je po pěti patrech střídá. Poslední patro části hlídají dvě strážní lodě.
+
+| Část | Co umí | Odměna |
+|---|---|---|
+| 1 | otočný štít a hangár | síla +20 % |
+| 2 | zrcadla a výheň | odolnost +20 % |
+| 3 | let vesmírem a opravna | místo pro 4. prototyp |
+| 4 | pás asteroidů a ozvěna | síla +20 % |
+| 5 | zrcadla a hangár | odolnost +20 % |
+| 6 | otočný štít a výheň | místo pro 5. prototyp |
+| 7 | opravna a ozvěna | síla +20 % |
+| 8 | let vesmírem a otočný štít | odolnost +20 % |
+| 9 | pás asteroidů a hangár | místo pro 6. prototyp |
+| 10 | po pěti patrech pět různých dvojic | síla i odolnost +20 % a vzhled Zlatý |
+
+- Od druhé věže jsou dvojice stejné, život dál roste a za každou část je síla i odolnost +10 %.
+- Tempo podle simulace: při dvou útocích denně první část kolem 11. dne a celá věž kolem 31. dne, na jednu část přitom vychází nejvýš asi pět pokusů.
+- Milníky a trofeje zůstávají jen v sektorech, věž má místo nich vlastní odměny. Výzva týdne odměny z věže nepočítá, výsledky zůstávají srovnatelné.
+- Postup ve věži se neukládá zvlášť, část je sektor s číslem 11 a výš. Starší verze na druhém zařízení proto postup přečte a nic neztratí.
+- Zákaz strojového překladu stránky (`translate="no"` a značka `notranslate`): Chrome s automatickým překladem by anglickou hru přeložil po svém a jména věcí by neseděla.
+
 ## Účet a přenos postupu podle hráče (hotovo ve verzi 2.6.0)
 
 Hotovo 24. 12. 2026: přihlášení přes Google, ukládání do Supabase, volba při rozporu, zálohy, odhlášení a smazání účtu, zásady ochrany údajů. Vrácení zálohy přímo ve hře je hotové ve verzi 2.7.0 (Volby, část Účet, Zálohy postupu). Přihlášení na iPhonu funguje v Chromu (25. 12. 2026). Zbývá vyzkoušet ho ve hře přidané na plochu.

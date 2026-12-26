@@ -26,11 +26,12 @@ Všechny texty jsou ve slovnících `TXT` na začátku `index.html` (blok nad k�
 - **Superzbraně** (Orbitální úder, EMP, Turbo, Opravná vlna) se nabíjejí a samy vystřelí. Jde je spustit i klepnutím.
 - Každé 10. patro hlídá **strážní loď**, od 70. patra dvě. Dokud létá, věž dostává jen slabší zásahy.
 - Po dobytí 25. patra se otevře další **sektor**: věž v něm sílí rychleji, ale dává víc kreditů a krystalů. Sektorů je deset a od druhého umí každá věž něco navíc, například se kryje otočným štítem nebo vysílá vlastní stíhačky. Vybírají se v hlavní nabídce šipkami u věže. Co věž umí a co na ni platí, ukáže otazník u jejího jména, v hlavní nabídce i v pauze.
+- Po dobytí 25. patra v 10. sektoru se otevře **Velká věž**. Má 250 pater v deseti částech a jako jediná jde dobýt celá. Na každou část stačí jeden vyhraný útok a zůstane dobytá. Každá umí dvě věci naráz a dá trvalou odměnu: sílu nebo odolnost lodí, nebo místo pro další prototyp. Za celou věž je vzhled Zlatý. Pak vyroste nová, silnější, a tak pořád dál.
 - Na začátku útoku **kamera sjede podél věže** z výšky dolů, v novém sektoru je průlet delší a věž představí. Přeskočíte ho klepnutím, vypnout jde v Nastavení.
-- **Přehled** ukazuje, kam až to jde: sektory, milníky, trofeje, nejvyšší úrovně výbavy, co umí věže v jednotlivých sektorech a co každá věž umí od kterého patra. Věž sama poslední patro nemá.
+- **Přehled** ukazuje, kam až to jde: sektory, milníky, trofeje, nejvyšší úrovně výbavy, části a odměny Velké věže, co umí věže v jednotlivých sektorech a co každá věž umí od kterého patra. Věže v sektorech poslední patro nemají.
 - **Základna** se v nabídce zvýrazní, když máte krystaly na něco nového. Od deseti nákupů výš tam jde **nakoupit naráz**: hra ukáže seznam a cenu a po potvrzení koupí všechno od nejlevnějšího.
 - **Laboratoř** se otevře s druhým sektorem. Výzkumy platíte krystaly a běží ve skutečném čase, i když je hra zavřená. Na začátku běží jeden naráz a tři můžou čekat ve frontě, další dvě pracoviště se dají koupit.
-- **Prototypy** (Laboratoř → Prototypy) jsou vzácné kusy výbavy, které změní boj. Sestavíte je z **jader**. Ta dávají zničené strážní lodě a jdou za ně vyměnit i krystaly, každá další výměna ten den zdraží. Zapnuté můžou být dva, od šestého sektoru tři.
+- **Prototypy** (Laboratoř → Prototypy) jsou vzácné kusy výbavy, které změní boj. Sestavíte je z **jader**. Ta dávají zničené strážní lodě a jdou za ně vyměnit i krystaly, každá další výměna ten den zdraží. Zapnuté můžou být dva, od šestého sektoru tři a další tři místa dá Velká věž.
 - Výzkum **Autopilot** naučí Dílnu nakupovat sama a nakonec začne i další útok.
 - **Milníky** (10., 25., 50. patro a dál) dají jednou hodně krystalů.
 - **Trofeje:** v každém sektoru šest, za strážní lodě a milníky. Každá dává trvalý bonus. Sbírka i milníky jsou v Přehledu v části Trofeje.
@@ -43,7 +44,7 @@ Všechny texty jsou ve slovnících `TXT` na začátku `index.html` (blok nad k�
 - V **Dílně** jsou od začátku jen základní vylepšení, ostatní se odemykají natrvalo za krystaly na Základně v části Vylepšení. Každé vylepšení má strop. Nad ním jde kupovat dál, ale mnohem dráž. Strop zvedne Pokročilá dílna, na Základně nebo přímo v boji.
 - Když dáte hru na pozadí, zamknete telefon nebo ji zavřete, útok se **pozastaví** a po návratu počká na klepnutí.
 - Když hru zavřete, flotila dál sbírá kredity a krystaly, jen pomaleji než při hraní a nejvýš za 8 hodin (výzkum Dlouhé hlídky to prodlouží až na 16).
-- V **Nastavení** si vyberete vzhled (bílý vektor, zelený monitor, jantarový monitor, osmibitové barvy) a zapnete nebo vypnete zvuk, vibrace, efekt starého monitoru a volbu Nechat displej zapnutý (displej pak během útoku sám nezhasne).
+- V **Nastavení** si vyberete vzhled (bílý vektor, zelený monitor, jantarový monitor, osmibitové barvy a zlatý, ten je za celou Velkou věž) a zapnete nebo vypnete zvuk, vibrace, efekt starého monitoru a volbu Nechat displej zapnutý (displej pak během útoku sám nezhasne).
 
 ## Instalace na telefon
 
@@ -102,6 +103,7 @@ Bez přihlášení se postup ukládá jen v tom zařízení a prohlížeči, kde
 
 - `SECH` a `SECK`: kolikrát víc života má věž na 25. patře sektoru proti sektoru 1 a kolikrát víc dává krystalů. Rozdíl nabíhá plynule od 1. do 25. patra (`secUp`).
 - `SFO`, `SFH` a `SFD`: čím je která věž zvláštní (`SFO`, od sektoru 2) a kolikrát víc nebo míň života a síly kvůli tomu má, aby byl sektor zhruba stejně těžký jako bez toho. Poslední sektor střídá všechno po `SFN` patrech. Chování je v `sfStep`, `inWay`, `hitWay`, `mirror` a `echo`, kreslení v `drawSf`, popisy v textech pod `sf`. V prvním sektoru a ve výzvě týdne se nic z toho nepočítá.
+- `GTN`, `GTF`, `GTH`, `GTK`, `GTP`, `GTX` a `GTW`: Velká věž. Kolik má částí a pater v jedné části, jak rychle částem přibývá života a krystalů, kterou dvojici schopností má která část (`GTP`, poslední část je střídá podle `GTX`) a jaká je za ni odměna (`GTW`, od druhé věže pořád stejná). Uvnitř hry je část sektor s číslem nad `SECN`, takže 11 je první část první věže a 21 první část druhé. Dobytá je, když má v `P.bs` aspoň `GTF`. Obtížnost dvojic vyrovnává `SFH` stejně jako u sektorů. Odměny sečte `gtCalc` do `GB`, vítězství řeší `gtWin` a `winStep`, okno po útoku `gtEnd`.
 - `crB` a `OFFK`: `crB` je „hodina těžby“ podle nejlepšího rekordu. Počítají se z ní denní zásoby, odměny výzvy, výměna za jádra a cena dokončení výzkumu. Se zavřenou hrou přibývá jen její část `OFFK`.
 - `OVC`: kolikrát zdraží každá úroveň v Dílně nad stropem. Strop počítá `rMax`, cenu i s přirážkou `rCost`. Ve výzvě týdne je strop napevno (`rLim`).
 - `SHM`: od kolika možných nákupů se nabízí Nakoupit naráz. Seznam počítá `shopPlan` na kopii úrovní, takže sám nic nekoupí.
@@ -113,7 +115,7 @@ Bez přihlášení se postup ukládá jen v tom zařízení a prohlížeči, kde
 - `spawn`: jaké lodě přilétají. Drony a fregaty (`XT`) létají navíc, poměr určuje `UT[…].w`. Kdyby braly místo stíhačkám, první koupené lodě by začátečníkovi útok oslabily. Ve výzvě týdne zůstává původní poměr, protože její pravidla jsou vyladěná na něj.
 - `ODN` a `RU0`: co se novému hráči otevře po kterém útoku a které dva nákupy má v Dílně od začátku. `P.od` je, kolik toho má odkryté (0 v prvním útoku, 3 = všechno), `P.nw` části, které ještě neotevřel (v nabídce mají značku „nové“). Kdo hrál už před verzí 3.3, má hned všechno. Nová část hry pro pokročilé patří do `ODN` taky.
 
-Podle simulace z prosince 2026 se sektor 2 otevře zhruba po 3 až 13 útocích. Sektor 10 otevře hráč, který používá laboratoř a všechno utrácí, zhruba po 15 až 40 útocích, bez laboratoře po 50 až 75.
+Podle simulace z prosince 2026 se sektor 2 otevře zhruba po 3 až 13 útocích. Sektor 10 otevře hráč, který používá laboratoř a všechno utrácí, zhruba po 15 až 40 útocích, bez laboratoře po 50 až 75. Při dvou útocích denně pak první část Velké věže padne kolem 11. dne a celá věž kolem 31. dne, při pěti útocích denně kolem 6. a 19. dne.
 
 ## Laboratoř a prototypy
 

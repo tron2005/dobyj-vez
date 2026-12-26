@@ -2,6 +2,17 @@
 
 Czech version with older releases: [CHANGELOG.md](CHANGELOG.md).
 
+## 4.3.0 — 26 Dec 2026
+
+- **The Great Tower, a goal past sector 10.** It opens once you take floor 25 in sector 10. It has 250 floors split into 10 parts, and it is the only tower you can take whole. Each part takes one winning attack, and what you take stays yours.
+- **Every part does two things at once,** such as a turning shield and a hangar. In the last part they change every five floors. Two guard ships protect the last floor of each part.
+- **The reward for every part lasts for good.** You get +20% power or health for all ships, or room for one more prototype, so up to six can be switched on at once.
+- **For the whole tower** you get the Gold look. Then a new, tougher tower goes up and the rewards go on.
+- The main menu shows the whole Great Tower, including how much of it you have taken. The Overview lists all parts and rewards, and before your first attack on each part the camera flies down from the very top.
+- Large crystal numbers fit their box in the window after an attack.
+- Browsers with automatic translation no longer translate the game their own way.
+- The towers in sectors 1 to 10 and the Weekly challenge haven’t changed.
+
 ## 4.2.0 — 26 Dec 2026
 
 - **Every sector is different.** From sector 2 on, each tower does something extra right from floor 1, so each one calls for different ships and upgrades:

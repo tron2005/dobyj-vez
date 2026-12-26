@@ -2,6 +2,17 @@
 
 Anglicky: [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## 4.3.0 — 26. 12. 2026
+
+- **Velká věž, cíl po 10. sektoru.** Otevře se, až v 10. sektoru dobudeš 25. patro. Má 250 pater rozdělených na 10 částí a jako jediná jde dobýt celá. Na každou část stačí jeden vyhraný útok a co dobudeš, už ti zůstane.
+- **Každá část umí dvě věci naráz,** třeba otočný štít a hangár. V poslední části se po každých pěti patrech mění. Poslední patro části hlídají dvě strážní lodě.
+- **Odměna za každou část platí navždy.** Dostaneš +20 % síly nebo odolnosti všech lodí, nebo místo pro další prototyp. Zapnutých jich tak může být naráz až šest.
+- **Za celou věž** získáš vzhled Zlatý. Pak vyroste nová, ještě silnější věž a odměny pokračují.
+- Velkou věž vidíš v hlavní nabídce celou, i s tím, kolik už je dobyto. Všechny části a odměny ukazuje Přehled a před prvním útokem na každou část sjede kamera od špičky dolů.
+- Velký počet krystalů se v okně po útoku vejde do rámečku.
+- Prohlížeč s automatickým překladem už texty hry nepřekládá po svém.
+- Věže v sektorech 1 až 10 a Výzva týdne se nemění.
+
 ## 4.2.0 — 26. 12. 2026
 
 - **Každý sektor je jiný.** Od 2. sektoru umí každá věž hned od 1. patra něco navíc, takže se na každou hodí jiné lodě a jiná vylepšení:
