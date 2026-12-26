@@ -116,6 +116,7 @@ Podnět od hráčů: krystalů i kreditů bylo po chvíli moc a nebylo za co je 
 - Čtvrté platidlo nevzniklo. Kredity teď skoro nepropadají a pro přebytečné krystaly jsou jádra, která už ve hře byla.
 - Výzva týdne se nezměnila: strop v ní platí napevno, ať jsou výsledky srovnatelné.
 - 4.1.1: hlášení chyby nebo nápadu řekne i čas, velikost celého displeje, plynulost v boji, nastavení a kredity, krystaly a jádra. Na server se nic neposílá, hráč zprávu dál pošle sám, komu chce.
+- 4.1.2: plynulost v hlášení sedí hned od začátku boje. Dřív první rychlé snímky po klepnutí číslo asi na 20 vteřin vylepšily, ukázala to zkouška na telefonu.
 
 ## Účet a přenos postupu podle hráče (hotovo ve verzi 2.6.0)
 

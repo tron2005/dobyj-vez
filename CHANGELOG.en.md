@@ -2,6 +2,10 @@
 
 Czech version with older releases: [CHANGELOG.md](CHANGELOG.md).
 
+## 4.1.2 — 26 Dec 2026
+
+- **The right frame rate in bug reports.** Shortly after a battle started, the report showed more frames per second than the game really had, so stuttering didn’t show. The number is now right from the start.
+
 ## 4.1.1 — 25 Dec 2026
 
 - **More complete bug and idea reports.** The message from Settings now also adds the time, the full screen size, how smoothly the battle runs, sound, vibration, speed and look, and how many credits, crystals and cores you have. You see all of it before you send it. Your e-mail and nickname are not in it.

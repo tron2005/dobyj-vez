@@ -2,6 +2,10 @@
 
 Anglicky: [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## 4.1.2 — 26. 12. 2026
+
+- **Správná plynulost v hlášení chyby.** Krátce po začátku boje ukazovalo víc snímků za vteřinu, než hra opravdu měla, takže sekání z něj nebylo poznat. Teď číslo sedí hned.
+
 ## 4.1.1 — 25. 12. 2026
 
 - **Úplnější hlášení chyby nebo nápadu.** Zpráva z Nastavení sama přidá i čas, velikost celého displeje, plynulost v boji, zvuk, vibrace, rychlost a vzhled a kolik máš kreditů, krystalů a jader. Všechno uvidíš dřív, než ji pošleš. E-mail ani přezdívka v ní nejsou.

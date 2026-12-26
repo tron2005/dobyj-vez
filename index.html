@@ -692,7 +692,7 @@ ok:'Rozumím',close:'Zavřít',
  'hm.menu':'Hlavní nabídka','hm.back':'Zpět do nabídky','hm.prev':'Předchozí sektor','hm.next':'Další sektor','hm.new':'nové',
  'hm.res':'Pokračovat v útoku','hm.at':'Flotila čeká na {0}. patře.','hm.nov':'Nová věž','hm.cr':'krystaly {0}×','hm.lock':'Otevře se po prvním útoku',
  'hm.left':'{0} · zbývá {1}','hm.best':'Nejlépe {0} {1} · zbývá {2}','hm.base1':'Nové lodě a vylepšení za krystaly','hm.base':'Lodě, vylepšení a superzbraně','hm.can':'Máš krystaly na něco nového','hm.cann':'Máš krystaly na {0} {1}',
-'nk.h':'NAKOUPIT NARÁZ','nk.b':'Nakoupit naráz','nk.d':'Krystaly ti stačí na {0} {1}. Než zaplatíš, uvidíš seznam.','nk.s':'Ukázat','nk.t':'Hra koupí pořád dokola to nejlevnější, na co máš. Zaplatíš {0} {1}, zbyde ti {2}.','nk.x':'Zpět','nk.go':'Koupit','nk.ok':'Hotovo: {0} {1}',
+'nk.h':'NAKOUPIT NARÁZ','nk.b':'Nakoupit naráz','nk.d':'Krystaly ti stačí na {0} {1}. Než zaplatíš, uvidíš seznam.','nk.s':'Ukázat','nk.t':'Hra koupí pořád dokola to nejlevnější, na co máš. Zaplatíš {0} {1}, zbyde ti\u00a0{2}.','nk.x':'Zpět','nk.go':'Koupit','nk.ok':'Hotovo: {0} {1}',
 
  'hm.free':'Volné místo pro výzkum','hm.run':'Výzkum doběhne za {0}','hm.pro':'Můžeš sestavit prototyp','hm.ovw':'Postup, trofeje a statistiky','hm.acc':'Uloží a přenese tvůj postup','hm.opt':'Zvuk, vzhled, jazyk a návod','hm.opta':'Účet, zvuk, vzhled a návod','hm.accn':'Tenhle je zatím prázdný',
 sk:{vektor:{n:'Bílý vektor'},fosfor:{n:'Zelený monitor'},jantar:{n:'Jantarový monitor'},osmibit:{n:'Osmibitové barvy'}},
@@ -888,7 +888,8 @@ resume:'Pokračovat',pause:'Pozastavit','n.h':'NOVINKY VE VERZI {0}','n.v':'VERZ
 'm.30':'Za strážní lodě zničené už dřív máš <b>{0} {1}</b>. Sestavíš z nich <b>prototypy</b> v Laboratoři.',
 'm.22':'Některá vylepšení v <b>Dílně</b> se teď odemykají natrvalo za krystaly.','m.22b':' Co jsi měl v posledním útoku, zůstává odemčené: {0}.',
 'm.mig':'Vítej ve vesmírné verzi. Za postup ze starší verze dostáváš <b>{0} {1}</b>.',
-news:[{v:'4.1.1',l:['Když z Nastavení pošleš chybu nebo nápad, zpráva teď sama řekne víc o tvém zařízení a o hře. Opravy pak půjdou rychleji.']},
+news:[{v:'4.1.2',l:['Zpráva o chybě teď uvádí správnou plynulost hry i krátce po začátku boje. Dřív ukazovala víc snímků za vteřinu, než hra opravdu měla.']},
+{v:'4.1.1',l:['Když z Nastavení pošleš chybu nebo nápad, zpráva teď sama řekne víc o tvém zařízení a o hře. Opravy pak půjdou rychleji.']},
 {v:'4.1.0',l:['V Dílně jde teď nakupovat i <b>nad strop</b>, jen o dost dráž. Kredity už na konci útoku neleží ladem. A strop zvedneš za krystaly rovnou v boji.',
 '<b>Nakoupit naráz:</b> když máš krystaly aspoň na deset nákupů, stačí na Základně nebo po útoku pár klepnutí. Než zaplatíš, uvidíš seznam.',
 'Krystaly jde v Laboratoři vyměnit za <b>jádra</b> a sestavit z nich prototypy. Každá další výměna ten den zdraží.',
@@ -1245,7 +1246,8 @@ resume:'Resume',pause:'Pause','n.h':'WHAT’S NEW IN {0}','n.v':'VERSION {0}',
 'm.30':'For the guard ships you’ve already destroyed you have <b>{0} {1}</b>. Build <b>prototypes</b> from them in the Lab.',
 'm.22':'Some <b>Workshop</b> upgrades now unlock for good with crystals.','m.22b':' What you had in your last attack stays unlocked: {0}.',
 'm.mig':'Welcome to the space version. For your progress in the older version you get <b>{0} {1}</b>.',
-news:[{v:'4.1.1',l:['When you send a bug or an idea from Settings, the message now says more about your device and your game. That makes fixes faster.']},
+news:[{v:'4.1.2',l:['Bug reports now show the right frame rate even shortly after a battle starts. Before, it looked higher than it really was.']},
+{v:'4.1.1',l:['When you send a bug or an idea from Settings, the message now says more about your device and your game. That makes fixes faster.']},
 {v:'4.1.0',l:['The Workshop now sells upgrades <b>above the cap</b>, they just cost a lot more. Your credits no longer sit idle at the end of an attack. And you can raise the cap for crystals right in battle.',
 '<b>Buy all at once:</b> with crystals for ten or more upgrades, a few taps at the Base or after an attack buy them all. You see the list before you pay.',
 'Trade crystals for <b>cores</b> in the Lab and build prototypes from them. Each trade on the same day costs more.',
@@ -1324,7 +1326,7 @@ news:[{v:'4.1.1',l:['When you send a bug or an idea from Settings, the message n
 const $=i=>document.getElementById(i);
 const cv=$('cv'),cx=cv.getContext('2d'),field=$('field');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const KP='dobyj-vez-p2',KR='dobyj-vez-r2',KOLD='dobyj-vez-p1',VER='4.1.1';
+const KP='dobyj-vez-p2',KR='dobyj-vez-r2',KOLD='dobyj-vez-p1',VER='4.1.2';
 // Poslední tři chyby hry zůstanou v zařízení, ať je hráč může poslat v hlášení i po novém načtení stránky.
 const KE='dobyj-vez-err',errs=()=>{try{const l=JSON.parse(localStorage.getItem(KE)||'[]');return Array.isArray(l)?l:[]}catch(e){return []}};
 const eLog=m=>{m=String(m||'').slice(0,200);if(!m||/^(Script error|ResizeObserver)/.test(m))return;try{localStorage.setItem(KE,JSON.stringify([{m,at:Date.now(),v:VER}].concat(errs().filter(x=>x.m!==m)).slice(0,3)))}catch(e){}};
@@ -3213,7 +3215,7 @@ const repInf=()=>[t('rp.v',VER,t(standalone?'rp.app':'rp.web'),new Date().toLoca
   t('rp.p',(S0||S).s,(S0||S).f,bestOf(P),fmt(P.st.runs)),t('rp.m',fmt(S.gold),fmt(P.cr))+(labOpen()?t('rp.mj',fmt(P.co||0)):''),K?t('rp.w',wkR(S.w).n,S.f,cnt(wkLeft())):'',P.lb.j.length?t('rp.l',P.lb.j.length):'',!canAcc?'':aOn()?aStTxt():t('rp.na')]
   .concat(errs().map(e=>t('rp.e',e.m,e.v,agoT(e.at)))).filter(Boolean);
 const repTxt=()=>{const v=$('rp-c').value.trim();return repAll?v:[t('rp.sub'),'',v||t('rp.no'),''].concat(repInf()).join('\n')};
-const repUI=()=>{$('rp-l').innerHTML='<b>'+t('rp.add')+'</b><br>'+repInf().map(x=>escH(x).replace(/(\d\.) (?=\d)/g,'$1\u00a0')).join('<br>')};
+const repUI=()=>{$('rp-l').innerHTML='<b>'+t('rp.add')+'</b><br>'+repInf().map(x=>escH(x).replace(/(\d[.,]|[A-Z][a-z]{2}) (?=\d)/g,'$1\u00a0')).join('<br>')};
 function repOpen(){
   if(repAll||repOk){repAll=repOk=0;$('rp-c').value=''}
   $('rp-n').textContent='';$('rp-c').placeholder=t('rp.ph');$('rp-l').hidden=false;
@@ -3776,7 +3778,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if
 $('w-go').addEventListener('click',()=>{awayOpen=false;$('away').hidden=true;snd('coin');maybeDaily()});
 addEventListener('pagehide',()=>{saveRun();saveP();aHide();if(wOk){wMark(0);wOk=0}});
 
-let fpA=0;  // průměrná doba jednoho snímku v boji za posledních pár vteřin, jen do hlášení
+let fpA=0,fpN=0;  // průměrná doba jednoho snímku v boji za posledních pár vteřin, jen do hlášení; prvních 250 snímků je to obyčejný průměr, jinak by jeden rychlý snímek hned po klepnutí číslo na dlouho vylepšil
 function frame(ts){
   const rd=(ts-(last||ts))/1000,dt=Math.min(.05,rd);last=ts;tNow=ts/1000;
   const win=winUp();recen();
@@ -3784,7 +3786,7 @@ function frame(ts){
   const run=tab==='run'&&!fly&&!paused&&!win&&!S.over;
   if(autoT>0&&S.over&&!win&&!paused){autoT-=dt;if(autoT>0)goTxt();else nextRun()}
   wake(run||!!fly||autoT>0);
-  if(run){if(rd>0&&rd<.5)fpA+=(rd-fpA)*(fpA?.004:1);stq().time+=dt;unT+=dt;let t=dt*speed;while(t>1e-6&&!S.over){const s=Math.min(t,1/45);step(s);t-=s}}
+  if(run){if(rd>0&&rd<.5)fpA+=(rd-fpA)*Math.max(.004,1/++fpN);stq().time+=dt;unT+=dt;let t=dt*speed;while(t>1e-6&&!S.over){const s=Math.min(t,1/45);step(s);t-=s}}
   if(!paused)fx(dt*speed);
   draw(tNow);
   hudT-=dt;if(hudT<=0){hudT=.15;if(K&&!S.over&&S.w!==wkNow())endRun('w');hud()}
