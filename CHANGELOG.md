@@ -2,6 +2,24 @@
 
 Anglicky: [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## 4.2.0 — 26. 12. 2026
+
+- **Každý sektor je jiný.** Od 2. sektoru umí každá věž hned od 1. patra něco navíc, takže se na každou hodí jiné lodě a jiná vylepšení:
+  - Sektor 2, Otočný štít: půlku věže kryje štít, otáčí se a zastaví střely.
+  - Sektor 3, Pás asteroidů: střely z dálky mezi kameny neproletí, takže všechny lodě musí až k věži.
+  - Sektor 4, Hangár: věž vysílá vlastní stíhačky a ty loví lodě, které střílí z dálky.
+  - Sektor 5, Výheň: lodím se u věže taví trup.
+  - Sektor 6, Letící věž: pomalé lodě jí nestačí.
+  - Sektor 7, Zrcadlová věž: třetina laserů a paprsků se odrazí zpátky.
+  - Sektor 8, Opravna: kolem věže létají tři družice a pořád ji opravují.
+  - Sektor 9, Ozvěna: na každou superzbraň odpoví věž stejnou.
+  - Sektor 10, Proměnlivá věž: po každých pěti patrech umí něco jiného.
+- **Předem víš, co tě čeká.** V hlavní nabídce má každá věž jméno s otazníkem. Klepnutím zjistíš, co umí a co na ni platí. Stejný otazník je v pauze, před prvním útokem ji představí průlet a všechny věže pohromadě ukazuje Přehled.
+- **Superzbraně toho zmůžou víc.** EMP vypne i to, co věž umí navíc. Orbitální úder smete stíhačky, družice i kameny.
+- Rady po útoku počítají s tím, co věž v sektoru umí.
+- Sektory jsou celkově zhruba stejně těžké jako dřív. První sektor a Výzva týdne se nemění.
+- Tlačítko Zpět v telefonu zavře i popis věže nebo novinky otevřené v hlavní nabídce.
+
 ## 4.1.2 — 26. 12. 2026
 
 - **Správná plynulost v hlášení chyby.** Krátce po začátku boje ukazovalo víc snímků za vteřinu, než hra opravdu měla, takže sekání z něj nebylo poznat. Teď číslo sedí hned.

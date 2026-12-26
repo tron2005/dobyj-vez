@@ -118,6 +118,31 @@ Podnět od hráčů: krystalů i kreditů bylo po chvíli moc a nebylo za co je 
 - 4.1.1: hlášení chyby nebo nápadu řekne i čas, velikost celého displeje, plynulost v boji, nastavení a kredity, krystaly a jádra. Na server se nic neposílá, hráč zprávu dál pošle sám, komu chce.
 - 4.1.2: plynulost v hlášení sedí hned od začátku boje. Dřív první rychlé snímky po klepnutí číslo asi na 20 vteřin vylepšily, ukázala to zkouška na telefonu.
 
+## 4.2 – Každý sektor jiný (hotovo ve verzi 4.2.0)
+
+Podnět: sektory 2 až 10 se lišily jen tvarem věže, životem a krystaly. Simulace ze skutečného postupu ukázala, že poslední sektor se otevře po 7 až 10 útocích a cestou nepřijde nic nového.
+
+Každá věž umí od 1. patra jednu věc navíc. Je vidět na bojišti, mění to, co se vyplatí, a EMP ji na chvíli vypne (kromě kamenů).
+
+| Sektor | Věž | Co dělá | Co na ni platí |
+|---|---|---|---|
+| 1 | Základní věž | nic navíc | – |
+| 2 | Otočný štít | půlku věže kryje štít, otáčí se a zastaví střely | EMP, superzbraně, dron ho na chvíli prorazí |
+| 3 | Pás asteroidů | střely z dálky neproletí, všechny lodě musí až k věži | Pancíř, Štíty lodí a Opravy za letu, Orbitální úder kameny rozmetá do dalšího patra |
+| 4 | Hangár | každých 8 vteřin vyšle stíhačky, loví lodě v dálce | tvoje stíhačky, Orbitální úder, EMP |
+| 5 | Výheň | lodím se u věže taví trup, s každým patrem rychleji | Opravy za letu, EMP |
+| 6 | Letící věž | pomalé lodě jí nestačí | Motory, Turbo, EMP |
+| 7 | Zrcadlová věž | třetina laserů a paprsků se vrátí a vezme lodi čtvrtinu života | raketové křižníky, bomby, drony, superzbraně |
+| 8 | Opravna | tři družice věž opravují, zničené se za 9 vteřin vrátí | Orbitální úder, naváděné rakety, EMP |
+| 9 | Ozvěna | na superzbraň odpoví stejnou | nejdřív EMP, hned po něm ostatní |
+| 10 | Proměnlivá věž | po pěti patrech střídá všechno předchozí | podle toho, co umí zrovna teď |
+
+- Rady v tabulce i ve hře jsou ověřené simulací: každá znatelně pomůže proti stejnému útoku bez ní.
+- První návrh věže jen přikrášlil, protože většinu škody dělají fregaty z dálky a k těm se nic z toho nedostalo. Proto kameny, stíhačky, zrcadla i proud kolem letící věže míří hlavně na vzdálené lodě.
+- Sektory zůstaly celkově stejně těžké. Život věže vyrovnává `SFH`, sílu `SFD`. Otevírají se ve stejný den jako ve verzi 4.1.2.
+- Výzva týdne a první sektor se nemění, výsledky zůstávají srovnatelné.
+- Co hráče čeká, uvidí předem: otazník u jména věže v hlavní nabídce a v pauze, představení v průletu před prvním útokem, Přehled.
+
 ## Účet a přenos postupu podle hráče (hotovo ve verzi 2.6.0)
 
 Hotovo 24. 12. 2026: přihlášení přes Google, ukládání do Supabase, volba při rozporu, zálohy, odhlášení a smazání účtu, zásady ochrany údajů. Vrácení zálohy přímo ve hře je hotové ve verzi 2.7.0 (Volby, část Účet, Zálohy postupu). Přihlášení na iPhonu funguje v Chromu (25. 12. 2026). Zbývá vyzkoušet ho ve hře přidané na plochu.

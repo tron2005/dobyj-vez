@@ -2,6 +2,24 @@
 
 Czech version with older releases: [CHANGELOG.md](CHANGELOG.md).
 
+## 4.2.0 — 26 Dec 2026
+
+- **Every sector is different.** From sector 2 on, each tower does something extra right from floor 1, so each one calls for different ships and upgrades:
+  - Sector 2, Turning shield: a shield covers half of the tower, turns and stops your shots.
+  - Sector 3, Asteroid belt: long-range shots can’t get past the rocks, so every ship has to fly right up to the tower.
+  - Sector 4, Hangar: the tower sends out its own fighters, which hunt the ships that shoot from afar.
+  - Sector 5, Furnace: hulls melt near the tower.
+  - Sector 6, Flying tower: slow ships can’t keep up with it.
+  - Sector 7, Mirror tower: a third of lasers and beams bounce back.
+  - Sector 8, Repair bay: three satellites circle the tower and keep repairing it.
+  - Sector 9, Echo: the tower answers every superweapon with the same one.
+  - Sector 10, Shifting tower: every five floors it does something different.
+- **You know what’s coming.** In the main menu every tower has a name with a question mark. Tap it to see what the tower does and what works against it. The same question mark is in the pause window, the fly-down introduces the tower before your first attack, and the Overview lists them all.
+- **Superweapons can do more.** EMP also shuts down the tower’s extra trick. The Orbital strike wipes out fighters, satellites and rocks.
+- Advice after an attack takes the tower’s trick into account.
+- Overall the sectors are about as hard as before. Sector 1 and the Weekly challenge haven’t changed.
+- The Back button on a phone now also closes the tower’s description or the news in the main menu.
+
 ## 4.1.2 — 26 Dec 2026
 
 - **The right frame rate in bug reports.** Shortly after a battle started, the report showed more frames per second than the game really had, so stuttering didn’t show. The number is now right from the start.

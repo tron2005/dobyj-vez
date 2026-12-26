@@ -25,9 +25,9 @@ Všechny texty jsou ve slovnících `TXT` na začátku `index.html` (blok nad k�
 - Po útoku hra napíše, co flotilu zastavilo, a doporučí, co koupit. Předčasně útok ukončíte v pauze (tlačítko nahoře).
 - **Superzbraně** (Orbitální úder, EMP, Turbo, Opravná vlna) se nabíjejí a samy vystřelí. Jde je spustit i klepnutím.
 - Každé 10. patro hlídá **strážní loď**, od 70. patra dvě. Dokud létá, věž dostává jen slabší zásahy.
-- Po dobytí 25. patra se otevře další **sektor**: věž v něm sílí rychleji, ale dává víc kreditů a krystalů. Sektorů je deset a každý má jinak tvarovanou věž. Vybírají se v hlavní nabídce šipkami u věže.
-- Na začátku útoku **kamera sjede podél věže** z výšky dolů, v novém sektoru je průlet delší. Přeskočíte ho klepnutím, vypnout jde v Nastavení.
-- **Přehled** ukazuje, kam až to jde: sektory, milníky, trofeje, nejvyšší úrovně výbavy a co věž umí od kterého patra. Věž sama poslední patro nemá.
+- Po dobytí 25. patra se otevře další **sektor**: věž v něm sílí rychleji, ale dává víc kreditů a krystalů. Sektorů je deset a od druhého umí každá věž něco navíc, například se kryje otočným štítem nebo vysílá vlastní stíhačky. Vybírají se v hlavní nabídce šipkami u věže. Co věž umí a co na ni platí, ukáže otazník u jejího jména, v hlavní nabídce i v pauze.
+- Na začátku útoku **kamera sjede podél věže** z výšky dolů, v novém sektoru je průlet delší a věž představí. Přeskočíte ho klepnutím, vypnout jde v Nastavení.
+- **Přehled** ukazuje, kam až to jde: sektory, milníky, trofeje, nejvyšší úrovně výbavy, co umí věže v jednotlivých sektorech a co každá věž umí od kterého patra. Věž sama poslední patro nemá.
 - **Základna** se v nabídce zvýrazní, když máte krystaly na něco nového. Od deseti nákupů výš tam jde **nakoupit naráz**: hra ukáže seznam a cenu a po potvrzení koupí všechno od nejlevnějšího.
 - **Laboratoř** se otevře s druhým sektorem. Výzkumy platíte krystaly a běží ve skutečném čase, i když je hra zavřená. Na začátku běží jeden naráz a tři můžou čekat ve frontě, další dvě pracoviště se dají koupit.
 - **Prototypy** (Laboratoř → Prototypy) jsou vzácné kusy výbavy, které změní boj. Sestavíte je z **jader**. Ta dávají zničené strážní lodě a jdou za ně vyměnit i krystaly, každá další výměna ten den zdraží. Zapnuté můžou být dva, od šestého sektoru tři.
@@ -101,6 +101,7 @@ Bez přihlášení se postup ukládá jen v tom zařízení a prohlížeči, kde
 Čísla, která určují obtížnost, jsou v `index.html` pohromadě u `TRAITS` a `SECH`:
 
 - `SECH` a `SECK`: kolikrát víc života má věž na 25. patře sektoru proti sektoru 1 a kolikrát víc dává krystalů. Rozdíl nabíhá plynule od 1. do 25. patra (`secUp`).
+- `SFO`, `SFH` a `SFD`: čím je která věž zvláštní (`SFO`, od sektoru 2) a kolikrát víc nebo míň života a síly kvůli tomu má, aby byl sektor zhruba stejně těžký jako bez toho. Poslední sektor střídá všechno po `SFN` patrech. Chování je v `sfStep`, `inWay`, `hitWay`, `mirror` a `echo`, kreslení v `drawSf`, popisy v textech pod `sf`. V prvním sektoru a ve výzvě týdne se nic z toho nepočítá.
 - `crB` a `OFFK`: `crB` je „hodina těžby“ podle nejlepšího rekordu. Počítají se z ní denní zásoby, odměny výzvy, výměna za jádra a cena dokončení výzkumu. Se zavřenou hrou přibývá jen její část `OFFK`.
 - `OVC`: kolikrát zdraží každá úroveň v Dílně nad stropem. Strop počítá `rMax`, cenu i s přirážkou `rCost`. Ve výzvě týdne je strop napevno (`rLim`).
 - `SHM`: od kolika možných nákupů se nabízí Nakoupit naráz. Seznam počítá `shopPlan` na kopii úrovní, takže sám nic nekoupí.

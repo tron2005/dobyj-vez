@@ -75,6 +75,10 @@ body:not(.v-run) :is(#pause,#speed,#flr,#gold-s,.hud),body:not(.v-page) #nav,bod
 #hm-s b{display:block;font:12px/1.5 "Press Start 2P",monospace;text-transform:uppercase}
 #hm-s small{display:block;font-size:19px}
 #hm-s .ib:disabled{opacity:.3;cursor:default}
+#hm-t{cursor:default}
+.sfb{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:0 10px;color:var(--foe);font-size:22px;line-height:1}
+.sfb[hidden]{display:none}#pz .sfb{display:flex;width:100%;min-height:44px;margin:4px 0 -10px;padding:0;justify-content:center}#pz .sfb[hidden]{display:none}
+.sfb i{flex:none;width:19px;height:19px;border:1.5px solid;font:9px/16px "Press Start 2P",monospace;text-align:center;padding-left:1px}
 #t-run{margin:0;min-height:58px;font:14px/1.3 "Press Start 2P",monospace;text-transform:uppercase}
 #menu{flex:1;overflow:auto;padding:8px max(12px,50% - 280px)}
 .mi{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:5px 8px;text-align:left;border-bottom:1px solid var(--ln)}
@@ -452,6 +456,7 @@ body.v-page aside{position:absolute;inset:0;z-index:6;height:auto;max-height:non
         <p id="pz-t"></p>
         <button class="pri" id="pz-go" data-t="resume"></button>
         <div class="two"><button class="sec" id="pz-q"></button><button class="sec" id="pz-m" data-t="hm.menu"></button></div>
+        <button class="sfb" id="pz-f" hidden></button>
       </div>
     </div>
     <div class="over full" id="help" hidden>
@@ -655,7 +660,8 @@ lname:'Čeština',loc:'cs-CZ',dc:',',pc:' %',big:[' tis.',' mil.',' mld.',' bil.
 'Za zásahy věže dostáváš <b>kredity</b>. V <b>Dílně</b> za ně flotilu posílíš do konce útoku.',
 'Za dobytá patra dostáváš <b>krystaly</b>. Na <b>Základně</b> za ně koupíš nové lodě a trvalá vylepšení.',
 'Ztracené lodě a dlouhý boj o jedno patro berou <b>morálku</b>. Na nule útok skončí a začneš další, silnější.',
-'Každé 10. patro hlídá <b>strážní loď</b>. Po 25. patře se otevře další <b>sektor</b> a s druhým i <b>Laboratoř</b>.'],
+'Každé 10. patro hlídá <b>strážní loď</b>. Po 25. patře se otevře další <b>sektor</b> a s druhým i <b>Laboratoř</b>.',
+'V každém sektoru stojí jiná věž. Co umí a co na ni platí, ukáže <b>pauza</b> i hlavní nabídka.'],
 'help.first':[
 'Flotila letí k věži sama a střílí. Ty ji vylepšuješ.',
 'Za zásahy věže dostáváš <b>kredity</b>. V <b>Dílně</b> za ně flotilu posílíš.',
@@ -711,6 +717,18 @@ ctyri:{n:'Čtyři děla',d:'Věž střílí čtyřmi děly'},
 dvojice:{n:'Dvě strážní lodě',d:'Od 70. patra hlídají strážní lodě dvě'},
 paprsky:{n:'Dva paprsky',d:'Věž kolem sebe otáčí dvěma paprsky'},
 salva:{n:'Dvě rakety',d:'Věž vypouští dvě rakety najednou'}},
+sf:{
+zak:{n:'Základní věž',d:'Umí jen to, co každá věž.',h:''},
+oto:{n:'Otočný štít',d:'Půlku věže kryje štít. Otáčí se a zastaví střely.',h:'EMP štít vypne a superzbraně jím projdou. Dron, který do něj narazí, ho na chvíli prorazí.'},
+pas:{n:'Pás asteroidů',d:'Střely z dálky mezi kameny neproletí, takže všechny lodě musí až k věži.',h:'Rozhoduje odolnost: Pancíř, Štíty lodí a Opravy za letu. Orbitální úder kameny rozmetá, na dalším patře jsou ale zpátky.'},
+han:{n:'Hangár',d:'Věž vysílá vlastní stíhačky. Loví hlavně lodě, které střílí z dálky.',h:'Sestřelí je jen tvoje stíhačky. Orbitální úder je všechny smete a EMP zastaví.'},
+vyh:{n:'Výheň',d:'Lodím se u věže taví trup. Čím jsou blíž a čím je patro vyšší, tím rychleji.',h:'Nejdůležitější jsou Opravy za letu. EMP výheň na chvíli zhasne.'},
+let:{n:'Letící věž',d:'Věž se řítí vesmírem a pomalé lodě jí nestačí.',h:'Nejdůležitější jsou Motory. Na chvíli pomůže Turbo a EMP věž zastaví.'},
+zrc:{n:'Zrcadlová věž',d:'Třetina laserů a paprsků se odrazí zpátky. Nejvíc to odnesou fregaty.',h:'Rakety, bomby, drony a superzbraně se neodrazí. Nejvíc se vyplatí raketové křižníky.'},
+dru:{n:'Opravna',d:'Kolem věže létají tři družice a pořád ji opravují.',h:'Orbitální úder je všechny smete a EMP je zastaví. Naváděné rakety je najdou odkudkoli. Za chvíli ale přiletí nové.'},
+ozv:{n:'Ozvěna',d:'Na každou superzbraň odpoví věž stejnou.',h:'Superzbraně se vyplatí i tak. Když věž vypneš EMP, neodpoví, takže nejdřív EMP a hned po něm ostatní.'},
+pro:{n:'Proměnlivá věž',d:'Po každých pěti patrech umí něco jiného. Postupně vystřídá všechno, co umí věže v sektorech 2 až 9.',h:'Co přijde dál, je napsané pod životem věže. Co platí na to, co umí zrovna teď, najdeš v pauze.'}},
+'sf.now':'Věž se mění: {0}','sf.what':'{0}: co věž umí','sf.is':'Teď je to {0}.','sf.un':'{0} nejdřív odemkni na Základně.','sf.tip':'CO NA NI PLATÍ','sf.hp':'Na 25. patře má {0}× víc života než věž v 1. sektoru. Krystalů dává {1}×.','sf.echo':{uder:'VĚŽ VRACÍ ÚDER',emp:'VĚŽ ZASTAVILA FLOTILU',turbo:'VĚŽ STŘÍLÍ RYCHLEJI',oprava:'VĚŽ SE OPRAVILA'},
 ru:{
 sila:{n:'Síla zbraní',d:'Všechny lodě dávají větší ránu.'},
 palba:{n:'Rychlost palby',d:'Lodě střílejí častěji.'},
@@ -746,14 +764,14 @@ u_rak:{n:'Raketové křižníky',d:'Vypálí salvu čtyř raket, které věž za
 u_mat:{n:'Mateřské lodě',d:'Obří lodě, které vypouštějí drony. Létají nejvýš dvě naráz.'}},
 sw:{
 uder:{n:'Orbitální úder',sh:'Úder',d:'Z oběžné dráhy udeří paprsek a ubere patru část života, který mu ještě zbývá.',ad:'Paprsek ubere větší část zbývajícího života.'},
-emp:{n:'EMP',sh:'EMP',d:'Elektromagnetický impuls vypne věž. Chvíli nestřílí.',ad:'Věž zůstane vypnutá déle.'},
+emp:{n:'EMP',sh:'EMP',d:'Elektromagnetický impuls věž na chvíli úplně vypne, takže nestřílí.',ad:'Věž zůstane vypnutá déle.'},
 turbo:{n:'Turbo',sh:'Turbo',d:'Celá flotila na 8 sekund střílí a létá rychleji.',ad:'Během turba lodě střílí ještě rychleji.'},
 oprava:{n:'Opravná vlna',sh:'Oprava',d:'Opraví všechny lodě a vrátí část morálky.',ad:'Vrátí víc morálky.'}},
 rs:{
 zbr:{n:'Lepší zbraně',d:'Všechny lodě útočí silněji.'},
 tru:{n:'Lepší trupy',d:'Všechny lodě vydrží víc.'},
 vyd:{n:'Výdrž posádek',d:'Při dlouhém boji o jedno patro se posádky unaví později.'},
-lov:{n:'Lovci stráží',d:'Větší rány do strážních lodí.'},
+lov:{n:'Lovci stráží',d:'Větší rány do strážních lodí a do všeho, co věž vyšle.'},
 vln:{n:'Stabilizátory',d:'Rázová vlna věže lodím míň ublíží a míň je odhodí.'},
 pru:{n:'Průrazná munice',d:'Štít věže zadrží menší část tvých zásahů.'},
 kla:{n:'Klamné cíle',d:'Rakety věže lodím míň ublíží.'},
@@ -848,7 +866,7 @@ unlock:'Odemknout','s.join':'Tyto lodě se pak přidají do flotily.','s.rkt':'D
 'o.crtd':'Záře, řádky a dosvit obrazu. Na pomalejším telefonu ho vypni.','o.game':'HRA','o.auto':'Superzbraně samy',
 'o.autod':'Nabitá superzbraň vystřelí sama. Klepnutím ji spustíš i tak.',
 'o.fly':'Průlet podél věže','o.flyd':'Na začátku útoku kamera sjede z výšky dolů. Klepnutím ji přeskočíš.',
-'fl.new':'nová věž, na 25. patře {0}× víc života','fl.cr':'krystalů dává {0}×','fl.goal':'Dobyj 25. patro a otevře se další věž.','fl.rec':'rekord {0}','fl.skip':'klepnutím přeskočíš',
+'fl.cr':'krystalů dává {0}×','fl.goal':'Dobyj 25. patro a otevře se další věž.','fl.rec':'rekord {0}','fl.skip':'klepnutím přeskočíš',
 'o.next':'Další útok sám','o.nextd':'Po konci útoku začne za 10 sekund další. Klepnutím to zastavíš.','o.wake':'Nechat displej zapnutý','o.waked':'Během útoku displej sám nezhasne. Při pauze a po konci útoku zhasíná jako jindy.','o.quit':'Ukončit útok',
 'o.sound':'ZVUK','o.snd':'Zvuk','o.sndd':'Osmibitové zvuky střelby a výbuchů.',
 'o.vib':'Vibrace','o.vibd':'Telefon zavibruje při dobytí patra.','rp.row':'Nahlásit chybu nebo nápad','rp.rowd':'Zpráva se sama vyplní verzí hry a typem zařízení.','rp.open':'Napsat','rp.h':'CHYBA NEBO NÁPAD',
@@ -864,7 +882,7 @@ unlock:'Odemknout','s.join':'Tyto lodě se pak přidají do flotily.','s.rkt':'D
 'o.imp':'Vložit kód','o.impd':'Nahradí postup na tomhle zařízení postupem z kódu.','o.paste':'Vložit','o.devt':'Testovací režim',
 'o.devd':'Skryje tuhle část. Znovu ji zapneš 7 klepnutími na řádek Verze hry.','o.off':'Vypnout',
 on:'Zapnuto',offv:'Vypnuto','o.really':'Opravdu?',
-'sn.1':'Základní obtížnost.','sn.n':'Věž v něm sílí rychleji, na 25. patře má {0}× víc života. Krystalů dává {1}×.',
+'sn.1':'Základní věž. Umí jen to, co každá věž.','sn.n':'{0}: {1} Krystalů dává {2}×.',
 
 lv:'úroveň {0}','lv.of':'úroveň {0} z {1}','lv.inf':'úroveň {0}, bez stropu','lv.max':'{0} (nejvíc)','lv.done':'hotovo','lv.ov':'Strop je {0}. Každá další úroveň stojí mnohem víc.','lv.capw':'Výš to ve výzvě nejde.','lv.capb':'strop','l.cap':'Zvedne strop všem vylepšením. Zůstane ti napořád.',
 
@@ -874,7 +892,7 @@ lv:'úroveň {0}','lv.of':'úroveň {0} z {1}','lv.inf':'úroveň {0}, bez strop
 'mx.eq':'VÝBAVA','mx.eqd':'Klepni na řádek a uvidíš nejvyšší úrovně.','mx.ships':'Lodě','mx.perm':'Trvalá vylepšení','mx.sw':'Superzbraně','mx.ws':'Odemčená vylepšení v dílně',
 'mx.lab':'Výzkumy','mx.pro':'Prototypy','mx.labo':'Laboratoř se otevře s 2. sektorem.','mx.top':'nejvyšší úroveň: {0}','mx.inf':'bez stropu, jen zdražuje','mx.lock':'zamčeno',
 'mx.wsd':'Strop v Dílně teď a nejvyšší možný. Zvedá ho Pokročilá dílna na Základně, nad ním je všechno dražší.',
-'mx.abil':'CO VĚŽ UMÍ','mx.abild':'Co už znáš, svítí. Zbytek tě teprve čeká.','mx.every':'každé 10. patro','mx.guard':'Dokud letí, věž dostává slabší zásahy. Zničeno: {0}.',
+'mx.sf':'VĚŽE V SEKTORECH','mx.sfd':'Od 2. sektoru umí každá věž něco navíc, a to hned od 1. patra.','mx.abil':'CO UMÍ KAŽDÁ VĚŽ','mx.abild':'Co už znáš, svítí. Zbytek tě teprve čeká.','mx.every':'každé 10. patro','mx.guard':'Dokud letí, věž dostává slabší zásahy. Zničeno: {0}.',
 resume:'Pokračovat',pause:'Pozastavit','n.h':'NOVINKY VE VERZI {0}','n.v':'VERZE {0}',
 'sp.on':'Rychlost hry {0}×, nejvýš {1}×',
 'vt.on':'Testovací režim je zapnutý, najdeš ho dole.','vt.now':'Testovací režim zapnutý, najdeš ho dole.','vt.more':'Ještě {0}× klepni pro testovací režim.',
@@ -888,7 +906,10 @@ resume:'Pokračovat',pause:'Pozastavit','n.h':'NOVINKY VE VERZI {0}','n.v':'VERZ
 'm.30':'Za strážní lodě zničené už dřív máš <b>{0} {1}</b>. Sestavíš z nich <b>prototypy</b> v Laboratoři.',
 'm.22':'Některá vylepšení v <b>Dílně</b> se teď odemykají natrvalo za krystaly.','m.22b':' Co jsi měl v posledním útoku, zůstává odemčené: {0}.',
 'm.mig':'Vítej ve vesmírné verzi. Za postup ze starší verze dostáváš <b>{0} {1}</b>.',
-news:[{v:'4.1.2',l:['Zpráva o chybě teď uvádí správnou plynulost hry i krátce po začátku boje. Dřív ukazovala víc snímků za vteřinu, než hra opravdu měla.']},
+news:[{v:'4.2.0',l:['<b>Každý sektor je jiný.</b> Od 2. sektoru umí každá věž něco svého: kryje se štítem, schová se za asteroidy, vyšle stíhačky, uletí ti nebo odrazí paprsky zpátky.',
+'Co věž umí a co na ni platí, ukáže <b>otazník</b> u jejího jména. Najdeš ho v hlavní nabídce i v pauze.',
+'Superzbraně toho zmůžou víc. EMP věž vypne úplně a Orbitální úder smete všechno, co kolem ní létá.']},
+{v:'4.1.2',l:['Zpráva o chybě teď uvádí správnou plynulost hry i krátce po začátku boje. Dřív ukazovala víc snímků za vteřinu, než hra opravdu měla.']},
 {v:'4.1.1',l:['Když z Nastavení pošleš chybu nebo nápad, zpráva teď sama řekne víc o tvém zařízení a o hře. Opravy pak půjdou rychleji.']},
 {v:'4.1.0',l:['V Dílně jde teď nakupovat i <b>nad strop</b>, jen o dost dráž. Kredity už na konci útoku neleží ladem. A strop zvedneš za krystaly rovnou v boji.',
 '<b>Nakoupit naráz:</b> když máš krystaly aspoň na deset nákupů, stačí na Základně nebo po útoku pár klepnutí. Než zaplatíš, uvidíš seznam.',
@@ -1013,7 +1034,8 @@ lname:'English',loc:'en-US',dc:'.',pc:'%',big:['k','M','B','T'],
 'Hits on the tower give <b>credits</b>. In the <b>Workshop</b> they boost the fleet until the attack ends.',
 'Floors you take give <b>crystals</b>. At the <b>Base</b> they buy new ships and permanent upgrades.',
 'Lost ships and a long fight for one floor cost <b>morale</b>. At zero the attack ends and you start a new, stronger one.',
-'Every 10th floor is protected by a <b>guard ship</b>. After floor 25 the next <b>sector</b> opens, and with the second one the <b>Lab</b>.'],
+'Every 10th floor is protected by a <b>guard ship</b>. After floor 25 the next <b>sector</b> opens, and with the second one the <b>Lab</b>.',
+'Every sector has a different tower. The <b>pause</b> window and the main menu show what it does and what works against it.'],
 'help.first':[
 'Your fleet attacks on its own. You make it stronger.',
 'Hits on the tower give <b>credits</b>. Spend them in the <b>Workshop</b>.',
@@ -1069,6 +1091,18 @@ ctyri:{n:'Four cannons',d:'The tower fires four cannons'},
 dvojice:{n:'Two guard ships',d:'From floor 70 on, two guard ships protect the tower'},
 paprsky:{n:'Two beams',d:'The tower sweeps two beams around itself'},
 salva:{n:'Two missiles',d:'The tower launches two missiles at once'}},
+sf:{
+zak:{n:'Basic tower',d:'It does only what every tower does.',h:''},
+oto:{n:'Turning shield',d:'A shield covers half of the tower. It turns and stops your shots.',h:'EMP turns the shield off and superweapons go right through it. A drone that hits it breaks it for a moment.'},
+pas:{n:'Asteroid belt',d:'Long-range shots can’t get past the rocks, so every ship has to fly right up to the tower.',h:'Toughness decides: Armor, Ship shields and Field repairs. The Orbital strike scatters the rocks, but they are back on the next floor.'},
+han:{n:'Hangar',d:'The tower sends out its own fighters. They hunt mostly the ships that shoot from afar.',h:'Only your own fighters can shoot them down. The Orbital strike wipes them all out and EMP stops them.'},
+vyh:{n:'Furnace',d:'Hulls melt near the tower. The closer the ship and the higher the floor, the faster.',h:'Field repairs matter most. EMP puts the furnace out for a while.'},
+let:{n:'Flying tower',d:'The tower races through space and slow ships can’t keep up.',h:'Engines matter most. Turbo helps for a while and EMP stops the tower.'},
+zrc:{n:'Mirror tower',d:'A third of lasers and beams bounce back. Frigates suffer the most.',h:'Missiles, bombs, drones and superweapons don’t bounce back. Missile cruisers pay off the most.'},
+dru:{n:'Repair bay',d:'Three satellites circle the tower and keep repairing it.',h:'The Orbital strike wipes them all out and EMP stops them. Guided missiles find them from anywhere. New ones soon arrive, though.'},
+ozv:{n:'Echo',d:'The tower answers every superweapon with the same one.',h:'Superweapons are still worth it. A tower shut down by EMP can’t answer, so fire EMP first and the others right after it.'},
+pro:{n:'Shifting tower',d:'Every five floors it does something different. It goes through everything the towers in sectors 2 to 9 can do.',h:'The line below the tower’s health says what comes next. The pause window says what works against what it does right now.'}},
+'sf.now':'The tower changes: {0}','sf.what':'{0}: what the tower does','sf.is':'Right now it is the {0}.','sf.un':'Unlock {0} at the Base first.','sf.tip':'WHAT WORKS AGAINST IT','sf.hp':'On floor 25 it has {0}× the health of the tower in sector 1. It gives {1}× the crystals.','sf.echo':{uder:'THE TOWER STRIKES BACK',emp:'YOUR FLEET IS STUNNED',turbo:'THE TOWER FIRES FASTER',oprava:'THE TOWER REPAIRED ITSELF'},
 ru:{
 sila:{n:'Weapon power',d:'All ships hit harder.'},
 palba:{n:'Fire rate',d:'Ships fire more often.'},
@@ -1104,14 +1138,14 @@ u_rak:{n:'Missile cruisers',d:'Fire a salvo of four missiles that hit the tower 
 u_mat:{n:'Motherships',d:'Huge ships that launch drones. At most two fly at once.'}},
 sw:{
 uder:{n:'Orbital strike',sh:'Strike',d:'A beam strikes from orbit and takes a share of the health the floor has left.',ad:'The beam takes a bigger share of the remaining health.'},
-emp:{n:'EMP',sh:'EMP',d:'An electromagnetic pulse knocks out the tower. It stops firing for a while.',ad:'The tower stays down longer.'},
+emp:{n:'EMP',sh:'EMP',d:'An electromagnetic pulse shuts the tower down completely for a while, so it can’t fire.',ad:'The tower stays down longer.'},
 turbo:{n:'Turbo',sh:'Turbo',d:'The whole fleet fires and flies faster for 8 seconds.',ad:'Ships fire even faster during turbo.'},
 oprava:{n:'Repair wave',sh:'Repair',d:'Repairs every ship and restores some morale.',ad:'Restores more morale.'}},
 rs:{
 zbr:{n:'Better weapons',d:'All ships hit harder.'},
 tru:{n:'Better hulls',d:'All ships last longer.'},
 vyd:{n:'Crew stamina',d:'In a long fight for one floor the crews get tired later.'},
-lov:{n:'Guard hunters',d:'Harder hits on guard ships.'},
+lov:{n:'Guard hunters',d:'Harder hits on guard ships and anything else the tower sends out.'},
 vln:{n:'Stabilizers',d:'The tower’s shockwave hurts ships less and pushes them less.'},
 pru:{n:'Piercing rounds',d:'The tower’s shield stops a smaller share of your hits.'},
 kla:{n:'Decoys',d:'The tower’s missiles hurt ships less.'},
@@ -1206,7 +1240,7 @@ unlock:'Unlock','s.join':'These ships then join the fleet.','s.rkt':'Missile typ
 'o.crtd':'Glow, scanlines and afterglow. Turn it off on a slower phone.','o.game':'GAME','o.auto':'Auto superweapons',
 'o.autod':'A charged superweapon fires on its own. You can still tap it to fire.',
 'o.fly':'Flight down the tower','o.flyd':'At the start of an attack the camera dives down along the tower. Tap to skip it.',
-'fl.new':'new tower, {0}× the health on floor 25','fl.cr':'gives {0}× the crystals','fl.goal':'Take floor 25 to open the next tower.','fl.rec':'record {0}','fl.skip':'tap to skip',
+'fl.cr':'gives {0}× the crystals','fl.goal':'Take floor 25 to open the next tower.','fl.rec':'record {0}','fl.skip':'tap to skip',
 'o.next':'Next attack on its own','o.nextd':'After an attack the next one starts in 10 seconds. Tap to stop it.','o.wake':'Keep the screen on','o.waked':'The screen stays on during an attack. While paused and after the attack it turns off as usual.','o.quit':'End attack',
 'o.sound':'SOUND','o.snd':'Sound','o.sndd':'8-bit sounds of shots and explosions.',
 'o.vib':'Vibration','o.vibd':'The phone vibrates when a floor is taken.','rp.row':'Report a bug or an idea','rp.rowd':'The game version and your device are filled in for you.','rp.open':'Write','rp.h':'BUG OR IDEA',
@@ -1222,7 +1256,7 @@ unlock:'Unlock','s.join':'These ships then join the fleet.','s.rkt':'Missile typ
 'o.imp':'Paste code','o.impd':'Replaces the progress on this device with the progress from the code.','o.paste':'Paste','o.devt':'Test mode',
 'o.devd':'Hides this section. Turn it back on with 7 taps on the Game version row.','o.off':'Turn off',
 on:'On',offv:'Off','o.really':'Really?',
-'sn.1':'The basic difficulty.','sn.n':'The tower toughens faster here, with {0}× the health on floor 25. It gives {1}× the crystals.',
+'sn.1':'The basic tower. It does only what every tower does.','sn.n':'{0}: {1} It gives {2}× the crystals.',
 
 lv:'level {0}','lv.of':'level {0} of {1}','lv.inf':'level {0}, no cap','lv.max':'{0} (max)','lv.done':'done','lv.ov':'The cap is {0}. Every level above it costs a lot more.','lv.capw':'This is the top in the challenge.','lv.capb':'cap','l.cap':'Raises the cap of every upgrade. It stays yours for good.',
 
@@ -1232,7 +1266,7 @@ lv:'level {0}','lv.of':'level {0} of {1}','lv.inf':'level {0}, no cap','lv.max':
 'mx.eq':'EQUIPMENT','mx.eqd':'Tap a row to see the top levels.','mx.ships':'Ships','mx.perm':'Permanent upgrades','mx.sw':'Superweapons','mx.ws':'Workshop upgrades unlocked',
 'mx.lab':'Research','mx.pro':'Prototypes','mx.labo':'The Lab opens with sector 2.','mx.top':'top level: {0}','mx.inf':'no cap, it only gets pricier','mx.lock':'locked',
 'mx.wsd':'The Workshop cap now and the highest possible one. Advanced workshop at the Base raises it. Above it, everything costs more.',
-'mx.abil':'WHAT THE TOWER CAN DO','mx.abild':'What you’ve already met is lit up. The rest is still ahead.','mx.every':'every 10th floor','mx.guard':'Until it falls, the tower takes weaker hits. Destroyed: {0}.',
+'mx.sf':'TOWERS BY SECTOR','mx.sfd':'From sector 2 on, every tower has something extra, right from floor 1.','mx.abil':'WHAT EVERY TOWER CAN DO','mx.abild':'What you’ve already met is lit up. The rest is still ahead.','mx.every':'every 10th floor','mx.guard':'Until it falls, the tower takes weaker hits. Destroyed: {0}.',
 resume:'Resume',pause:'Pause','n.h':'WHAT’S NEW IN {0}','n.v':'VERSION {0}',
 'sp.on':'Game speed {0}×, up to {1}×',
 'vt.on':'Test mode is on, you’ll find it below.','vt.now':'Test mode is now on, you’ll find it below.','vt.more':'Tap {0} more times for test mode.',
@@ -1246,7 +1280,10 @@ resume:'Resume',pause:'Pause','n.h':'WHAT’S NEW IN {0}','n.v':'VERSION {0}',
 'm.30':'For the guard ships you’ve already destroyed you have <b>{0} {1}</b>. Build <b>prototypes</b> from them in the Lab.',
 'm.22':'Some <b>Workshop</b> upgrades now unlock for good with crystals.','m.22b':' What you had in your last attack stays unlocked: {0}.',
 'm.mig':'Welcome to the space version. For your progress in the older version you get <b>{0} {1}</b>.',
-news:[{v:'4.1.2',l:['Bug reports now show the right frame rate even shortly after a battle starts. Before, it looked higher than it really was.']},
+news:[{v:'4.2.0',l:['<b>Every sector is different.</b> From sector 2 on, each tower has its own trick: it hides behind a shield or asteroids, sends out fighters, flies away from you or bounces your beams back.',
+'The <b>question mark</b> next to the tower’s name shows what it does and what works against it. You’ll find it in the main menu and in the pause window.',
+'Superweapons can do more. EMP shuts the tower down completely and the Orbital strike wipes out everything that flies around it.']},
+{v:'4.1.2',l:['Bug reports now show the right frame rate even shortly after a battle starts. Before, it looked higher than it really was.']},
 {v:'4.1.1',l:['When you send a bug or an idea from Settings, the message now says more about your device and your game. That makes fixes faster.']},
 {v:'4.1.0',l:['The Workshop now sells upgrades <b>above the cap</b>, they just cost a lot more. Your credits no longer sit idle at the end of an attack. And you can raise the cap for crystals right in battle.',
 '<b>Buy all at once:</b> with crystals for ten or more upgrades, a few taps at the Base or after an attack buy them all. You see the list before you pay.',
@@ -1326,7 +1363,7 @@ news:[{v:'4.1.2',l:['Bug reports now show the right frame rate even shortly afte
 const $=i=>document.getElementById(i);
 const cv=$('cv'),cx=cv.getContext('2d'),field=$('field');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const KP='dobyj-vez-p2',KR='dobyj-vez-r2',KOLD='dobyj-vez-p1',VER='4.1.2';
+const KP='dobyj-vez-p2',KR='dobyj-vez-r2',KOLD='dobyj-vez-p1',VER='4.2.0';
 // Poslední tři chyby hry zůstanou v zařízení, ať je hráč může poslat v hlášení i po novém načtení stránky.
 const KE='dobyj-vez-err',errs=()=>{try{const l=JSON.parse(localStorage.getItem(KE)||'[]');return Array.isArray(l)?l:[]}catch(e){return []}};
 const eLog=m=>{m=String(m||'').slice(0,200);if(!m||/^(Script error|ResizeObserver)/.test(m))return;try{localStorage.setItem(KE,JSON.stringify([{m,at:Date.now(),v:VER}].concat(errs().filter(x=>x.m!==m)).slice(0,3)))}catch(e){}};
@@ -1430,12 +1467,17 @@ const TF={};for(const o of TRAITS)TF[o.id]=o.f;
 const SECH=[1,20,122,380,850,1550,2550,3900,5700,8000],SECK=[1,2,3,4,6,8,11,15,20,27];
 const secHp=s=>SECH[s-1],secCash=s=>1+.6*(s-1),secCr=s=>SECK[s-1];
 const SECN=SECH.length,HPL=[0,0],DML=[0,0];
+// Od druhého sektoru umí každá věž hned od 1. patra jednu věc navíc (popisy jsou v textech pod sf), poslední ji po SFN patrech střídá. V prvním sektoru a ve výzvě týdne nic z toho není.
+// SFH a SFD = kolikrát víc nebo míň života a síly má kvůli tomu věž, ať je sektor zhruba stejně těžký, jako by nic navíc neuměla. Hodnoty jsou ze simulace: každá věž přeje jiným lodím, takže někde musí přidat a jinde ubrat.
+const SFO=['oto','pas','han','vyh','let','zrc','dru','ozv'],SFH={oto:.75,pas:1.4,han:.92,vyh:.97,let:.98,zrc:1.45,dru:.5,ozv:.66},SFD={pas:.57},SFN=5;
+const sfHp=s=>secHp(s)*(SFH[sfOf(s,25)]||1);
+const sfOf=(s,f=1)=>s<2?'':SFO[s<SECN?s-2:Math.floor((f-1)/SFN)%SFO.length],sfKey=s=>s<2?'zak':s<SECN?SFO[s-2]:'pro';
 for(let f=2;f<=5000;f++){const e=Math.exp(-(f-1)/25);HPL[f]=HPL[f-1]+Math.log(1.043+.27*e);DML[f]=DML[f-1]+Math.log(1.02+.15*e)}
 const lgf=(A,f,a)=>f<=5000?A[f]:A[5000]+(f-5000)*Math.log(a);
 const secUp=(f,s)=>Math.log(secHp(s))*Math.min(1,(f-1)/24);
-const towerHp=(f,s)=>Math.round(260*Math.exp(lgf(HPL,f,1.043)+secUp(f,s))*kx('th'));
+const towerHp=(f,s)=>Math.round(260*Math.exp(lgf(HPL,f,1.043)+secUp(f,s))*kx('th')*(K?1:SFH[sfOf(s,f)]||1));
 const fHp=(f,s)=>Math.round(towerHp(f,s)*(isG(f)?1.3:1));
-const towerDmg=(f,s)=>9*Math.exp(lgf(DML,f,1.02)+.65*secUp(f,s))*kx('td');
+const towerDmg=(f,s)=>9*Math.exp(lgf(DML,f,1.02)+.65*secUp(f,s))*kx('td')*(K?1:SFD[sfOf(s,f)]||1);
 // Po kolika sekundách na jednom patře se posádky unaví. U strážní lodi mají dvakrát tolik času.
 const tireAt=f=>(60+3*lb('vyd'))*(isG(f)?2:1);
 const towerRate=f=>Math.max(.3,.982**(f-1));
@@ -1780,7 +1822,7 @@ addEventListener('appinstalled',()=>{insEv=null;opts()});
 
 /* ---------- zvuk a vibrace ---------- */
 let ac=null,mg=null,nbuf=null;const sl={};
-const GAP={las:.07,beam:.12,bomb:.15,shot:.09,die:.05,kam:.06,gbeam:.25,buy:.04,nest:.3,mis:.3,wave:.3,rak:.3,mine:.1};
+const GAP={las:.07,stit:.12,beam:.12,bomb:.15,shot:.09,die:.05,kam:.06,gbeam:.25,buy:.04,nest:.3,mis:.3,wave:.3,rak:.3,mine:.1};
 function audioOn(){
   if(P.snd===0)return;
   try{
@@ -1826,6 +1868,7 @@ function snd(k){
     case 'beam':tone(2200,1100,.1,'sawtooth',.014);break;
     case 'bomb':tone(320,90,.18,'square',.028);break;
     case 'nest':tone(500,900,.12,'triangle',.04);break;
+    case 'stit':tone(2600,1700,.05,'triangle',.014);break;
     case 'shot':tone(620,160,.09,'square',.024);break;
     case 'kam':noise(.14,.1,1400);break;
     case 'die':noise(.22,.12,1000);tone(420,70,.18,'square',.022);break;
@@ -1880,11 +1923,11 @@ const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.i
 // w = týden výzvy, jen když začíná výzva (K už je nastavené)
 function newRun(s,w){
   s=w?K.s:Math.max(1,Math.min(s||1,secMax()));
-  S={f:1,s,mx:0,hp:0,gold:0,mor:100,r:{},u:[],sp:.3,tc:1,cd:{},fx:{emp:0,turbo:0},wave:7,mis:4,it:10,pp:{c:6,t:0,a:0},mn:[],mt:4,rb:0,t:0,got:{f:0,cr:0},ft:0,ml:0,mf:0,b0:P.bs[s]||0,over:0,id:0,earned:0,g:null,ga:[0,2.1,4.2],st:{dmg:0,ln:0,lost:0,by:{}},vel:0,vc:2,ab:0};
+  S={f:1,s,mx:0,hp:0,gold:0,mor:100,r:{},u:[],sp:.3,tc:1,cd:{},fx:{emp:0,turbo:0,jam:0,br:0,par:0,ft:0},wave:7,mis:4,it:10,pp:{c:6,t:0,a:0},mn:[],mt:4,rb:0,t:0,got:{f:0,cr:0},ft:0,ml:0,mf:0,b0:P.bs[s]||0,over:0,id:0,earned:0,g:null,ga:[0,2.1,4.2],st:{dmg:0,ln:0,lost:0,by:{}},vel:0,vc:2,ab:0};
   if(w){S.w=w;S.b0=wkMine().b;S1=S}
   for(const w of SW)S.cd[w.id]=w.id==='uder'?8:Math.round(swCd(w.id)*.5);
   S.mx=S.hp=towerHp(1,s);S.gold=kx('sg',startGold());S.mor=maxMor();
-  sh=[];ar=[];bms=[];met=null;
+  sh=[];ar=[];bms=[];met=null;if(!K&&s>1)sfNew(sfOf(s));
 }
 
 /* ---------- uložení ---------- */
@@ -1912,7 +1955,7 @@ function saveP(){if(noSave||!wOk)return;P.ts=Date.now();try{localStorage.setItem
 // Rozehraný útok k uložení. Výzva se ukládá dovnitř běžného útoku (wr), takže starší verze hry na jiném zařízení prostě pokračuje běžným útokem.
 const runS=()=>S0?Object.assign({},S0,{wr:S1}):S;
 // Totéž bez lodí ve vzduchu, ať je uložení do účtu malé
-const slim=s=>s&&Object.assign({},s,{u:[]},s.wr?{wr:Object.assign({},s.wr,{u:[]})}:null);
+const slim=s=>s&&Object.assign({},s,{u:[]},s.en?{en:[]}:null,s.wr?{wr:Object.assign({},s.wr,{u:[]})}:null);
 function saveRun(){if(noSave||!wOk)return;saveP();try{localStorage.setItem(KR,JSON.stringify(runS()))}catch(e){}}
 function loadLS(){const o={};try{o.p=JSON.parse(localStorage.getItem(KP)||'null');o.r=JSON.parse(localStorage.getItem(KR)||'null')}catch(e){}return o}
 const okRun=r=>r&&typeof r.f==='number'&&typeof r.s==='number'&&Array.isArray(r.u)&&r.cd&&r.fx&&r.r&&r.got&&Array.isArray(r.ga);
@@ -1952,6 +1995,100 @@ function velStep(dt){
   S.vel=0;S.vc-=dt;
   if(S.vc<=0){const [x,y]=edge();S.vc=40;S.u.push(mkUnit('vel',x,y));S.vel=1;if(!S.vn){S.vn=1;text(TX,CY-48,t('c.vel'),C.fleet,1.8,22);snd('turbo')}}
 }
+/* ---------- čím je která věž zvláštní ---------- */
+// S.q = co věž v tomhle sektoru umí: id, a úhel (štít, pás, směr letu), t časovač, fl záblesk, L kameny, čekající družice nebo ozvěny. S.en = stíhačky věže (k 'o') a družice (k 'd').
+// EMP všechno kromě kamenů na chvíli vypne. V prvním sektoru a ve výzvě S.q není a nic se nepočítá.
+const SHR=46,SHW=1.5708,BLR=97,HTR=200,WND=46,SAT=3;
+const sfOn=id=>!K&&!!S.q&&S.q.id===id&&S.fx.emp<=0&&!(S.fx.br>0);
+const aDif=(a,b)=>{const x=(a-b)%6.2832;return x>3.1416?x-6.2832:x<-3.1416?x+6.2832:x};
+const enHp=k=>towerHp(S.f,S.s)*(k==='d'?.04:.016),rockHp=()=>towerHp(S.f,S.s)*.08;
+function sfNew(id){
+  S.q={id,a:Math.random()*6.2832,t:2,fl:0,f:S.f,x:0,y:0,L:[]};S.en=[];
+  if(id==='pas')for(let i=0;i<12;i++){const z=9+Math.random()*5,q=BLR+(Math.random()-.5)*14,h=rockHp();S.q.L.push({a:i*.5236+(Math.random()-.5)*.2,r:q,z,w:z/q,hp:h,mx:h,n:Math.floor(Math.random()*65536)})}
+  if(id==='dru')for(let i=0;i<SAT;i++)S.q.L.push({i,t:0});
+}
+function sfStep(dt){
+  const id=sfOf(S.s,S.f),on=S.fx.emp<=0;
+  if(!S.q||S.q.id!==id){const o=S.q&&S.f>1;sfNew(id);if(o){text(TX,CY-88,t('sf.now',t('sf')[id].n),C.foe,3.2,22);snd('charge')}}
+  const q=S.q;if(!S.en)S.en=[];
+  if(q.fl>0)q.fl=Math.max(0,q.fl-dt);
+  // Na dalším patře vydrží kameny, stíhačky i družice úměrně víc a rozbité kameny jsou zpátky.
+  if(q.f!==S.f){q.f=S.f;const m=(o,h)=>{o.hp=o.g?h:h*o.hp/o.mx;o.mx=h;o.g=0};if(id==='pas')for(const o of q.L)m(o,rockHp());for(const e of S.en)m(e,enHp(e.k))}
+  if(id==='oto'){if(sfOn('oto'))q.a+=.35*dt}
+  else if(id==='pas')q.a+=.09*dt;
+  else if(id==='let'){q.a+=.06*dt;if(on){q.x+=Math.cos(q.a)*WND*dt;q.y+=Math.sin(q.a)*WND*dt}}
+  else if(id==='han'){
+    if(!on)return;
+    q.t-=dt;
+    if(q.t<=0){q.t=8;const n=Math.min(12-S.en.length,S.f<10?3:S.f<25?4:5),h=enHp('o');for(let i=0;i<n;i++){const a=Math.random()*6.2832;S.en.push({k:'o',x:TX+Math.cos(a)*26,y:CY+Math.sin(a)*26,a,dir:i%2?1:-1,hp:h,mx:h,cd:.5+Math.random()*.7})}if(n>0){q.fl=.6;snd('nest')}}
+    const rg=towerRng(S.f),d=.35*shieldMul();
+    for(const e of S.en){
+      // Loví hlavně lodě v dálce, na které věž sama nestřílí. Každý zásah vezme lodi třetinu života, štíty lodí to zmírní.
+      let u=null,b=1e9;for(const v of S.u){if(v.hp<=0)continue;const z=Math.hypot(v.x-e.x,v.y-e.y),l=Math.hypot(v.x-TX,v.y-CY);if(l<rg&&z+(l<104?200:0)<b){b=z+(l<104?200:0);u=v}}if(b>=200)b-=200;
+      const x=u?u.x:TX+Math.cos(e.a+1)*60,y=u?u.y:CY+Math.sin(e.a+1)*60;
+      e.a+=aDif(Math.atan2(y-e.y,x-e.x)+(b<32?1.7*e.dir:0),e.a)*Math.min(1,6*dt);e.x+=Math.cos(e.a)*80*dt;e.y+=Math.sin(e.a)*80*dt;
+      e.cd-=dt;if(u&&b<50&&e.cd<=0){e.cd=1;u.hp-=u.mx*d;bms.push({x0:e.x,y0:e.y,x1:u.x,y1:u.y,l:.16,du:.16,c:C.foe,w:1.5})}
+    }
+  }
+  else if(id==='dru'){
+    q.L=q.L.filter(x=>{x.t-=dt;if(x.t>0)return true;const h=enHp('d');S.en.push({k:'d',i:x.i,x:TX,y:CY,hp:h,mx:h});return false});
+    for(let i=0;i<SAT;i++)if(!S.en.some(e=>e.i===i)&&!q.L.some(x=>x.i===i))q.L.push({i,t:9});
+    q.a+=.38*dt;for(const e of S.en){const a=q.a+e.i*2.0944;e.x=TX+Math.cos(a)*106;e.y=CY+Math.sin(a)*100}
+    if(on)S.hp=Math.min(S.mx,S.hp+S.mx*.003*S.en.length*dt);
+  }
+  else if(id==='ozv')q.L=q.L.filter(x=>(x.t-=dt)>0||(echo(x.id),false));
+}
+// Co stojí střele v cestě k věži: štít nebo kámen. a = směr od věže, d = odkud střela letí. Vrátí, jak daleko od středu skončí (r), a u kamene i který to je (o).
+function inWay(a,d){
+  const q=S.q;if(K||!q)return null;
+  if(q.id==='oto')return sfOn('oto')&&Math.abs(aDif(a,q.a))<SHW?{r:SHR}:null;
+  if(q.id==='pas'&&d>BLR+7)for(const o of q.L)if(!o.g&&Math.abs(aDif(a,o.a+q.a))<o.w)return {r:o.r,o};
+  return null;
+}
+// Zásah do štítu nic neubere. Kámen se drolí a platí se za něj jako za zásah věže.
+function hitWay(b,d,x,y,k){
+  if(S.over)return;
+  const o=b.o;if(o&&o.g){hitTower(d,x,y,k);return}
+  if(S.q)S.q.fl=.12;
+  if(!o){if(Math.random()<.3)spark(x,y,1,C.foe);snd('stit');return}
+  const w=Math.min(d,o.hp);dealt(w,k);earn(w*.3*goldMul());o.hp-=d;if(Math.random()<.25)spark(x,y,2,C.dim);
+  if(o.hp<=0){crumble(o);snd('die')}
+}
+function crumble(o){o.g=1;const a=o.a+S.q.a;boom(TX+Math.cos(a)*o.r,CY+Math.sin(a)*o.r,9,C.dim,0)}
+// Zrcadlová věž: třetina laserů a paprsků se vrátí do lodi, která střílela, a vezme jí čtvrtinu života
+function mirror(u){
+  if(S.over||!S.q)return;
+  S.q.fl=.15;const d=Math.hypot(u.x-TX,u.y-CY)||1;bms.push({x0:TX+(u.x-TX)/d*37,y0:CY+(u.y-CY)/d*37,x1:u.x,y1:u.y,l:.18,du:.18,c:C.foe,w:1.8});snd('stit');
+  if(u.hp>0)u.hp-=u.mx*.25;
+}
+// Na stíhačky věže stačí jen tvoje stíhačky a velitelská loď, družice trefí všichni
+const QCK={stih:1,vel:1};
+function enPick(u,Q){
+  let b=Q,m=Q?Math.hypot(Q.x-u.x,Q.y-u.y):1e9;
+  for(const e of S.en){if(e.hp<=0||e.k==='o'&&!QCK[u.k])continue;const z=Math.hypot(e.x-u.x,e.y-u.y);if(z<m){m=z;b=e}}
+  return b;
+}
+function hitEn(e,d,k){
+  if(e.hp<=0||S.over)return;
+  d*=1+.1*lb('lov');const w=Math.min(d,e.hp);dealt(w,k);earn(w*.3*goldMul());e.hp-=d;if(e.hp>0)return;
+  const s=e.k==='d';earn((s?3:1)*S.f*goldMul());boom(e.x,e.y,s?14:7,s?C.gold:C.foe,s?1:0);snd('die');
+}
+// Orbitální úder smete všechno, co kolem věže létá: stíhačky, družice i kameny
+function sweep(){
+  if(S.over)return;
+  for(const e of S.en)hitEn(e,1e99,'sw');
+  if(S.q.id==='pas')for(const o of S.q.L)if(!o.g)crumble(o);
+}
+// Ozvěna: věž odpoví na superzbraň stejnou, jen když je vypnutá EMP, tak mlčí. Úder zasáhne lodě v dosahu, EMP je na chvíli zastaví, turbo zrychlí palbu věže a oprava jí vrátí část života.
+const ECT={uder:()=>1.8,emp:()=>swPow('emp')+.4,turbo:()=>8.4,oprava:()=>1.6};
+function echo(id){
+  if(S.over)return;
+  const rg=towerRng(S.f);S.q.fl=.5;text(TX,CY-48,t('sf.echo')[id],C.foe,1.8,22);
+  if(id==='uder'){const d=.95*shieldMul();for(const u of S.u)if(Math.hypot(u.x-TX,u.y-CY)<rg)u.hp-=u.mx*d;rings.push({x:TX,y:CY,t:0,du:.5,r0:24,r1:rg,c:C.foe,w:3});shake=RM?0:.4;snd('boom')}
+  else if(id==='emp'){S.fx.par=3;rings.push({x:TX,y:CY,t:0,du:.6,r0:24,r1:rg,c:C.foe,w:2});snd('emp')}
+  else if(id==='turbo'){S.fx.ft=6;snd('turbo')}
+  else{S.hp=Math.min(S.mx,S.hp+S.mx*.2);for(let i=0;i<2;i++)rings.push({x:TX,y:CY,t:-.12*i,du:.6,r0:90,r1:28,c:C.foe,w:2});snd('heal')}
+}
 function earn(g){S.gold+=g;S.earned+=g;stq().gold+=g}
 function dealt(d,k){S.st.dmg+=d;stq().dmg+=d;if(k)S.st.by[k]=(S.st.by[k]||0)+d}
 function hitGuard(d,k){if(!S.g||S.over)return;d*=1+.1*lb('lov');dealt(Math.min(d,Math.max(0,S.g.hp)),k);S.g.hp-=d}
@@ -1983,7 +2120,7 @@ function floorDown(){
 // Proč útok skončil: q = ukončil ho hráč, t = vypršel čas výzvy, w = skončil její týden, g = strážní loď, u = únava posádek, z = ztracené lodě
 function endRun(q){
   S.over=1;S.why=q||(S.g?'g':S.mf>S.ml?'u':'z');stq().runs++;S.od=K?0:opens();sh=[];ar=[];bms=[];met=null;S.mn=[];S.pp.t=0;
-  setPause(false);if(K)wkDone();else showEnd(1);snd('end');vib([100,60,100]);saveRun();opts();
+  if(S.en)S.en=[];setPause(false);if(K)wkDone();else showEnd(1);snd('end');vib([100,60,100]);saveRun();opts();
 }
 function spawnGuard(){
   const two=S.f>=TF.dvojice,m=towerHp(S.f,S.s)*(two?.5:.3);
@@ -2014,17 +2151,25 @@ function guardStep(G,dt){
 function fire(u,T,tg,dd,cr,d){
   u.at=.15;
   const nx=u.x+Math.cos(u.a)*7,ny=u.y+Math.sin(u.a)*7;
-  let x1,y1;
-  if(tg){x1=tg.x;y1=tg.y}else{x1=TX-(TX-u.x)/d*24;y1=CY-(CY-u.y)/d*24}
-  if(T.wp==='las'){ar.push({x0:nx,y0:ny,x1,y1,t:0,du:.2,d:dd,g:tg?1:0,k:0,s:u.k});snd('las')}
-  else if(T.wp==='beam'){bms.push({x0:nx,y0:ny,x1,y1,l:.14,du:.14,c:C.fleet,w:cr?2.6:1.4});if(tg)hitGuard(dd,u.k);else hitTower(dd,x1,y1,u.k);snd('beam')}
-  else if(T.wp==='bomb'){ar.push({x0:nx,y0:ny,x1,y1,t:0,du:.6,d:dd,g:tg?1:0,k:1,s:u.k});snd('bomb')}
+  let x1,y1,b=null,mi=0;
+  // q = družice nebo stíhačka věže, b = štít nebo kámen v cestě, mi = zrcadlo střelu vrátí
+  const q=tg&&tg.k?tg:0,ua=S.q&&!tg?Math.atan2(u.y-CY,u.x-TX):0;
+  if(tg){x1=tg.x;y1=tg.y}else{
+    if(S.q&&T.wp!=='rak'){b=inWay(ua,d);mi=(T.wp==='las'||T.wp==='beam')&&sfOn('zrc')&&Math.random()<1/3?u:0}
+    const r=b?b.r:24;x1=TX-(TX-u.x)/d*r;y1=CY-(CY-u.y)/d*r;
+  }
+  if(T.wp==='las'){ar.push({x0:nx,y0:ny,x1,y1,t:0,du:.2,d:dd,g:tg?1:0,k:0,s:u.k,q,b,mi});snd('las')}
+  else if(T.wp==='beam'){bms.push({x0:nx,y0:ny,x1,y1,l:.14,du:.14,c:C.fleet,w:cr?2.6:1.4});if(q)hitEn(q,dd,u.k);else if(tg)hitGuard(dd,u.k);else if(b)hitWay(b,dd,x1,y1,u.k);else if(mi)mirror(u);else hitTower(dd,x1,y1,u.k);snd('beam')}
+  else if(T.wp==='bomb'){ar.push({x0:nx,y0:ny,x1,y1,t:0,du:.6,d:dd,g:tg?1:0,k:1,s:u.k,q,b});snd('bomb')}
   else if(T.wp==='rak'){
-    const rk=rkt(),gd=!!S.g&&(rk==='nav'||!!tg),m=rk==='trist'?1.4:rk==='rus'?.8:gd?1:1.15,px=-Math.sin(u.a),py=Math.cos(u.a),gt=gd?tg||gNear(S.g,u):null;
+    // Naváděné rakety si najdou strážní loď i družici kdekoli a kameny obletí.
+    const rk=rkt(),eq=q||(!S.g&&rk==='nav'&&S.en&&S.en.length?enPick(u,null):0),gd=!eq&&!!S.g&&(rk==='nav'||!!tg),m=eq&&rk==='nav'?1.8:rk==='trist'?1.4:rk==='rus'?.8:gd?1:1.15,px=-Math.sin(u.a),py=Math.cos(u.a),gt=eq||(gd?tg||gNear(S.g,u):null);
     for(let i=0;i<4;i++){
-      let ex,ey;if(gd){ex=gt.x;ey=gt.y}else{const a=Math.random()*6.283;ex=TX+Math.cos(a)*21;ey=CY+Math.sin(a)*21}
+      let ex,ey,w=null;if(gt){ex=gt.x;ey=gt.y}else{
+        const a=Math.random()*6.283,p=S.q&&S.q.id==='pas',v=p?ua+(i-1.5)*.14:a;w=S.q&&!(p&&rk==='nav')?inWay(v,d):null;
+        ex=TX+Math.cos(w?v:a)*(w?w.r:21);ey=CY+Math.sin(w?v:a)*(w?w.r:21)}
       const o=(i-1.5)*34+(Math.random()-.5)*14;
-      ar.push({x0:nx,y0:ny,cx:(nx+ex)/2+px*o,cy:(ny+ey)/2+py*o,x1:ex,y1:ey,t:-i*.09,du:.85,d:dd*m,g:gd?1:0,gb:gd&&gt===S.g.b?1:0,k:2,rk,s:'rak'});
+      ar.push({x0:nx,y0:ny,cx:(nx+ex)/2+px*o,cy:(ny+ey)/2+py*o,x1:ex,y1:ey,t:-i*.09,du:.85,d:dd*m,g:gd?1:0,gb:gd&&gt===S.g.b?1:0,k:2,rk,s:'rak',q:eq,b:w});
     }
     snd('rak');
   }
@@ -2038,6 +2183,7 @@ function cast(w){
   else if(w.id==='emp'){S.fx.emp=swPow('emp');rings.push({x:TX,y:CY,t:0,du:.6,r0:4,r1:160,c:C.fleet,w:2.5});snd('emp');vib(30);text(TX,CY-48,t('c.emp'),C.fleet,1.5,24)}
   else if(w.id==='turbo'){S.fx.turbo=8;snd('turbo');text(TX,CY-48,t('c.turbo'),C.fleet,1.5,26)}
   else{for(const u of S.u)u.hp=u.mx;const m=swPow('oprava');S.mor=Math.min(maxMor(),S.mor+m);rings.push({x:TX,y:CY,t:0,du:.8,r0:30,r1:Math.hypot(W,H)/2,c:C.ok,w:2});snd('heal');text(TX,CY-48,t('v.mor',m),C.ok,1.6,23)}
+  if(!K&&S.q&&S.q.id==='ozv'&&(w.id==='emp'||S.fx.emp<=0)){const z=ECT[w.id]();S.q.L.push({id:w.id,t:z,z})}
   hud();
 }
 function autoCast(){
@@ -2080,12 +2226,17 @@ function mineStep(dt){
   }
   S.mn=S.mn.filter(m=>!m.done);
 }
+// Odpočet účinků: emp věž vypnutá, turbo, jam ruší rakety, br proražený štít, par ochromená flotila, ft věž střílí rychleji.
+// Vyjmenované jsou schválně. Procházení klíčů nutilo prohlížeč překládat celý krok boje pořád znovu a útok se pak počítal třikrát déle.
+const dn=(v,dt)=>v>dt?v-dt:0;
+function fxDown(f,dt){f.emp=dn(f.emp,dt);f.turbo=dn(f.turbo,dt);f.jam=dn(f.jam,dt);f.br=dn(f.br,dt);f.par=dn(f.par,dt);f.ft=dn(f.ft,dt)}
 function step(dt){
   if(S.over)return;
   S.t+=dt;
   for(const k in S.cd)S.cd[k]=Math.max(0,S.cd[k]-dt);
-  for(const k in S.fx)S.fx[k]=Math.max(0,S.fx[k]-dt);
+  fxDown(S.fx,dt);
   if(S.rb>0)S.rb=Math.max(0,S.rb-dt);
+  if(!K&&S.s>1)sfStep(dt);
   S.sp-=dt;
   if(S.sp<=0){if(S.u.length<fleetMax()){spawn();S.sp+=spawnInt()}else S.sp=.2}
   velStep(dt);
@@ -2098,12 +2249,16 @@ function step(dt){
   const ul=lv('urok');
   if(ul){S.it-=dt;if(S.it<=0){S.it+=10;earn(Math.min(S.gold*.01*ul,40*S.f*goldMul()))}}
   const dm=dmgMul(),sm=spdMul(),rf=rateMul(),G=S.g,reg=.01*lv('opravy'),ch=critCh(),cm=critMul();
+  // Co s loděmi dělá věž, která je něčím zvláštní: E cíle navíc, hot výheň, wx a wy proud kolem letící věže, par ochromení ozvěnou
+  const E=!K&&S.en&&S.en.length,blt=!K&&S.q&&S.q.id==='pas'&&S.q.L.filter(o=>!o.g).length>5,hot=sfOn('vyh')?Math.min(.3,.05+.005*S.f):0,wnd=sfOn('let'),wx=wnd?Math.cos(S.q.a)*WND*dt:0,wy=wnd?Math.sin(S.q.a)*WND*dt:0,par=S.fx.par>0;
   for(const u of S.u){
     if(u.hp<=0)continue;
     const T=UT[u.k];
     if(reg&&u.hp<u.mx)u.hp=Math.min(u.mx,u.hp+u.mx*reg*dt);
     if(u.at>0)u.at-=dt;
-    const dx=TX-u.x,dy=CY-u.y,d=Math.hypot(dx,dy)||1,Q=G?gNear(G,u):null;
+    if(par)continue;
+    if(wnd){u.x+=wx;u.y+=wy;if(u.x<-30)u.x=W+26;else if(u.x>W+30)u.x=-26;if(u.y<-30)u.y=H+26;else if(u.y>H+30)u.y=-26}
+    const dx=TX-u.x,dy=CY-u.y,d=Math.hypot(dx,dy)||1,Q0=G?gNear(G,u):null,Q=E?enPick(u,Q0):Q0;
     if(T.wp==='kam'){
       let tx=TX,ty=CY,hr=20,tg=null;
       if(Q&&Math.hypot(Q.x-u.x,Q.y-u.y)<55){tx=Q.x;ty=Q.y;hr=11;tg=Q}
@@ -2111,21 +2266,23 @@ function step(dt){
       u.a=Math.atan2(ey,ex);
       if(ed<hr){
         u.hp=0;u.boom=1;const sk=u.ch?'mat':'dron',dd=T.dmg*dm*shipA('dron')*(u.ch?shipA('mat'):1)*(Math.random()<ch?cm:1);
-        if(tg)hitGuard(dd,sk);else hitTower(dd,u.x,u.y,sk);
+        if(tg&&tg.k)hitEn(tg,dd,sk);else if(tg)hitGuard(dd,sk);else hitTower(dd,u.x,u.y,sk);
+        if(!tg&&S.q&&S.q.id==='oto'&&inWay(Math.atan2(u.y-CY,u.x-TX),d)){S.fx.br=1.2;snd('stit')}
         boom(u.x,u.y,6,C.fleet,0);snd('kam');
       }else{const v=Math.min(ed,T.spd*sm*dt);u.x+=ex/ed*v;u.y+=ey/ed*v}
       continue;
     }
-    const R=T.rng+u.ro,near=!!Q&&Math.hypot(Q.x-u.x,Q.y-u.y)<=T.rng+18;
+    const R=(blt?Math.min(T.rng,78):T.rng)+u.ro,near=!!Q&&Math.hypot(Q.x-u.x,Q.y-u.y)<=T.rng+(Q.k==='o'?60:18);
     let ta;
     if(d>R+3){
       const ux=dx/d,uy=dy/d,mx=ux-uy*u.dir*.35,my=uy+ux*u.dir*.35,ml=Math.hypot(mx,my),v=Math.min(d-R,T.spd*sm*dt);
       u.x+=mx/ml*v;u.y+=my/ml*v;ta=near?Math.atan2(Q.y-u.y,Q.x-u.x):Math.atan2(my,mx);
     }else{
-      const v=T.spd*.28*sm*dt,k=Math.min(1,3*dt)*(d-R);
+      const v=T.spd*.28*sm*dt,k0=Math.min(1,3*dt)*(d-R),k=wnd?Math.max(-T.spd*sm*dt,Math.min(T.spd*sm*dt,k0)):k0;
       u.x+=-dy/d*u.dir*v+dx/d*k;u.y+=dx/d*u.dir*v+dy/d*k;
       ta=near?Math.atan2(Q.y-u.y,Q.x-u.x):Math.atan2(dy,dx);
     }
+    if(hot&&d<HTR)u.hp-=u.mx*hot*Math.min(1,(HTR-d)/100)*dt;
     const da=Math.atan2(Math.sin(ta-u.a),Math.cos(ta-u.a));u.a+=da*Math.min(1,7*dt);
     if(d<=R+6||near){
       u.cd-=dt*rf;
@@ -2134,7 +2291,7 @@ function step(dt){
   }
   if(G&&S.g===G)guardStep(G,dt);
   if(S.fx.emp<=0&&!S.over){
-    S.tc-=dt*(S.fx.jam>0?.65:1);
+    S.tc-=dt*(S.fx.jam>0?.65:1)*(S.fx.ft>0?2:1);
     if(S.tc<=0){
       const rg=towerRng(S.f);
       const c=S.u.filter(u=>u.hp>0).map(u=>[Math.hypot(u.x-TX,u.y-CY),u]).filter(a=>a[0]<=rg).sort((a,b)=>a[0]-b[0]).slice(0,guns(S.f));
@@ -2161,7 +2318,7 @@ function step(dt){
     if(S.f>=TF.paprsek)beamStep(dt);
     if(S.f>=TF.miny)mineStep(dt);
   }
-  const byId=new Map(S.u.map(u=>[u.id,u])),shm=shieldMul();
+  const byId=new Map(S.u.map(u=>[u.id,u])),shm=shieldMul(),roc=!K&&S.q&&S.q.id==='pas';
   for(const s of sh){
     const t=byId.get(s.id);if(t&&t.hp>0){s.tx=t.x;s.ty=t.y}
     s.px=s.x;s.py=s.y;
@@ -2171,23 +2328,27 @@ function step(dt){
       if(s.pl||s.m){for(const u of S.u)if(Math.hypot(u.x-s.tx,u.y-s.ty)<28)u.hp-=(u===t?s.d:s.d*.6)*shm;rings.push({x:s.tx,y:s.ty,t:0,du:.3,r0:3,r1:26,c:C.foe,w:1.2})}
       else if(t)t.hp-=s.d*shm;
       spark(s.tx,s.ty,s.m?8:2,C.foe);
-    }else{s.x+=dx/d*v;s.y+=dy/d*v}
+    }else{
+      s.x+=dx/d*v;s.y+=dy/d*v;
+      // Kámen zastaví i střelu věže, která letí ven na vzdálenou loď.
+      if(roc&&Math.hypot(s.px-TX,s.py-CY)<BLR&&Math.hypot(s.x-TX,s.y-CY)>=BLR&&inWay(Math.atan2(s.y-CY,s.x-TX),1e9)){s.done=1;spark(s.x,s.y,2,C.dim)}
+    }
   }
   sh=sh.filter(s=>!s.done);
   for(const a of ar){
-    if(a.k===2&&a.g&&S.g){const q=a.gb&&S.g.b||S.g;a.x1=q.x;a.y1=q.y}
+    if(a.k===2&&a.g&&S.g){const q=a.gb&&S.g.b||S.g;a.x1=q.x;a.y1=q.y}else if(a.q){a.x1=a.q.x;a.y1=a.q.y}
     a.t+=dt/a.du;
     if(a.t>=1){
       a.done=1;
-      if(a.g)hitGuard(a.d,a.s);else hitTower(a.d,a.x1,a.y1,a.s);
+      if(a.q)hitEn(a.q,a.d,a.s);else if(a.g)hitGuard(a.d,a.s);else if(a.b)hitWay(a.b,a.d,a.x1,a.y1,a.s);else if(a.mi)mirror(a.mi);else hitTower(a.d,a.x1,a.y1,a.s);
       if(a.k===1)boom(a.x1,a.y1,5,C.fleet,0);
-      else if(a.k===2){boom(a.x1,a.y1,a.rk==='trist'?9:3,C.fleet,0);if(a.rk==='rus'&&!a.g)S.fx.jam=Math.min(3,(S.fx.jam||0)+.45)}
+      else if(a.k===2){boom(a.x1,a.y1,a.rk==='trist'?9:3,C.fleet,0);if(a.rk==='rus'&&!a.g&&!a.q&&!a.b)S.fx.jam=Math.min(3,(S.fx.jam||0)+.45)}
     }
   }
   ar=ar.filter(a=>!a.done);
   if(met){
     met.t+=dt;
-    if(met.t>=.55&&!met.hit){met.hit=1;const p=swPow('uder')/100;if(S.g)hitGuard(S.g.hp*p,'sw');hitTower(S.hp*p,TX,CY,'sw');boom(TX,CY,30,C.fleet,1);shake=RM?0:.5;snd('boom');vib(50)}
+    if(met.t>=.55&&!met.hit){met.hit=1;const p=swPow('uder')/100;if(S.g)hitGuard(S.g.hp*p,'sw');hitTower(S.hp*p,TX,CY,'sw');boom(TX,CY,30,C.fleet,1);if(!K&&S.q)sweep();shake=RM?0:.5;snd('boom');vib(50)}
     if(met.t>1.1)met=null;
   }
   S.u=S.u.filter(u=>{
@@ -2198,6 +2359,7 @@ function step(dt){
     return false;
   });
   if(S.g&&S.g.hp<=0)guardDown();
+  if(E)S.en=S.en.filter(e=>e.hp>0);
   if(P.auto)autoCast();
   if(S.mor<=0&&!S.over){if(xb('smy')&&!S.lp)timeLoop();else{S.mor=0;endRun()}}
   if(K&&!S.over){
@@ -2247,7 +2409,7 @@ function recen(){
   if(!S||S.ox===TX&&S.oy===CY)return;
   if(S.ox!==undefined){
     const x=TX-S.ox,y=CY-S.oy,m=o=>{for(const k of ['x','px','tx','x0','x1','cx'])if(k in o)o[k]+=x;for(const k of ['y','py','ty','y0','y1','cy'])if(k in o)o[k]+=y};
-    for(const l of [S.u,S.mn,sh,ar,bms,parts,texts,rings])l.forEach(m);
+    for(const l of [S.u,S.mn,S.en||[],sh,ar,bms,parts,texts,rings])l.forEach(m);
     if(S.g){m(S.g);if(S.g.b)m(S.g.b)}
   }
   S.ox=TX;S.oy=CY;
@@ -2289,11 +2451,12 @@ function ngon(g,x,y,r,rot,n){g.beginPath();for(let i=0;i<n;i++){const a=rot+i*6.
 function drawShip(g,u){
   const T=UT[u.k],s=1.15;
   g.save();g.translate(u.x,u.y);g.rotate(u.a);g.scale(s,s);
-  g.strokeStyle=C.fleet;g.lineWidth=1.25/s;
+  const par=S.fx.par>0;
+  g.strokeStyle=par?C.dim:C.fleet;g.lineWidth=1.25/s;
   poly(g,SH[u.k]);g.stroke();
   const ex=SH2[u.k];
   if(ex){g.beginPath();for(const l of ex){g.moveTo(l[0][0],l[0][1]);g.lineTo(l[1][0],l[1][1])}g.stroke()}
-  const fl=(S.fx.turbo>0?8:3.5)+Math.random()*3;
+  const fl=par?0:(S.fx.turbo>0?8:3.5)+Math.random()*3;
   g.globalAlpha=.7;g.beginPath();
   for(const t of TAIL[u.k]){g.moveTo(t[0],t[1]);g.lineTo(t[0]-fl,t[1])}
   g.stroke();g.globalAlpha=1;
@@ -2336,6 +2499,71 @@ function drawGuard(g,q,G,now){
   g.lineWidth=1;g.globalAlpha=.35;g.beginPath();g.moveTo(q.x-w/2,q.y-21);g.lineTo(q.x+w/2,q.y-21);g.stroke();
   g.globalAlpha=1;g.lineWidth=2;g.beginPath();g.moveTo(q.x-w/2,q.y-21);g.lineTo(q.x-w/2+w*p,q.y-21);g.stroke();
 }
+/* ---------- čím je která věž zvláštní: kreslení ---------- */
+// Kámen: tvar určuje číslo n, takže je pořád stejný
+function rock(g,x,y,z,n,rot){g.beginPath();for(let i=0;i<8;i++){const a=rot+i*.7854,q=z*(.7+.3*(n>>i*2&3)/3);g[i?'lineTo':'moveTo'](x+Math.cos(a)*q,y+Math.sin(a)*q)}g.closePath()}
+function satel(g,x,y,k,now){
+  g.save();g.translate(x,y);g.scale(k,k);g.rotate(Math.sin(now*.8+x*.01)*.25);
+  g.fillStyle=C.bg;g.beginPath();g.rect(-4.5,-4.5,9,9);g.fill();g.stroke();
+  g.beginPath();g.moveTo(-2.4,0);g.lineTo(2.4,0);g.moveTo(0,-2.4);g.lineTo(0,2.4);for(const d of [-1,1]){g.moveTo(d*4.5,0);g.lineTo(d*7,0);g.rect(d*10-3,-3.4,6,6.8);g.moveTo(d*10,-3.4);g.lineTo(d*10,3.4)}g.stroke();g.restore();
+}
+// id = co věž umí. z = měřítko velké věže v hlavní nabídce (kreslí se kolem počátku a natěsno), na bojišti 0. A = jak moc je to vidět.
+function drawSf(g,id,now,z,A=1){
+  const q=z?null:S.q,x0=z?0:TX,y0=z?0:CY,off=!z&&(S.fx.emp>0||S.fx.br>0)&&id!=='pas',fl=q?q.fl:0,dk=off?.2+.25*Math.random():1;
+  const al=v=>{g.globalAlpha=Math.max(0,Math.min(1,v*A*dk))},w=v=>{g.lineWidth=z?Math.max(1.1/sc,v)/Math.sqrt(z):v},seg=(a,r1,r2,b=a)=>{g.moveTo(x0+Math.cos(a)*r1,y0+Math.sin(a)*r1);g.lineTo(x0+Math.cos(b)*r2,y0+Math.sin(b)*r2)};
+  g.save();g.strokeStyle=g.fillStyle=C.foe;
+  if(id==='oto'){
+    const a=z?now*.5:q.a,r=z?35:SHR,h=z?3:5;
+    al(1);w(3+fl*16);g.beginPath();g.arc(x0,y0,r,a-SHW,a+SHW);g.stroke();
+    al(.6);w(1);g.beginPath();g.arc(x0,y0,r+h,a-SHW,a+SHW);for(let i=0;i<=14;i++)seg(a-SHW+i*SHW/7,r,r+h);g.stroke();
+  }else if(id==='pas'){
+    g.strokeStyle=C.ink;g.fillStyle=C.bg;w(1.3);
+    if(z)for(let i=0;i<12;i++){const a=now*.12+i*.5236,p=35.5+(i*7%5-2)*.6;al(.85);rock(g,Math.cos(a)*p,Math.sin(a)*p,2.4+i*5%4*.45,i*9973+7,i+now*.3);g.fill();g.stroke()}
+    else for(const o of q.L)if(!o.g){
+      const a=o.a+q.a,x=x0+Math.cos(a)*o.r,y=y0+Math.sin(a)*o.r,v=o.hp/o.mx,rt=o.n+now*.25;al(1);rock(g,x,y,o.z,o.n,rt);g.fill();al(.5+.4*v);g.stroke();
+      if(v<.7){g.beginPath();g.moveTo(x-o.z*.5,y-o.z*.2);g.lineTo(x,y+o.z*.1);g.lineTo(x+o.z*.15,y+o.z*.55);if(v<.35){g.moveTo(x,y+o.z*.1);g.lineTo(x+o.z*.5,y-o.z*.4)}g.stroke()}
+    }
+  }else if(id==='han'){
+    // Na plášti jsou čtyři vrata, stíhačky věže jsou plné, ať se nepletou s flotilou
+    const r=z?33:34;al(.8+fl);w(1.4);g.beginPath();for(let i=0;i<4;i++){const a=i*1.5708+.7854+now*(z?.2:.1);seg(a-.16,r-3,r+2);seg(a+.16,r-3,r+2);seg(a-.16,r+2,r+2,a+.16)}g.stroke();
+    const f=(x,y,a,k)=>{g.save();g.translate(x,y);g.rotate(a);g.scale(k,k);g.beginPath();g.moveTo(6.5,0);g.lineTo(-4,-4.4);g.lineTo(-1.6,0);g.lineTo(-4,4.4);g.closePath();g.fill();g.restore()};
+    al(1);if(z)for(let i=0;i<5;i++){const a=-now*.55-i*1.2566;f(Math.cos(a)*37.5,Math.sin(a)*37.5,a-1.571,.5)}else for(const e of S.en)f(e.x,e.y,e.a,1);
+  }else if(id==='vyh'){
+    const r0=z?30:32,r1=z?42:HTR;w(1.2);
+    const nw=z?4:6;for(let i=0;i<nw;i++){const p=(now*(z?.3:.14)+i/nw)%1,r=r0+(r1-r0)*p,m=(z?.7:2.2)*(.4+p);al((z?.7:.6)*Math.sin(p*3.1416));g.beginPath();for(let j=0;j<=90;j++){const a=j*.06981,c=r+Math.sin(a*10+now*4+i*2)*m;g[j?'lineTo':'moveTo'](x0+Math.cos(a)*c,y0+Math.sin(a)*c)}g.stroke()}
+    al(.95);w(1.4);g.beginPath();for(let i=0;i<12;i++){const a=i*.5236+now*.25,l=(z?3.6:7)*(1+.45*Math.sin(now*8+i*2.4));seg(a-.13,r0-1,r0+l);seg(a+.13,r0-1,r0+l,a)}g.stroke();
+    if(!z){al(.45);w(1);g.setLineDash([2,6]);g.beginPath();g.arc(x0,y0,r1,0,6.283);g.stroke();g.setLineDash([])}
+  }else if(id==='let'){
+    // Věž letí proti směru a: za ní plamen motoru, kolem ní ubíhá prach
+    const a=z?1.9:q.a,c=Math.cos(a),n=Math.sin(a),X=z?52:W+60,Y=z?52:H+60,mx=z?now*30:q.x,my=z?now*30:q.y;
+    g.strokeStyle=C.ink;w(1);g.beginPath();al(.5);
+    for(let i=0;i<(z?16:30);i++){
+      const v=1.4+i%4*.35,l=(z?5:14)+i%5*(z?1.2:4);let x=(i*.6180+.13)%1*X*(z?2:1)+(z?c*mx:mx)*v,y=(i*.7549+.31)%1*Y*(z?2:1)+(z?n*my:my)*v;
+      if(z){x=(x%104+104)%104-52;y=(y%104+104)%104-52;const d=Math.hypot(x,y);if(d<31||d>50)continue}else{x=(x%X+X)%X-30;y=(y%Y+Y)%Y-30}
+      g.moveTo(x,y);g.lineTo(x-c*l,y-n*l);
+    }
+    g.stroke();
+    if(!off){g.strokeStyle=C.foe;al(1);w(1.6);const k=z?.42:1;g.beginPath();for(const [d,l] of [[0,30],[-.3,18],[.3,18]]){const L=l*k*(1+.16*Math.sin(now*31+d*9)+.1*Math.sin(now*47));seg(a+d-.11,30,30+L,a+d*.8);seg(a+d+.11,30,30+L,a+d*.8)}g.stroke()}
+  }else if(id==='zrc'){
+    // Osm zrcadel kolem pláště, po jednom se na nich zaleskne
+    const r=z?34:35.5,h=Math.floor(now*2)%8;
+    for(let i=0;i<8;i++){const a=now*.14+i*.7854;al(fl>0||i===h?1:.75);w(fl>0?3.4:i===h?2.6:1.9);g.beginPath();seg(a-.3,r,r,a+.3);g.stroke();al(.6);w(1);g.beginPath();for(const d of [-.16,0,.16])seg(a+d-.05,r+1.5,r+(z?4:5),a+d+.05);g.stroke()}
+  }else if(id==='dru'){
+    const L=z?[0,1,2].map(i=>{const a=now*.4+i*2.0944;return {x:Math.cos(a)*36.5,y:Math.sin(a)*36.5}}):S.en;
+    g.strokeStyle=C.gold;
+    for(const e of L){
+      const dx=e.x-x0,dy=e.y-y0,d=Math.hypot(dx,dy)||1;al(.6);w(1);g.setLineDash(z?[1.2,1.8]:[3,5]);g.lineDashOffset=-now*(z?8:26);g.beginPath();g.moveTo(e.x,e.y);g.lineTo(x0+dx/d*29,y0+dy/d*29);g.stroke();g.setLineDash([]);
+      al(1);w(z?1.3/.42:1.3);satel(g,e.x,e.y,z?.42:1,now);
+      if(!z&&e.hp<e.mx){w(2);g.beginPath();g.moveTo(e.x-9,e.y-12);g.lineTo(e.x-9+18*Math.max(0,e.hp/e.mx),e.y-12);g.stroke()}
+    }
+  }else if(id==='ozv'){
+    // Vlny na obě strany. Když věž chystá odpověď, naplňuje se kolem ní kruh.
+    const r=z?32:33;w(1.6);
+    for(let i=0;i<3;i++){const p=(now*.9-i*.28)%1;al(.25+.75*Math.max(0,1-p*1.6));for(const a of [0,3.1416]){g.beginPath();g.arc(x0,y0,r+i*(z?3.2:4.5),a-.5-i*.07,a+.5+i*.07);g.stroke()}}
+    if(q&&q.L.length){const e=q.L[0];al(1);w(2.4);g.beginPath();g.arc(x0,y0,51,-1.5708,-1.5708+6.2832*(1-Math.max(0,e.t)/e.z));g.stroke();al(.35);w(1);g.beginPath();g.arc(x0,y0,51,0,6.283);g.stroke()}
+  }
+  g.restore();g.globalAlpha=1;
+}
 // Těžební sonda: krouží těsně u věže a paprskem z ní těží
 function drawProbe(g,now){
   const a=now*.7,x=TX+Math.cos(a)*47,y=CY+Math.sin(a)*44;
@@ -2353,12 +2581,14 @@ let fly=null;
 const wrap=(g,x,f,w)=>{g.font=f;const o=[''];for(const q of x.split(' ')){const l=o[o.length-1],n=l?l+' '+q:q;if(l&&g.measureText(n).width>w)o.push(q);else o[o.length-1]=n}return o};
 const s01=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
 function flyGo(){
-  if(RM||P.fly===0)return;
-  const b=K?Math.floor(S.b0/100):P.bs[S.s]||0,n=b?Math.min(120,Math.max(40,Math.ceil((b+6)/10)*10)):100,du=b?1.5+n/200:3.8;
-  fly={t:0,du,n,b,a:b?0:.32};
+  // Věž, která umí něco navíc, se před prvním útokem představí i tomu, kdo v sektoru už rekord má (P.sx).
+  const nw=!K&&S.s>1&&!(P.sx||{})[S.s];if(nw){(P.sx=P.sx||{})[S.s]=1;saveP()}
+  if(RM||P.fly===0){if(nw)text(TX,CY-88,t('sf')[sfKey(S.s)].n,C.foe,3.2,24);return}
+  const b=K?Math.floor(S.b0/100):P.bs[S.s]||0,n=b?Math.min(120,Math.max(40,Math.ceil((b+6)/10)*10)):100,ti=nw||!b,du=!ti?1.5+n/200:!K&&S.s>1?5:3.8;
+  fly={t:0,du,n,b,a:ti?.32:0};
   parts=[];texts=[];rings=[];shake=flash=0;
   document.body.classList.add('fly');
-  if(!b)snd('sect');whoosh(fly.a*du,du*(1-fly.a));
+  if(ti)snd('sect');whoosh(fly.a*du,du*(1-fly.a));
 }
 function flyEnd(ok){
   if(!fly)return;fly=null;document.body.classList.remove('fly');
@@ -2409,23 +2639,27 @@ function drawFly(g,now){
   // 1. patro je už skutečná věž ze hry, jen natočená podle kamery. Na konci průletu sedí přesně na svém místě.
   const c0=pr(0,0,0),cx1=pr(28,0,0),cz1=pr(0,0,28);
   g.save();g.transform((cx1[0]-c0[0])/28,(cx1[1]-c0[1])/28,(cz1[0]-c0[0])/28,(cz1[1]-c0[1])/28,c0[0],c0[1]);g.translate(-TX,-CY);drawCit(g,now);g.restore();
+  if(land>0&&!K&&S.q)drawSf(g,S.q.id,now,0,land*land);
   // název nového sektoru nebo výzvy
   if(o.a){
-    const a=s01(q/.05)*(1-s01((q-.7)/.1)),s=S.s,Y=H*.66,nm=(K?wkR(S.w).n:t('h.sec',s)).toUpperCase(),L2=K?wrap(g,wkR(S.w).d,'21px VT323,monospace',Math.min(W-30,330)):s>1?[t('fl.new',fmt(secHp(s))),t('fl.cr',secCr(s))]:[t('fl.goal')];
+    const a=s01(q/.05)*(1-s01((q-.7)/.1)),s=S.s,nm=(K?wkR(S.w).n:t('h.sec',s)).toUpperCase(),o1=!K&&s>1&&t('sf')[sfKey(s)],fs=Math.max(21,Math.min(30,Math.round(16/sc))),L2=K||o1?wrap(g,K?wkR(S.w).d:o1.d,fs+'px VT323,monospace',Math.min(W-30,fs*15.7)):[t('fl.goal')];
+    if(o1){L2.unshift(o1.n);L2.push(t('fl.cr',secCr(s)))}
+    const Y=Math.min(H*.66,H-46-L2.length*(fs+1));
     const wr=(x,y,fo,c)=>{g.font=fo;g.lineWidth=6;g.strokeStyle=C.bg;g.strokeText(x,TX,y);g.fillStyle=c;g.fillText(x,TX,y)};
-    if(a>0){g.textAlign='center';g.globalAlpha=a;if(K)wr(t('wk.h'),Y-34,'12px "Press Start 2P",monospace',C.ok);wr(nm,Y,Math.min(27,Math.floor((W-24)/nm.length))+'px "Press Start 2P",monospace',C.ink);L2.forEach((x,i)=>wr(x,Y+31+i*22,'21px VT323,monospace',i&&!K?C.cry:C.ink));g.globalAlpha=a*.7;wr(t('fl.skip'),H-16,'17px VT323,monospace',C.dim)}
+    if(a>0){g.textAlign='center';g.globalAlpha=a;if(K)wr(t('wk.h'),Y-34,'12px "Press Start 2P",monospace',C.ok);wr(nm,Y,Math.min(27,Math.floor((W-24)/nm.length))+'px "Press Start 2P",monospace',C.ink);L2.forEach((x,i)=>wr(x,Y+10+(i+1)*(fs+1),(o1&&!i?fs+4:fs)+'px VT323,monospace',!o1?C.ink:!i?C.foe:i===L2.length-1?C.cry:C.ink));g.globalAlpha=a*.7;wr(t('fl.skip'),H-16,'17px VT323,monospace',C.dim)}
   }
   g.globalAlpha=1;g.textBaseline='alphabetic';
 }
 // Hlavní nabídka: velká věž vybraného sektoru a kolem ní pár lodí. Jen na ozdobu, nic se tu nepočítá.
 function drawHome(g,now){
-  const h=Math.max(60,H-hmH/sc),[n1,n2]=TW[(idle()?P.sec:S.s)-1]||TW[0],z=Math.min(h/112,W/210,4.2),y=h/2+3*z;
+  const s=idle()?P.sec:S.s,h=Math.max(60,H-hmH/sc),[n1,n2]=TW[s-1]||TW[0],z=Math.min(h/112,W/210,4.2),y=h/2+3*z;
   g.save();g.translate(TX,y);g.scale(z,z);g.strokeStyle=g.fillStyle=C.foe;
   const w=x=>{g.lineWidth=Math.max(1.1/sc,x)/Math.sqrt(z)};
   w(2.6);for(let i=0;i<12;i++){g.beginPath();g.arc(0,0,28,now*.2+i*.5236+.06,now*.2+(i+1)*.5236-.06);g.stroke()}
   w(1.2);g.beginPath();g.arc(0,0,22,0,6.283);g.stroke();
   w(1.6);ngon(g,0,0,15*twR(n1),-now*.4,n1);g.stroke();ngon(g,0,0,8*twR(n2),now*.7,n2);g.stroke();
   g.beginPath();g.arc(0,0,2.8+Math.sin(now*4)*.6,0,6.283);g.fill();
+  if(!K&&s>1){drawSf(g,s<SECN?sfOf(s):!idle()&&S.q?S.q.id:SFO[Math.floor(now/2.5)%SFO.length],now,z);g.strokeStyle=C.foe}
   g.globalAlpha=.3;w(1);g.setLineDash([3/z,7/z]);g.beginPath();g.arc(0,0,44,0,6.283);g.stroke();g.setLineDash([]);g.globalAlpha=1;
   g.strokeStyle=C.fleet;
   const F=['stih','stih','stih','freg','bomb','rak','mat'].filter((k,i)=>i<3||P.un['u_'+k]);
@@ -2447,6 +2681,7 @@ function draw(now){
   g.beginPath();g.arc(TX,CY,towerRng(S.f),0,6.283);g.stroke();g.setLineDash([]);g.globalAlpha=1;
   if(fly)drawFly(g,now);else{
   drawCit(g,now);
+  if(!K&&S.q)drawSf(g,S.q.id,now,0);
   // miny: kosočtverec s křížkem, odjištěná bliká
   if(S.mn.length){
     g.strokeStyle=C.foe;g.lineWidth=1.2;
@@ -2542,7 +2777,7 @@ function hud(){
     const nx=TRAITS.find(t=>t.f>S.f),ge=kx('ge',10),nb=S.f%ge?(Math.floor(S.f/ge)+1)*ge:0,nm=K?WKF.find((m,i)=>m>=S.f&&!(wkMine().r>>i&1)):MSF.find(m=>m>=S.f&&!msGot(S.s,m)),up={},rv=K&&wkRiv(S.f).pop();
     const add=(f,t)=>{if(f)(up[f]=up[f]||[]).push(t)};
     const nt=K||od()<3?0:TK.filter(t=>!trGot(S.s,t.k)&&(t.g||t.m)>=S.f).map(t=>t.g||t.m).sort((a,b)=>a-b)[0];
-    if(nx)add(nx.f,nx.n.toLowerCase());add(nb,t(nb>=TF.dvojice?'h.guards':'h.guard'));add(nm,t(K?'wk.rwf':'h.ms'));add(nt,t('h.tr'));if(rv)add(Math.floor(rv.s/100)+1,t('wk.riv',rv.p,rv.n));if(K&&cil()&&cil()>=S.f*100-100)add(Math.floor(cil()/100)+1,t('iv.fl'));
+    if(nx)add(nx.f,nx.n.toLowerCase());if(!K&&S.s===SECN){const m=S.f-(S.f-1)%SFN+SFN;add(m,t('sf')[sfOf(S.s,m)].n.toLowerCase())}add(nb,t(nb>=TF.dvojice?'h.guards':'h.guard'));add(nm,t(K?'wk.rwf':'h.ms'));add(nt,t('h.tr'));if(rv)add(Math.floor(rv.s/100)+1,t('wk.riv',rv.p,rv.n));if(K&&cil()&&cil()>=S.f*100-100)add(Math.floor(cil()/100)+1,t('iv.fl'));
     const f=Object.keys(up).sort((a,b)=>a-b)[0];$('nx').textContent=f?t('h.at',f)+up[f].join(', '):'';
   }
   $('gbox').hidden=!S.g;
@@ -2565,10 +2800,10 @@ function view(){
   $('end').hidden=v!=='end';menuUI();
   pzUI();resize();hist();
 }
-// Tlačítko nebo gesto Zpět v telefonu vrátí hráče do nabídky, místo aby hru zavřelo. Proto má každá obrazovka kromě nabídky záznam v historii.
+// Tlačítko nebo gesto Zpět v telefonu vrátí hráče do nabídky, místo aby hru zavřelo. Proto má každá obrazovka kromě nabídky záznam v historii, a v nabídce i otevřené okno.
 let hsB=0;
 function hist(){
-  try{const a=tab!=='home'||vyzOpen,b=!!(history.state&&history.state.dv);if(a&&!b)history.pushState({dv:1},'');else if(!a&&b&&!hsB){hsB=1;history.back()}}catch(e){}
+  try{const a=tab!=='home'||vyzOpen||infoOpen,b=!!(history.state&&history.state.dv);if(a&&!b)history.pushState({dv:1},'');else if(!a&&b&&!hsB){hsB=1;history.back()}}catch(e){}
 }
 addEventListener('popstate',()=>{
   const o=hsB;hsB=0;if(history.state&&history.state.dv||!S)return;
@@ -2601,9 +2836,9 @@ function menuUI(){
   else if(aNone())row('acc',ICO.acc,t('a.other'),t('hm.accn'));
   row('opt',ICO.opt,t('tab.opt'),t(aOn()?'hm.opta':'hm.opt'));
   const q=idle(),s=q?P.sec:S.s,b=P.bs[s]||0,mu=secMax()>1,rec=b?t('l.rec',b,pw(b,'fl')):'';
-  const x='<b>'+(mu||!b?t('h.sec',s):rec)+'</b><small>'+(!q?t('hm.at',S.f):!mu?t('fl.goal'):(rec||t('hm.nov'))+(s>1?' · '+t('hm.cr',secCr(s)):''))+'</small>',k=[h,x,q,s].join('|');
+  const x='<b>'+(mu||!b?t('h.sec',s):rec)+'</b>'+(!K&&s>1?'<button class="sfb" id="hm-f"></button>':'')+'<small>'+(!q?t('hm.at',S.f):!mu?t('fl.goal'):(rec||t('hm.nov'))+(s>1?' · '+t('hm.cr',secCr(s)):''))+'</small>',k=[h,x,q,s].join('|');
   if(k===mnK)return;mnK=k;
-  $('menu').innerHTML=h;$('hm-t').innerHTML=x;$('t-run').textContent=t(q?'help.go':'hm.res');
+  $('menu').innerHTML=h;$('hm-t').innerHTML=x;if($('hm-f'))sfBtn($('hm-f'),s);$('t-run').textContent=t(q?'help.go':'hm.res');
   for(const [i,z] of [['hm-p',s<=1],['hm-n',s>=secMax()]]){$(i).hidden=!q||!mu;$(i).disabled=z}
   hmH=$('hm').offsetHeight||hmH;
 }
@@ -2614,6 +2849,8 @@ $('menu').addEventListener('click',e=>{
   else setTab(k);
 });
 for(const [i,d] of [['hm-p',-1],['hm-n',1]])$(i).addEventListener('click',()=>{P.sec=Math.max(1,Math.min(secMax(),P.sec+d));if(!S.over)newRun(P.sec);saveRun();menuUI()});
+$('hm-t').addEventListener('click',()=>{if($('hm-f'))sfShow(idle()?P.sec:S.s,idle()?0:S.f)});
+$('pz-f').addEventListener('click',()=>sfShow(S.s,S.f));
 $('t-run').addEventListener('click',()=>{if(idle())nextRun();else{setTab('run');setPause(false)}});
 $('nav').addEventListener('click',()=>setTab('home'));
 const num=v=>v<10?dec(v,1):v<1e3?String(Math.round(v)):fmt(v);
@@ -2785,7 +3022,7 @@ const tg=(id,on,a=t('on'),b=t('offv'))=>{const e=$(id);if(e){e.textContent=on?a:
 function secBtns(cur){let h='';for(let s=1;s<=secMax();s++)h+='<button data-s="'+s+'" aria-pressed="'+(cur===s)+'" aria-label="'+t('st.secn',s)+'">'+s+'</button>';return h}
 const secCls=()=>'secs'+(secMax()>5?' g':'');
 function secPut(e){e.innerHTML=secBtns(P.sec);e.className=secCls()}
-const secTxt=s=>s===1?t('sn.1'):t('sn.n',fmt(secHp(s)),secCr(s));
+const secTxt=s=>s===1?t('sn.1'):t('sn.n',t('sf')[sfKey(s)].n,t('sf')[sfKey(s)].d,secCr(s));
 function opts(){
   if(K){own(opts);return}
   tg('o-crt',!!P.crt);tg('o-auto',!!P.auto);tg('o-wake',P.wake!==0);tg('o-next',P.an!==0);tg('o-fly',P.fly!==0);tg('o-snd',P.snd!==0);tg('o-vib',P.vib!==0);
@@ -2845,6 +3082,7 @@ function mxHtml(){
     +'<h3>'+t('mx.eq')+'</h3><p class="note">'+t('mx.eqd')+'</p>'
     +G.map(g=>'<button class="mxr" data-mx="'+g.id+'" aria-expanded="'+!!mxO[g.id]+'"><span>'+g.t+'</span><b>'+t('st.of',g.a,g.b)+'</b><em>'+(mxO[g.id]?'−':'+')+'</em>'+bar(g.a/g.b)+'</button>'
       +(mxO[g.id]?'<div class="mxl">'+(g.id==='dil'?'<p class="note">'+t('mx.wsd')+'</p>':g.id==='vyz'||g.id==='pro'?(labOpen()?'':'<p class="note">'+t('mx.labo')+'</p>'):'')+g.L.map(row).join('')+'</div>':'')).join('')
+    +'<h3 id="mx-sf">'+t('mx.sf')+'</h3><p class="note">'+t('mx.sfd')+'</p><div class="mxl">'+Array.from({length:SECN},(_,i)=>{const o=t('sf')[sfKey(i+1)];return '<div class="kv'+(i<sm?'':' no')+'"><span>'+o.n+'<small>'+o.d+'</small></span><b>'+t('h.sec',i+1)+'</b></div>'}).join('')+'</div>'
     +'<h3 id="mx-ab">'+t('mx.abil')+'</h3><p class="note">'+t('mx.abild')+'</p><div class="mxl"><div class="kv'+(bf>=10?'':' no')+'"><span>'+t('ui.guard')+'<small>'+t('mx.guard',fmt(P.st.guards))+'</small></span><b>'+t('mx.every')+'</b></div>'
     +TRAITS.map(o=>{const q=RS.find(x=>x.f===o.f),l=q&&lb(q.id);return '<div class="kv'+(bf>=o.f?'':' no')+'"><span>'+o.n+'<small>'+o.d+(l?' · '+q.n+' '+q.v(l):'')+'</small></span><b>'+t('l.flo',o.f)+'</b></div>'}).join('')+'</div>';
 }
@@ -3009,11 +3247,21 @@ function setPause(p,a){
 function pzUI(){
   const h=!paused||!!pzH||tab!=='run';$('pz').hidden=h;if(h)return;
   $('pz-t').textContent=K?quitArm?t('wk.pzq'):t('wk.pz',wkR(S.w).n,cnt(wkLeft())):quitArm?t('pz.q'):t(autoP?'pz.a':'pz.t',S.got.f,fmt(S.got.cr))+(cil()&&!wkOpen()?' '+t('iv.wait'):'');
+  const sf=!K&&S.s>1&&!quitArm;$('pz-f').hidden=!sf;if(sf)sfBtn($('pz-f'),S.s);
   $('pz-q').textContent=quitArm?t('o.really'):t(K?'wk.quit':'o.quit');$('pz-m').hidden=!!K;
 }
 const vNum=v=>{const a=String(v||'').split('.').map(Number);return (a[0]||0)*1e6+(a[1]||0)*1e3+(a[2]||0)};
-// acc = nabídnout i volbu jiného účtu
-function showInfo(h,x,acc){$('i-h').textContent=h;$('i-t').innerHTML=x;$('i-acc').hidden=!acc;infoOpen=true;$('info').hidden=false}
+// acc = nabídnout i volbu jiného účtu, f = jak okno napsat znovu, když se změní jazyk
+let infoF=null;
+function showInfo(h,x,acc,f){infoF=f||null;$('i-h').textContent=h;$('i-t').innerHTML=x;$('i-acc').hidden=!acc;infoOpen=true;$('info').hidden=false;hist()}
+// Čím si proti věži nejvíc pomoct v Dílně. Když to hráč ještě nemá odemčené, řekne se mu to a po útoku je to první rada.
+const SFU={pas:'stit',vyh:'opravy',let:'pochod'},sfUn=k=>{const o=SFU[k]&&RU.find(x=>x.id===SFU[k]);return o&&!ruOk(o)?' '+t('sf.un',o.n):''};
+// Tlačítko s názvem věže, v hlavní nabídce i v pauze. Klepnutím se ukáže, co věž umí a co na ni platí, v posledním sektoru i co umí právě teď (f = patro).
+function sfBtn(e,s){const n=t('sf')[sfKey(s)].n;e.innerHTML=n+'<i>?</i>';e.setAttribute('aria-label',t('sf.what',n))}
+function sfShow(s,f){
+  const k=sfKey(s),o=t('sf')[k],q=f&&k==='pro'?sfOf(s,f):k,c=t('sf')[q];
+  showInfo(o.n.toLocaleUpperCase(LG),'<p>'+o.d+(c!==o?' '+t('sf.is',c.n)+' '+c.d:'')+'</p><div class="nwb"><b>'+t('sf.tip')+'</b>'+c.h+sfUn(q)+'</div><p class="mut">'+t('sf.hp',fmt(sfHp(s)),secCr(s))+'</p>',0,()=>sfShow(s,f));
+}
 function showNews(pre,acc){showInfo(t('n.h',VER),(pre||'')+t('news').slice(0,2).map(n=>'<h3>'+t('n.v',n.v)+'</h3><ul>'+n.l.map(x=>'<li>'+x+'</li>').join('')+'</ul>').join(''),acc)}
 // Před prvním útokem stačí tři věty. Celý návod je pak v Nastavení.
 function helpUI(){$('h-l').innerHTML=t(od()<1?'help.first':'help.list').map(x=>'<li>'+x+'</li>').join('');$('h-lk').innerHTML=t('help.look');$('h-lk').hidden=od()<3;$('h-go').textContent=t(P.help?'ok':'help.go');
@@ -3030,7 +3278,8 @@ function tips(){
   const top=Object.entries(S.st.by).filter(a=>UT[a[0]]&&(a[0]==='stih'||P.un['u_'+a[0]])).sort((a,b)=>b[1]-a[1])[0],k=top?top[0]:'stih';
   const sh=q=>{const o=SUP(k),id='s_'+k+'_'+q,l=pv(id);if(l<o.max)add(id,plName(k)+': '+low(q==='b'?t('s.arm'):k==='mat'?t('s.dpow'):t('pow')),q==='b'?t('s.armd'):k==='mat'?t('s.dpowd'):t('s.powd'),cost(o,l),1.2,l,o.max)};
   const nl=()=>{for(const o of UL)if(o.c&&!P.un[o.id])add(o.id,o.n,o.d,o.c,.4)};
-  if(loss){if(od()<2)nl();ru('stit',.3);ru('verb',.31);ru('opravy',.4);ru('obnova',.7);pu('p_zbroj',1);pu('p_prap',1.1);sh('b');sw('emp',.7);sw('oprava',.7)}
+  const su=!K&&S.s>1&&SFU[sfOf(S.s,S.f)];if(su)ru(su,.1);
+  if(loss){if(od()<2)nl();if(su!=='stit')ru('stit',.3);ru('verb',.31);if(su!=='opravy')ru('opravy',.4);ru('obnova',.7);pu('p_zbroj',1);pu('p_prap',1.1);sh('b');sw('emp',.7);sw('oprava',.7)}
   else{nl();ru('verb',.3);ru('krit',.5);if(P.un.r_krit)ru('kritsila',.8);pu('p_sila',1);pu('p_kas',1.2);sh('a');sw('uder',1);sw('turbo',.8)}
   if(capN()>2)pu('p_strop',.25);
   const can=L.filter(o=>o.c<=P.cr).sort((a,b)=>a.w-b.w);
@@ -3131,7 +3380,7 @@ addEventListener('keydown',e=>{if(!e.repeat){flyEnd();autoStop()}},true);
 const autoStop=()=>{if(autoT>0){autoT=0;goTxt()}};
 addEventListener('pointerdown',autoStop,true);
 $('e-camp').addEventListener('click',()=>setTab('home'));
-$('i-go').addEventListener('click',()=>{infoOpen=false;$('info').hidden=true;snd('coin');if(vNum(P.nv)<vNum(VER)){P.nv=VER;saveP()}if(awayPend){const s=awayPend;awayPend=0;away(s)}maybeDaily()});
+$('i-go').addEventListener('click',()=>{infoOpen=false;$('info').hidden=true;hist();snd('coin');if(vNum(P.nv)<vNum(VER)){P.nv=VER;saveP()}if(awayPend){const s=awayPend;awayPend=0;away(s)}maybeDaily()});
 function maybeDaily(){dzShow();ivShow()}
 function dzShow(){
   if(!P.help||od()<1||helpOpen||infoOpen||awayOpen||dailyOpen||syncOpen||bkOpen||elseOpen||vyzOpen||!$('xfer').hidden||(P.dz||{}).d===today())return;
@@ -3772,7 +4021,7 @@ function chLang(l){
   setLang(l);saveP();buildAbil();lastF='';buildList();hud();setSpd();setPause(paused,autoP);aUI();bkUI();snd('buy');
   if(!$('end').hidden)showEnd();else view();
   wkUI();
-  if(!$('info').hidden&&$('xfer').hidden)showNews();
+  if(!$('info').hidden&&$('xfer').hidden)(infoF||showNews)();
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b)chLang(b.dataset.lang)});
 $('w-go').addEventListener('click',()=>{awayOpen=false;$('away').hidden=true;snd('coin');maybeDaily()});
