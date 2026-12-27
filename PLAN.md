@@ -182,6 +182,43 @@ Proč: hráč má každý den důvod hru otevřít a zkusit něco jiného než j
 - Úkol v dobytém sektoru má tlačítko, které tam hráče rovnou pošle. Po splnění se výběr sektoru sám vrátí a konec útoku nabídne „Zpět do sektoru 7“. Hledat sektor šipkami by bylo zdlouhavé a s rozehraným útokem šipky v nabídce nejsou.
 - Co ukázalo zkoušení: nákupy, které dělá Dílna sama, se musí počítat taky, a Opravná vlna sama střílí jen při nízké morálce, takže stačí třikrát.
 
+## 5.0 – Hra bez konce (hotovo ve verzi 5.0.0)
+
+Podnět: deset věží je málo, hra nemá mít konec.
+
+Jak to bylo ve verzi 4.4.1:
+
+- Napsaný konec hra neměla. Po 10. sektoru přišla Velká věž (250 pater) a po ní další, silnější, pořád dokola. V praxi ale končila asi po měsíci: kolem 28. dne měl simulovaný hráč na nejvyšší úrovni lodě, superzbraně, výzkumy i prototypy a pak přišla zeď. 19. část chtěla 27 pokusů (51. den) a 20. skoro šedesát (89. den).
+- Samotné nové věže by tedy nestačily, musí s nimi růst i výbava.
+- Přehled ukazoval „Otevřené sektory 5 z 10“ a „Celkem hotovo“ přes 40 % už po hodině a půl hraní.
+
+Jak to funguje:
+
+- **Galaxie** je deset sektorů a Velká věž. Uvnitř hry má každá dvacet čísel: 1 až 10 sektory, 11 až 20 části Velké věže, druhá galaxie 21 až 40 a tak dál. Hráč vidí sektory číslované průběžně (index 21 je sektor 11). Nic nového se neukládá, otevřené věže se dál počítají z rekordů.
+- **Věže** ve druhé galaxii umí dvě věci naráz, od její Velké věže dál tři. Dvojic je připravených 14 a trojic všech 56, galaxie jich spotřebuje 28, takže se trojice opakují až po dvou galaxiích a vždycky ve stejné části galaxie.
+- **Síla věží** (`glP`) roste přesně tak rychle, jak může růst hráč, který si v každé galaxii pořídí novou generaci lodí, výzkum, trofeje, odměny z Velké věže a za krystaly další úrovně. Je to asi 94× na galaxii, tedy o čtvrtinu na každou věž. Kdo mění odměny nebo ceny, musí změnit i `glP`: při růstu o desetinu rychlejším přijde po 7 až 13 galaxiích zeď.
+- **Generace lodí** se staví za jádra, pro každou loď zvlášť. Nová je hned dvakrát silnější i odolnější a má dalších 25 úrovní. Ceny rostou tak, aby nové lodě přicházely postupně po celou galaxii. Když byly levnější, koupil je hráč všechny první den a deset sektorů pak padlo deseti útoky.
+- **Výzkum, trofeje a odměny z Velké věže**: tři hlavní výzkumy mají v každé galaxii o deset úrovní víc, trofeje a odměny dávají dvojnásobek. Místo rychlejších superzbraní, které už víc zrychlit nejde, dávají trofeje jádra.
+- **Přehled** je mapa cesty. Dobyté galaxie mají jeden řádek, pod nimi je ta, ve které hráč je, a další dvě. Klepnutím na věž se ukáže, co umí a co na ni platí, a jde na ni rovnou zaútočit.
+- **Vzhled**: čtyři pozadí a tři barvy věží se střídají, takže se stejná dvojice vrátí až po dvanácti galaxiích. Kolem jádra obíhá tolik bodů, kolikátá je to galaxie. Novější lodě mají vyplněný trup a delší plamen.
+- Prvních deset sektorů, první Velká věž ani Výzva týdne se nezměnily. Boj v nich vychází na desetinné místo stejně jako ve verzi 4.4.1.
+
+Jak dlouho to vydrží (simulace dne po dni, hráč pokaždé utratí všechno, co má):
+
+| Útoků denně | 1. galaxie | 2. galaxie | 3. galaxie | 4. galaxie | dál |
+|---|---|---|---|---|---|
+| 1 | – | 51 dní | 66 dní | – | – |
+| 2 | 22 dní | 28 dní | 26 dní | 28 dní | 26 až 29 dní, měřeno do 8. galaxie |
+| 5 | – | 22 dní | 24 dní | – | – |
+
+- Hra je tak odhadem na měsíc na každou galaxii a za prvních 200 dní po první Velké věži se v ní nikde nezastaví.
+- Kdo hraje dvakrát denně, vyhraje 6 až 7 z 10 útoků na nejvyšší věž. Kdo hraje jednou denně, vyhraje skoro pokaždé, protože mezi útoky víc natěží. Kdo hraje pětkrát denně, vyhraje asi každý třetí až čtvrtý a na jedné věži se nejdéle zdrží tři dny.
+- Věže proto nejsou těžší: ztížení by nejvíc zasáhlo toho, kdo hraje nejčastěji.
+
+Co ukázalo zkoušení:
+
+- Obtížnost dvojic a trojic se musí měřit s takovou flotilou, jakou hráč v té chvíli má. Se všemi loděmi stejně silnými vyšly některé věže až o polovinu těžší, než měly být, protože ve skutečnosti má novou generaci vždycky jen část lodí.
+
 ## Účet a přenos postupu podle hráče (hotovo ve verzi 2.6.0)
 
 Hotovo 24. 12. 2026: přihlášení přes Google, ukládání do Supabase, volba při rozporu, zálohy, odhlášení a smazání účtu, zásady ochrany údajů. Vrácení zálohy přímo ve hře je hotové ve verzi 2.7.0 (Volby, část Účet, Zálohy postupu). Přihlášení na iPhonu funguje v Chromu (25. 12. 2026). Zbývá vyzkoušet ho ve hře přidané na plochu.
@@ -211,4 +248,4 @@ Cíl: postup patří hráči, ne telefonu. Hráč se přihlásí na telefonu i n
 ## Nápady na později
 
 - Aliance: hráči se spojí do skupiny. Otevřou se až na určité úrovni, ne hned na začátku; na které, se teprve rozhodne. Zatím jen zapsaný nápad (26. 12. 2026), nic z toho není navržené ani začaté.
-- Obchod Google Play: až bude hra v pořádku a hratelná.
+- Obchod Google Play: doporučené pořadí je nejdřív 5.0, potom obchod.

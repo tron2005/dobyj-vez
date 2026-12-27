@@ -2,6 +2,16 @@
 
 Anglicky: [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## 5.0.0 — 27. 12. 2026
+
+- **Hra bez konce.** Za Velkou věží začíná další galaxie: deset nových sektorů a na konci další Velká věž s 250 patry. A tak pořád dál, žádná galaxie není poslední.
+- **Nové věže.** Ve druhé galaxii umí každá dvě věci naráz, třeba se kryje otočným štítem a obíhají ji asteroidy. Od druhé Velké věže dál umí tři. Galaxie se liší pozadím a ve vzhledech Osmibitové barvy a Zlatý i barvou věží. Kolem jádra věže obíhá tolik bodů, kolikátá je to galaxie.
+- **Lodě nové generace.** V každé další galaxii jde za jádra postavit novější loď každého druhu. Je hned dvakrát silnější i odolnější a dá se vylepšit o dalších 25 úrovní. Poznáš ji podle vyplněného trupu a delšího plamene.
+- **Další výzkum.** Lepší zbraně, Lepší trupy a Zpracování krystalů mají v každé další galaxii o 10 úrovní víc.
+- **Milníky a trofeje** jsou i v nových sektorech. Trofeje a odměny z Velké věže dávají v každé další galaxii dvojnásobek.
+- **Tvoje cesta.** Přehled místo procent ukazuje mapu: které věže už svítí, kde právě jsi a co tě čeká. Klepnutím na věž zjistíš, co umí a co na ni platí, a rovnou na ni můžeš zaútočit.
+- Prvních deset sektorů, první Velká věž i Výzva týdne zůstávají stejné a nikdo o nic nepřijde.
+
 ## 4.4.1 — 27. 12. 2026
 
 - **Úkoly na den po půlnoci.** Když okno s úkoly zůstane otevřené přes půlnoc, samo se přepíše na nové úkoly. Dřív v něm zůstaly staré i s tlačítkem, které už nevedlo k žádnému úkolu. Čas do dalších úkolů v okně teď běží.

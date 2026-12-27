@@ -2,6 +2,16 @@
 
 Czech version with older releases: [CHANGELOG.md](CHANGELOG.md).
 
+## 5.0.0 — 27 Dec 2026
+
+- **A game without an end.** Beyond the Great Tower a new galaxy begins: ten new sectors with another 250-floor Great Tower at the end. And so on, forever. No galaxy is the last one.
+- **New towers.** In the second galaxy each one does two things at once, for example it hides behind a rotating shield and has asteroids around it. From the second Great Tower on it’s three. Galaxies differ in their background and, in the 8-bit colors and Gold looks, in the color of their towers. The number of dots circling the core tells you which galaxy the tower is from.
+- **Ships of a new generation.** Every new galaxy lets you spend cores on a newer ship of each kind. It is twice as strong and tough right away and has 25 more levels. You can tell it by its filled hull and longer flame.
+- **More research.** Better weapons, Better hulls and Crystal processing get 10 more levels in every new galaxy.
+- **Milestones and trophies** continue in the new sectors. Trophies and Great Tower rewards double with every new galaxy.
+- **Your journey.** Instead of percentages, the Overview shows a map: which towers already glow, where you are and what comes next. Tap a tower to see what it does and what works against it, and attack it right from there.
+- The first ten sectors, the first Great Tower and the weekly challenge stay the same, and nobody loses anything.
+
 ## 4.4.1 — 27 Dec 2026
 
 - **Daily tasks after midnight.** If the tasks window stays open past midnight, it now switches to the new tasks by itself. Before, it kept the old ones, with a button that no longer led to any task. The time to the next tasks now counts down in the window.
