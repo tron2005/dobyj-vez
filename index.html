@@ -952,7 +952,8 @@ resume:'Pokračovat',pause:'Pozastavit','n.h':'NOVINKY VE VERZI {0}','n.v':'VERZ
 'm.30':'Za strážní lodě zničené už dřív máš <b>{0} {1}</b>. Sestavíš z nich <b>prototypy</b> v Laboratoři.',
 'm.22':'Některá vylepšení v <b>Dílně</b> se teď odemykají natrvalo za krystaly.','m.22b':' Co jsi měl v posledním útoku, zůstává odemčené: {0}.',
 'm.mig':'Vítej ve vesmírné verzi. Za postup ze starší verze dostáváš <b>{0} {1}</b>.',
-news:[{v:'4.4.0',l:['Úkoly na den: každý den tři krátké úkoly a za každý jádra na prototypy. Najdeš je v hlavní nabídce, jakmile máš otevřenou Laboratoř.','Některé tě pošlou zpátky do dobytého sektoru nebo chtějí zkusit útok bez jedné superzbraně. Za ty je odměna dvojnásobná.']},
+news:[{v:'4.4.1',l:['Okno s úkoly na den se po půlnoci samo přepíše na nové úkoly a čas do dalších v něm běží.','Připomínka úkolu v boji zmizí, jakmile ho splníš.']},
+{v:'4.4.0',l:['Úkoly na den: každý den tři krátké úkoly a za každý jádra na prototypy. Najdeš je v hlavní nabídce, jakmile máš otevřenou Laboratoř.','Některé tě pošlou zpátky do dobytého sektoru nebo chtějí zkusit útok bez jedné superzbraně. Za ty je odměna dvojnásobná.']},
 {v:'4.3.2',l:['Hlášky v boji přečteš i v největší bitvě. Mají tmavý podklad, takže se neztrácejí mezi loděmi, a nápisy KRIT zůstávají pod nimi.']},
 {v:'4.3.1',l:['Hlášky v boji se nepřekrývají a na telefonu je nezakrývají tlačítka superzbraní. Ty důležité, třeba o trofeji nebo novém sektoru, přečteš i při zrychlené hře.']},
 {v:'4.3.0',l:['<b>Velká věž.</b> Otevře se, až v 10. sektoru dobudeš 25. patro. Má 250 pater v 10 částech a jako jediná jde dobýt celá. Na každou část stačí jeden vyhraný útok a zůstane ti napořád.',
@@ -1353,7 +1354,8 @@ resume:'Resume',pause:'Pause','n.h':'WHAT’S NEW IN {0}','n.v':'VERSION {0}',
 'm.30':'For the guard ships you’ve already destroyed you have <b>{0} {1}</b>. Build <b>prototypes</b> from them in the Lab.',
 'm.22':'Some <b>Workshop</b> upgrades now unlock for good with crystals.','m.22b':' What you had in your last attack stays unlocked: {0}.',
 'm.mig':'Welcome to the space version. For your progress in the older version you get <b>{0} {1}</b>.',
-news:[{v:'4.4.0',l:['Daily tasks: three short tasks every day, each one paid in cores for prototypes. You’ll find them in the main menu once the Lab is open.','Some send you back to a sector you have already taken, or ask you to attack without one of the superweapons. Those pay double.']},
+news:[{v:'4.4.1',l:['The daily tasks window now switches to the new tasks by itself at midnight, and the time to the next ones keeps counting down.','The task reminder in battle disappears as soon as you finish the task.']},
+{v:'4.4.0',l:['Daily tasks: three short tasks every day, each one paid in cores for prototypes. You’ll find them in the main menu once the Lab is open.','Some send you back to a sector you have already taken, or ask you to attack without one of the superweapons. Those pay double.']},
 {v:'4.3.2',l:['You can read battle messages even in the biggest fights. They have a dark backing, so they don’t get lost among your ships, and the CRIT labels stay underneath.']},
 {v:'4.3.1',l:['Battle messages no longer overlap, and on a phone the superweapon buttons don’t cover them. Important ones, such as a trophy or a new sector, stay long enough to read even when the game is sped up.']},
 {v:'4.3.0',l:['<b>The Great Tower.</b> It opens once you take floor 25 in sector 10. It has 250 floors in 10 parts and it is the only tower you can take whole. Each part takes one winning attack and stays yours.',
@@ -1443,7 +1445,7 @@ news:[{v:'4.4.0',l:['Daily tasks: three short tasks every day, each one paid in 
 const $=i=>document.getElementById(i);
 const cv=$('cv'),cx=cv.getContext('2d'),field=$('field');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const KP='dobyj-vez-p2',KR='dobyj-vez-r2',KOLD='dobyj-vez-p1',VER='4.4.0';
+const KP='dobyj-vez-p2',KR='dobyj-vez-r2',KOLD='dobyj-vez-p1',VER='4.4.1';
 // Poslední tři chyby hry zůstanou v zařízení, ať je hráč může poslat v hlášení i po novém načtení stránky.
 const KE='dobyj-vez-err',errs=()=>{try{const l=JSON.parse(localStorage.getItem(KE)||'[]');return Array.isArray(l)?l:[]}catch(e){return []}};
 const eLog=m=>{m=String(m||'').slice(0,200);if(!m||/^(Script error|ResizeObserver)/.test(m))return;try{localStorage.setItem(KE,JSON.stringify([{m,at:Date.now(),v:VER}].concat(errs().filter(x=>x.m!==m)).slice(0,3)))}catch(e){}};
@@ -1854,6 +1856,7 @@ function ukDay(){
     P.uk={d:today(),v:0,t:T};
   });
   saveP();
+  if(infoOpen&&infoF===ukShow&&!$('info').hidden)ukShow();  // okno otevřené přes půlnoc hned ukáže nové
 }
 const ukT=q=>t('uk.'+q.k,fmt(q.n),UKW[q.k]?pw(q.n,UKW[q.k]):q.x?RU.concat(SW).find(o=>o.id===q.x).n:'',q.s,q.k==='bez'?t('uk.b')[q.x]:'');
 function ukSet(k,f,x,s){for(const q of ukL())if(q.k===k&&q.c<q.n&&(!q.x||q.x===x)&&(!q.s||q.s===s)){q.c=Math.min(q.n,f(q.c));if(q.c>=q.n)ukDone(q)}}
@@ -1869,10 +1872,12 @@ function ukDone(q){
   const run=tab==='run'&&!S.over,a=t('uk.done',fmt(q.r),pw(q.r,q.u?'cry':'core')),b=ukT(q),g=S.got;
   if(q.u){P.cr+=q.r;P.st.cr+=q.r}else{P.co=(P.co||0)+q.r;P.st.co+=q.r}
   if(q.s&&q.s===P.sec&&P.uk.b>0){P.sec=Math.min(secMax(),P.uk.b);P.uk.b=0}
+  if(q.k==='bez'){texts=texts.filter(o=>o.k!=='ub');wait=wait.filter(a=>a[6].k!=='ub')}  // připomínka na začátku útoku už neplatí
   P.st.uk++;if(run&&!K){g.uk=(g.uk||0)+1;if(q.u)g.cr+=q.r;else g.co=(g.co||0)+q.r}
   if(run)text(TX,CY-84,a,C.ok,4,23,{d:[b,Math.min(19,Math.floor((W-24)/b.length/.4))],r:1});else{const e=$('toast');say((e.hidden?'':e.textContent+' · ')+a,C.ok,3.5)}
   snd('coin');vib([40,30,40]);saveP();
 }
+const ukZ=()=>t(ukN()<ukL().length?'uk.w':'uk.wd',tim(ukEnds()));
 function ukShow(){
   ukDay();if(P.uk&&!P.uk.v){P.uk.v=1;saveP()}
   // Do dobytého sektoru vede od úkolu rovnou tlačítko. Rozehraný útok jinde se musí nejdřív dohrát.
@@ -1881,13 +1886,13 @@ function ukShow(){
     const g=q.c>=q.n,d=!g&&(q.s&&!go&&S.s!==q.s?'uk.wait':q.k==='bez'&&!go&&(S.uz||{})[q.x]?'uk.used':h[q.k]);
     return '<div class="uki'+(g?' got':'')+'"><b>'+ukT(q)+'</b><em>'+(g?'✓':'+'+fmt(q.r)+(q.u?ICO.cry:ICO.core))+'</em>'
       +(g||q.n<2?'':'<span class="bar"><i style="width:'+(q.c/q.n*100).toFixed(1)+'%"></i></span><small>'+t('st.of',fmt(q.c),fmt(q.n))+'</small>')+(d?'<p>'+t(d)+'</p>':'')+(!g&&q.s&&go?'<button class="sec" data-uk="'+q.s+'">'+t('uk.at',q.s)+'</button>':'')+'</div>';
-  }).join('')+'<p class="mut">'+t(ukN()<L.length?'uk.w':'uk.wd',tim(ukEnds()))+'</p>',0,ukShow);
+  }).join('')+'<p class="mut" id="uk-z">'+ukZ()+'</p>',0,ukShow);
 }
 // P.uk.b = sektor, ze kterého hráč tlačítkem odešel. Po splnění úkolu se výběr vrátí tam (ukDone), když si ho mezitím nezmění sám (setSec).
 const setSec=n=>{P.sec=n;if(P.uk)P.uk.b=0};
 $('i-t').addEventListener('click',e=>{
   const b=e.target.closest('[data-uk]'),n=b&&+b.dataset.uk;if(!n||!idle())return;
-  if(!ukIn()){ukShow();return}  // okno zůstalo otevřené přes půlnoc a úkoly už jsou jiné
+  if(!ukIn()){ukShow();return}  // půlnoc přišla přesně teď a úkoly už jsou jiné
   if(P.sec!==n){P.uk.b=P.sec;P.sec=n}infoOpen=false;$('info').hidden=true;nextRun();
 });
 
@@ -2396,7 +2401,7 @@ function fire(u,T,tg,dd,cr,d){
   if(cr&&Math.random()<.3)text(x1+(Math.random()-.5)*24,y1-10,t('c.crit')+' ×'+dec(critMul()),C.gold,.7,17);
 }
 function cast(w){
-  if(ukNo(w.id))text(TX,CY+92,t('uk.off'),C.dim,2.4,20,{r:1});
+  if(ukNo(w.id))text(TX,CY+92,t('uk.off'),C.dim,2.4,20,{r:1,k:'ub'});
   S.cd[w.id]=swCd(w.id);stq().sw++;(S.uz=S.uz||{})[w.id]=1;ukAdd('zbr',1,w.id);
   if(xb('zas')&&Math.random()<.25+.07*xb('zas')){S.cd[w.id]=1.5;text(TX,CY+44,t('c.zas'),C.fleet,1.6,21)}
   if(w.id==='uder'){met={t:0};snd('charge')}
@@ -2454,7 +2459,7 @@ function step(dt){
   if(S.over)return;
   if(S.wn>0){winStep(dt);return}
   S.t+=dt;
-  if(!S.uh&&S.t>1){S.uh=1;const q=!K&&ukL().find(q=>q.k==='bez'&&q.c<q.n&&q.s===S.s);if(q)text(TX,CY-88,t('uk.go',t('uk.b')[q.x]),C.ok,3.4,22,{r:1})}
+  if(!S.uh&&S.t>1){S.uh=1;const q=!K&&ukL().find(q=>q.k==='bez'&&q.c<q.n&&q.s===S.s);if(q)text(TX,CY-88,t('uk.go',t('uk.b')[q.x]),C.ok,3.4,22,{r:1,k:'ub'})}
   for(const k in S.cd)S.cd[k]=Math.max(0,S.cd[k]-dt);
   fxDown(S.fx,dt);
   if(S.rb>0)S.rb=Math.max(0,S.rb-dt);
@@ -3115,7 +3120,8 @@ function menuUI(){
   const n=od(),W=wkNow(),R=wkR(W),m=wkMine(),f=Math.floor(m.b/100),c=cil(),nw=k=>cats(k).some(x=>P.nw[x])?t('hm.new'):'';let h='';
   const row=(id,ic,x,y,e,k)=>{h+='<button class="mi'+(k?' '+k:'')+'" id="t-'+id+'">'+ic+'<span><b>'+x+'</b><small>'+y+'</small></span>'+(e?'<em>'+e+'</em>':'')+'</button>'};
   row('wk',ICO.zeb,t('wk.n'),n<1?c?t('iv.wait'):t('hm.lock'):c&&m.b<=c?t('iv.c',wkSum(c)):m.n?t('hm.best',f,pw(f,'fl'),tim(wkEnds())):t('hm.left',R.n,tim(wkEnds())),n&&!m.n?t('hm.new'):'',n?'':'lk');
-  if(labOpen()){ukDay();const n=ukN(),L=ukL().length,z=ukEnds(),x=z<36e5?tim(z):Math.floor(z/36e5)+' h',w=ukIn()&&(P.uk.v||n);row('uk',ICO.ukol,t('uk.n'),!w?t('uk.mn'):n<L?t('uk.m',n,L,x):t('uk.md',x),w||!ukIn()?'':t('hm.new'))}
+  if(labOpen()){ukDay();const uz=$('uk-z');if(uz&&infoOpen){const z=ukZ();if(uz.textContent!==z)uz.textContent=z}
+    const n=ukN(),L=ukL().length,z=ukEnds(),x=z<36e5?tim(z):Math.floor(z/36e5)+' h',w=ukIn()&&(P.uk.v||n);row('uk',ICO.ukol,t('uk.n'),!w?t('uk.mn'):n<L?t('uk.m',n,L,x):t('uk.md',x),w||!ukIn()?'':t('hm.new'))}
   if(n){const q=shopN(),z=q>=SHM;row('base',ICO.base,t('tab.base'),z?t('hm.cann',fmt(q),pw(q,'buy')):t(BN?'hm.can':n<2?'hm.base1':'hm.base'),nw('base'),z||BN?'hot':'')}
   if(labOpen()){const J=jobs(),fr=J.length<P.lb.s;row('lab',ICO.lab,t('tab.lab'),LN?t('hm.pro'):fr?t('hm.free'):t('hm.run',tim(Math.max(6e4,Math.min(...J.map(x=>x.b))-Date.now()))),nw('lab'),LN||fr&&labCan()?'hot':'')}
   if(n>2)row('ovw',ICO.ovw,t('tab.ovw'),t('hm.ovw'),nw('ovw'));

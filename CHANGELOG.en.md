@@ -2,6 +2,11 @@
 
 Czech version with older releases: [CHANGELOG.md](CHANGELOG.md).
 
+## 4.4.1 — 27 Dec 2026
+
+- **Daily tasks after midnight.** If the tasks window stays open past midnight, it now switches to the new tasks by itself. Before, it kept the old ones, with a button that no longer led to any task. The time to the next tasks now counts down in the window.
+- The “Task: attack without EMP” reminder in battle disappears as soon as the task is done.
+
 ## 4.4.0 — 26 Dec 2026
 
 - **Daily tasks.** Every day, three short tasks wait for you in the main menu, for example “Destroy 3 guard ships”. Each one pays cores for prototypes, and the third pays double. The reward is added as soon as you finish the task.

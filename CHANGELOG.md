@@ -2,6 +2,11 @@
 
 Anglicky: [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## 4.4.1 — 27. 12. 2026
+
+- **Úkoly na den po půlnoci.** Když okno s úkoly zůstane otevřené přes půlnoc, samo se přepíše na nové úkoly. Dřív v něm zůstaly staré i s tlačítkem, které už nevedlo k žádnému úkolu. Čas do dalších úkolů v okně teď běží.
+- Připomínka „Úkol: dobývej bez EMP“ v boji zmizí, jakmile je úkol splněný.
+
 ## 4.4.0 — 26. 12. 2026
 
 - **Úkoly na den.** V hlavní nabídce čekají každý den tři krátké úkoly, třeba „Znič 3 strážní lodě“. Za každý dostaneš jádra na prototypy, za ten třetí dvojnásobek. Odměna se připíše sama, hned jak úkol splníš.

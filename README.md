@@ -139,7 +139,7 @@ Podle simulace z prosince 2026 se sektor 2 otevře zhruba po 3 až 13 útocích.
 
 - `P.uk` je `{d, v, t}`: den, jestli je hráč už viděl, a tři úkoly (k tomu někdy `b`, viz níž). Úkol má `k` druh, `n` kolik je potřeba, `c` kolik už je, `r` odměnu, `u` = 1, když je odměna v krystalech, `x` vylepšení nebo superzbraň a `s` sektor.
 - Losuje je `ukDay` podle data, takže na všech zařízeních stejného účtu vyjdou stejně. Z každé skupiny v `UKT` je jeden a včerejší druh se neopakuje. Jak velký úkol bude, počítá `UKM` z toho, kam hráč došel. Když by ho dnes splnit nemohl, vrátí nic a vezme se jiný.
-- Nové úkoly přijdou s novým dnem v nabídce nebo s dalším útokem. Kdo hraje přes půlnoc, dokončí ty rozdělané.
+- Nové úkoly přijdou s novým dnem v nabídce nebo s dalším útokem. Kdo hraje přes půlnoc, dokončí ty rozdělané. Otevřené okno úkolů se přitom samo přepíše na nové (`ukDay`).
 - Počítá se přes `ukAdd` a `ukSet` přímo tam, kde se to ve hře stane. Nový druh úkolu znamená: přidat ho do `UKT`, velikost do `UKM`, text `uk.<druh>` do obou slovníků a zavolat `ukAdd` na správném místě.
 - Tlačítko u úkolu v dobytém sektoru začne útok rovnou tam. `P.uk.b` je sektor, ze kterého hráč odešel; po splnění se výběr vrátí tam, pokud ho mezitím nezměnil sám (`setSec`). S útokem rozehraným jinde je místo tlačítka rada, co s ním.
 - `ukNo` řekne, jestli má samočinná střelba superzbraň vynechat (úkol `bez`). `S.uz` jsou superzbraně, které v útoku už vystřelily.
