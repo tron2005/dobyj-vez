@@ -2,6 +2,14 @@
 
 Czech version with older releases: [CHANGELOG.md](CHANGELOG.md).
 
+## 5.1.0 — 27 Dec 2026
+
+- **Screen rotation.** On Android phones, Settings now has three choices: Automatic (the game turns with your phone), Portrait or Landscape. The choice applies to that one phone only.
+- **Full screen.** On Android, the game opened from its icon will run without the top bar and its clock, just like other games. That is the only way the phone lets it turn right from the start. It switches by itself within a few days; until then the game turns with your first tap.
+- On iPhone the game turns with the phone and you stop it in Control Center. Settings has a short note about it.
+- **Better in landscape.** The windows with tasks, the weekly challenge, news, tower details and the end of an attack are wider, so more fits in. On small phones the whole menu is visible without scrolling.
+- Fixed: big numbers just below the next unit are now written correctly, for example “1Qa” instead of “1000T”.
+
 ## 5.0.0 — 27 Dec 2026
 
 - **A game without an end.** Beyond the Great Tower a new galaxy begins: ten new sectors with another 250-floor Great Tower at the end. And so on, forever. No galaxy is the last one.

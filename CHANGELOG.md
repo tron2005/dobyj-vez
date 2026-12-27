@@ -2,6 +2,14 @@
 
 Anglicky: [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## 5.1.0 — 27. 12. 2026
+
+- **Otáčení displeje.** Na telefonu s Androidem si v Nastavení vybereš jednu ze tří možností: Automaticky (hra se otáčí s telefonem), Na výšku, nebo Na šířku. Volba platí jen pro ten jeden telefon.
+- **Celý displej.** Hra spuštěná z ikony poběží na Androidu bez horní lišty s hodinami, stejně jako jiné hry. Jen tak ji telefon dovolí otočit hned od spuštění. Přepne se na to sama během pár dnů, do té doby se otočí prvním klepnutím.
+- Na iPhonu se hra otáčí s telefonem a zastavuje se to v Ovládacím centru. Nastavení k tomu má krátký návod.
+- **Lepší pohled na šířku.** Okna s úkoly, výzvou, novinkami, popisem věže a koncem útoku jsou širší, takže se do nich vejde víc. Na malém telefonu je celá nabídka vidět bez posouvání.
+- Opraveno: velká čísla těsně pod další jednotkou se píšou správně, třeba „1 bld.“ místo „1000 bil.“, a zkratka na konci věty už nemá dvě tečky.
+
 ## 5.0.0 — 27. 12. 2026
 
 - **Hra bez konce.** Za Velkou věží začíná další galaxie: deset nových sektorů a na konci další Velká věž s 250 patry. A tak pořád dál, žádná galaxie není poslední.

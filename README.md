@@ -98,6 +98,8 @@ Bez přihlášení se postup ukládá jen v tom zařízení a prohlížeči, kde
 - Řádky nabídky skládá `menuUI()`: název, co na hráče v té části čeká a případně značka „nové“. Zvýrazněný řádek znamená, že tam má hráč co udělat.
 - `hist()` drží u každé obrazovky kromě nabídky jeden záznam v historii prohlížeče. Díky tomu tlačítko nebo gesto Zpět zavře okno nebo vrátí hráče do nabídky a hru nezavře.
 - Krátké zprávy vypisuje `say()`: v boji nad věží, jinde nahoře na displeji.
+- **Otáčení displeje** si hráč vybírá v Nastavení (jen na telefonu s Androidem): Automaticky, Na výšku, Na šířku. Volba je v `localStorage` pod klíčem `dobyj-vez-otoc` pro hru z ikony a `dobyj-vez-otoc-web` pro kartu v prohlížeči, účet ji nepřenáší. Chrome dovolí displej zamknout jen hře, která běží přes celou obrazovku. Manifest má proto `display: fullscreen`, `orientation: portrait` platí hned od spuštění a `oriGo()` ho pak změní podle volby. Starší ikona (`standalone`) a karta v prohlížeči se na celý displej přepnou prvním klepnutím. iPhone zamykání webovým hrám nedovoluje, tam je místo tlačítek krátký návod.
+- **Klávesnice:** na celém displeji Chrome políčko nad klávesnici sám neposune. `kbUI()` proto okno (`.full`) zkrátí o výšku klávesnice (`--kb`, třída `kb` na `body`) a políčko posune do části, která zůstala vidět. Každé nové políčko má proto být v okně `.full`.
 - Hlášky přímo v boji dělá `text()`. Místo si najde sama: nepřekryje jinou hlášku, řádky nahoře ani tlačítka superzbraní, která na telefonu leží přes hřiště (`freeY`). Co si má hráč přečíst i při zrychlené hře, dostane `r:1`. Druhý řádek patří do `d`, ne do další hlášky, a `k` označí druh, ze kterého má zůstat vidět jen ta poslední. Nápisy menší než 19 (KRIT) se kreslí první, hlášky až přes ně na tmavém podkladu.
 
 ## Vyvážení hry
@@ -163,3 +165,5 @@ Pak otevřete `http://localhost:8000/`. Offline režim funguje jen přes `http:/
 1. Do `CHANGELOG.md` i `CHANGELOG.en.md` připište nahoru sekci s novinkami a do slovníků `TXT` (`cs` i `en`) položku `news`.
 2. Zvyšte číslo verze v `sw.js` (`CACHE`) a v `index.html` (`VER`, ukazuje se v Nastavení).
 3. Nahrajte změny na GitHub. Hráči dostanou novou verzi při druhém spuštění hry po nahrání.
+
+Změna v `manifest.webmanifest` (ikona, název, celý displej) se do už nainstalované hry na Androidu dostane později. Chrome ji kontroluje nejvýš jednou denně a ikonu vymění, až když se telefon nabíjí, je na Wi-Fi a hra neběží.

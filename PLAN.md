@@ -219,6 +219,18 @@ Co ukázalo zkoušení:
 
 - Obtížnost dvojic a trojic se musí měřit s takovou flotilou, jakou hráč v té chvíli má. Se všemi loděmi stejně silnými vyšly některé věže až o polovinu těžší, než měly být, protože ve skutečnosti má novou generaci vždycky jen část lodí.
 
+## 5.1 – Otáčení displeje (hotovo ve verzi 5.1.0)
+
+Podnět: hru spuštěnou z ikony nešlo otočit na šířku, uměla to jen v prohlížeči.
+
+- V Nastavení je přepínač se třemi možnostmi: Automaticky, Na výšku a Na šířku. Platí pro ten jeden telefon.
+- Výchozí je na výšku, takže se nikomu nic nezmění, dokud si sám nevybere.
+- Chrome dovolí hře otáčet displejem, jen když běží přes celou obrazovku (ověřeno ve zdrojovém kódu verzí 159 a 160). Hra z ikony proto běží bez horní lišty s hodinami, jako jiné hry.
+- Ikony nainstalované dřív si telefon vymění sám během pár dnů. Do té doby se hra přepne prvním klepnutím po spuštění a gesto Zpět nejdřív ukončí celý displej.
+- iPhone to webovým hrám nedovoluje. Hra se tam otáčí s telefonem a hráč to zastaví v Ovládacím centru.
+- Zkouška na telefonu ukázala, že klávesnice na celém displeji zakrývá políčko, do kterého hráč píše. Okno se proto při psaní zkrátí a políčko je vždycky vidět, i na šířku, kde nad klávesnicí zbývá jen úzký proužek.
+- Protože bude pohled na šířku vidět častěji, jsou v něm okna širší a na malém telefonu se celá nabídka vejde bez posouvání.
+
 ## Účet a přenos postupu podle hráče (hotovo ve verzi 2.6.0)
 
 Hotovo 24. 12. 2026: přihlášení přes Google, ukládání do Supabase, volba při rozporu, zálohy, odhlášení a smazání účtu, zásady ochrany údajů. Vrácení zálohy přímo ve hře je hotové ve verzi 2.7.0 (Volby, část Účet, Zálohy postupu). Přihlášení na iPhonu funguje v Chromu (25. 12. 2026). Zbývá vyzkoušet ho ve hře přidané na plochu.

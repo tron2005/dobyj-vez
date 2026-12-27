@@ -150,6 +150,8 @@ body:not(.v-run) :is(#pause,#speed,#flr,#gold-s,.hud),body:not(.v-page) #nav,bod
 .stk::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:12px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
 .full .stk{bottom:calc(-1*max(12px,env(safe-area-inset-bottom)));padding-bottom:calc(16px + max(12px,env(safe-area-inset-bottom)))}
 .stk .pri{margin-top:6px}
+/* klávesnice (kbUI): okno končí nad ní a tlačítka dole nepřekrývají políčko */
+body.kb .full{bottom:var(--kb)}body.kb .full .stk{position:static}body.kb .full .stk::before{display:none}body.kb .full textarea{max-height:max(64px,calc(100vh - var(--kb) - 30px))}
 .two{display:flex;gap:8px;margin-top:6px}
 .two .pri,.two .sec{margin-top:0;padding:0 6px;line-height:1.05}
 .two .sec{flex:1}.two .pri{flex:1.2}
@@ -254,7 +256,7 @@ aside{background:var(--bg);height:42%;max-height:400px;display:flex;flex-directi
 .sts span{display:flex;flex-direction:column;min-width:0;font-size:21px;line-height:1.05;font-variant-numeric:tabular-nums}
 .sts small{color:var(--dim);font-size:15px}
 /* na úzkém displeji má každý sloupec šířku podle toho, co v něm je, ať se velká čísla nelámou */
-@media(max-width:374px){.sts{grid-template-columns:repeat(5,auto);justify-content:space-between}.sts span{white-space:nowrap}}
+@media(max-width:374px),(max-width:780px) and (max-height:500px){.sts{grid-template-columns:repeat(5,auto);justify-content:space-between}.sts span{white-space:nowrap}}
 @media(max-width:340px){.sts span{font-size:18px}.sts small{font-size:14px}}
 .ship .up{min-height:56px}
 .rkt{display:flex;border:1.5px solid var(--ln)}
@@ -317,6 +319,8 @@ aside{background:var(--bg);height:42%;max-height:400px;display:flex;flex-directi
 .lgb{flex:none;display:flex;flex-wrap:wrap;gap:6px}
 .lgb button{min-height:40px;padding:0 10px;border:1.5px solid var(--ln);font-size:20px;color:var(--dim)}
 .lgb button[aria-pressed=true]{border-color:var(--acc);background:var(--acc);color:var(--bg)}
+.ot{flex:1 1 100%;flex-wrap:nowrap}.ot button{flex:1 1 auto;min-height:44px;padding:0 4px;white-space:nowrap}.ot button:disabled{opacity:.4}
+@media(max-width:374px),(max-width:700px) and (max-height:500px){.ot{gap:4px}.ot button{font-size:18px;padding:0 2px}}
 .rkd{color:var(--dim);font-size:18px;line-height:1.1;margin:-2px 0 0}
 .rkd b{font-weight:400;color:var(--acc)}
 .seg.s4 button{font-size:18px}
@@ -441,7 +445,8 @@ aside{background:var(--bg);height:42%;max-height:400px;display:flex;flex-directi
 @media(max-width:374px),(max-width:760px) and (max-height:500px){.v-run #bar .seg button{flex:1 1 auto;padding:0 3px}}
 @media(min-width:560px) and (max-width:640px) and (max-height:500px){.v-run #bar .seg button{font-size:17px}}
 @media(max-height:480px){#rep .stk{position:static}#rep .stk::before{display:none}#help .stk{display:flex;flex-wrap:wrap;gap:0 8px}#help .stk p{flex-basis:100%}#help .stk button{flex:1;width:auto}}
-/* telefon na šířku: širší okno a jazyk vedle nadpisu, ať je celý návod vidět bez posouvání */
+/* telefon na šířku: širší okna, ať se vejdou celá bez posouvání, a v návodu jazyk vedle nadpisu */
+@media(max-height:480px) and (min-width:600px){#info .card,#vyz .card,#nak .card,#rep .card,#baks .card,#end .card{max-width:720px;padding-top:11px}}
 @media(max-height:480px) and (min-width:520px){#help .card{max-width:640px;position:relative}#help h2{margin-bottom:16px}#help .lgr{position:absolute;top:10px;right:18px;margin:0}}
 @media(max-height:300px){#h-acct{display:none}}
 /* přihlášený hráč už větu o jménu hry viděl a na malém displeji by zakryla konec návodu */
@@ -454,6 +459,7 @@ body.fly .ab{pointer-events:none}
 body.v-home aside{height:auto;max-height:66%}
 body.v-page aside{position:absolute;inset:0;z-index:6;height:auto;max-height:none;border-top:0}
 @media(min-width:560px) and (max-height:500px){#menu{padding-top:6px;padding-bottom:4px}.mi{min-height:44px;padding-top:2px;padding-bottom:2px}.mi b{font-size:24px}.mi small{display:none}}
+@media(min-width:560px) and (max-height:380px){.mi{min-height:41px;gap:10px}.mi b{font-size:22px}}
 @media(min-width:820px) and (min-aspect-ratio:1/1),(min-width:560px) and (max-height:500px){main{flex-direction:row}#field{min-height:0}aside,body.v-home aside,body.v-page aside{position:static;height:auto;max-height:none;width:min(410px,48%);border-top:0;border-left:1.5px solid var(--ln)}}
 @media(prefers-reduced-motion:reduce){.bar i,.up{transition:none}.mo.low i,#tape{animation:none}}
 </style>
@@ -928,14 +934,17 @@ unlock:'Odemknout','s.join':'Tyto lodě se pak přidají do flotily.','s.rkt':'D
 'o.autod':'Nabitá superzbraň vystřelí sama. Klepnutím ji spustíš i tak.',
 'o.fly':'Průlet podél věže','o.flyd':'Na začátku útoku kamera sjede z výšky dolů. Klepnutím ji přeskočíš.',
 'fl.cr':'krystalů dává {0}×','fl.goal':'Dobuď 25. patro a otevře se další věž.','fl.rec':'rekord {0}','fl.skip':'klepnutím přeskočíš',
-'o.next':'Další útok sám','o.nextd':'Po konci útoku začne za 10 sekund další. Klepnutím to zastavíš.','o.wake':'Nechat displej zapnutý','o.waked':'Během útoku displej sám nezhasne. Při pauze a po konci útoku zhasíná jako jindy.','o.quit':'Ukončit útok',
+'o.next':'Další útok sám','o.nextd':'Po konci útoku začne za 10 sekund další. Klepnutím to zastavíš.','o.wake':'Nechat displej zapnutý','o.waked':'Během útoku displej sám nezhasne. Při pauze a po konci útoku zhasíná jako jindy.',
+'or.h':'Otáčení displeje','or.auto':'Automaticky','or.port':'Na výšku','or.land':'Na šířku','or.dauto':'Hra se otáčí s telefonem, když v něm máš zapnuté automatické otáčení.','or.dport':'Hra zůstane na výšku, i když telefon otočíš.','or.dland':'Hra zůstane na šířku, i když telefon otočíš.',
+'or.tap':'Po spuštění se zatím přepne až prvním klepnutím, během pár dnů už hned.','or.web':'V prohlížeči se přepne prvním klepnutím a hra zabere celý displej.',
+'or.ios':'Hra se otáčí s telefonem. Zastavíš to v Ovládacím centru tlačítkem se zámkem a šipkou.','or.no':'Tenhle přístroj hrám otáčení řídit nedovolí.','o.quit':'Ukončit útok',
 'o.sound':'ZVUK','o.snd':'Zvuk','o.sndd':'Osmibitové zvuky střelby a výbuchů.',
 'o.vib':'Vibrace','o.vibd':'Telefon zavibruje při dobytí patra.','rp.row':'Nahlásit chybu nebo nápad','rp.rowd':'Zpráva se sama vyplní verzí hry a typem zařízení.','rp.open':'Napsat','rp.h':'CHYBA NEBO NÁPAD',
 'rp.t':'Napiš, co se stalo nebo co by šlo udělat lépe. Zprávu pak pošli tomu, od koho hru máš, třeba přes WhatsApp.',
 'rp.ph':'Co se stalo? Co bylo těsně předtím?','rp.pic':'Hodně pomůže, když přiložíš i snímek obrazovky.','rp.add':'Ke zprávě se samo přidá:',
 'rp.send':'Poslat','rp.copy':'Kopírovat','rp.ok':'Zkopírováno. Teď to vlož do zprávy.','rp.done':'Hotovo, díky!','rp.bad':'Zkopírovat se to nepovedlo. Celá zpráva je v políčku, zkopíruj ji odtud.',
 'rp.sub':'Dobyj věž: chyba nebo nápad','rp.no':'(bez popisu)','rp.v':'Verze hry {0} ({1}), napsáno {2}','rp.app':'nainstalovaná','rp.web':'v prohlížeči','rp.in':'uvnitř jiné aplikace',
-'rp.d':'Displej {0} × {1} z {2} × {3}, hustota {4}','rp.f':', v boji {0} snímků za vteřinu','rp.s':'Zvuk: {0}, rychlost {1}×, vzhled {2}','rp.vb':', vibrace: {0}','rp.rm':', systém omezuje animace',
+'rp.d':'Displej {0} × {1} z {2} × {3}, hustota {4}','rp.f':', v boji {0} snímků za vteřinu','rp.s':'Zvuk: {0}, rychlost {1}×, vzhled {2}','rp.vb':', vibrace: {0}','rp.rm':', systém omezuje animace','rp.ot':', otáčení: {0}',
 'rp.m':'Kredity {0}, krystaly {1}','rp.mj':', jádra {0}','rp.p':'{0}, {1}. patro, rekord {2}. patro, dokončené útoky: {3}','rp.l':'Výzkumy v laboratoři: {0}','rp.uk':'Úkoly: {0}','rp.na':'Hraje bez účtu','rp.e':'Chyba ve verzi {1} {2}: {0}',
 'o.more':'DALŠÍ','o.how':'Jak se hraje','o.howd':'Krátký návod ke hře.','o.open':'Otevřít',
 'o.ins':'Hra na plochu','o.insd':'Otevírá se jako aplikace a funguje i bez internetu.','o.add':'Přidat','o.dev':'TESTOVACÍ REŽIM','o.exp':'Kód postupu',
@@ -968,7 +977,8 @@ resume:'Pokračovat',pause:'Pozastavit','n.h':'NOVINKY VE VERZI {0}','n.v':'VERZ
 'm.30':'Za strážní lodě zničené už dřív máš <b>{0} {1}</b>. Sestavíš z nich <b>prototypy</b> v Laboratoři.',
 'm.22':'Některá vylepšení v <b>Dílně</b> se teď odemykají natrvalo za krystaly.','m.22b':' Co jsi měl v posledním útoku, zůstává odemčené: {0}.',
 'm.mig':'Vítej ve vesmírné verzi. Za postup ze starší verze dostáváš <b>{0} {1}</b>.',
-news:[{v:'5.0.0',l:['<b>Hra bez konce.</b> Za Velkou věží začíná další galaxie s deseti novými sektory a další Velkou věží. A tak pořád dál.',
+news:[{v:'5.1.0',l:['<b>Otáčení displeje.</b> Na telefonu s Androidem si v Nastavení vybereš, jestli se hra otáčí s ním, nebo zůstane pořád na výšku či na šířku.','<b>Celý displej.</b> Hra z ikony na Androidu poběží bez horní lišty s hodinami, stejně jako jiné hry. Telefon ji na to přepne sám během pár dnů.']},
+{v:'5.0.0',l:['<b>Hra bez konce.</b> Za Velkou věží začíná další galaxie s deseti novými sektory a další Velkou věží. A tak pořád dál.',
 '<b>Nové věže.</b> Ve druhé galaxii umí každá dvě věci naráz, ve třetí a dalších tři.',
 '<b>Lodě nové generace.</b> V každé další galaxii jdou postavit za jádra. Jsou hned 2× silnější i odolnější a mají o 25 úrovní víc.',
 '<b>Tvoje cesta.</b> Přehled ukáže, které věže už máš a co tě čeká. Klepni na věž a uvidíš, co umí.']},
@@ -1335,14 +1345,17 @@ unlock:'Unlock','s.join':'These ships then join the fleet.','s.rkt':'Missile typ
 'o.autod':'A charged superweapon fires on its own. You can still tap it to fire.',
 'o.fly':'Flight down the tower','o.flyd':'At the start of an attack the camera dives down along the tower. Tap to skip it.',
 'fl.cr':'gives {0}× the crystals','fl.goal':'Take floor 25 to open the next tower.','fl.rec':'record {0}','fl.skip':'tap to skip',
-'o.next':'Next attack on its own','o.nextd':'After an attack the next one starts in 10 seconds. Tap to stop it.','o.wake':'Keep the screen on','o.waked':'The screen stays on during an attack. While paused and after the attack it turns off as usual.','o.quit':'End attack',
+'o.next':'Next attack on its own','o.nextd':'After an attack the next one starts in 10 seconds. Tap to stop it.','o.wake':'Keep the screen on','o.waked':'The screen stays on during an attack. While paused and after the attack it turns off as usual.',
+'or.h':'Screen rotation','or.auto':'Automatic','or.port':'Portrait','or.land':'Landscape','or.dauto':'The game turns with your phone if auto-rotate is on.','or.dport':'The game stays in portrait even if you turn your phone.','or.dland':'The game stays in landscape even if you turn your phone.',
+'or.tap':'For now it switches with your first tap after opening. In a few days it will be instant.','or.web':'In the browser it switches with your first tap and the game fills the whole screen.',
+'or.ios':'The game turns with your phone. To stop it, use the button with a lock and an arrow in Control Center.','or.no':'This device doesn’t let games control rotation.','o.quit':'End attack',
 'o.sound':'SOUND','o.snd':'Sound','o.sndd':'8-bit sounds of shots and explosions.',
 'o.vib':'Vibration','o.vibd':'The phone vibrates when a floor is taken.','rp.row':'Report a bug or an idea','rp.rowd':'The game version and your device are filled in for you.','rp.open':'Write','rp.h':'BUG OR IDEA',
 'rp.t':'Write what happened or what could be better. Then send the message to whoever gave you the game, for example on WhatsApp.',
 'rp.ph':'What happened? What came just before it?','rp.pic':'A screenshot helps a lot, too.','rp.add':'Added to the message for you:',
 'rp.send':'Send','rp.copy':'Copy','rp.ok':'Copied. Now paste it into a message.','rp.done':'Done, thank you!','rp.bad':'Copying didn’t work. The whole message is in the box, copy it from there.',
 'rp.sub':'Dobyj věž: bug or idea','rp.no':'(no description)','rp.v':'Game version {0} ({1}), written {2}','rp.app':'installed','rp.web':'in the browser','rp.in':'inside another app',
-'rp.d':'Screen {0} × {1} of {2} × {3}, density {4}','rp.f':', {0} frames per second in battle','rp.s':'Sound: {0}, speed {1}×, look {2}','rp.vb':', vibration: {0}','rp.rm':', reduced motion on',
+'rp.d':'Screen {0} × {1} of {2} × {3}, density {4}','rp.f':', {0} frames per second in battle','rp.s':'Sound: {0}, speed {1}×, look {2}','rp.vb':', vibration: {0}','rp.rm':', reduced motion on','rp.ot':', rotation: {0}',
 'rp.m':'Credits {0}, crystals {1}','rp.mj':', cores {0}','rp.p':'{0}, floor {1}, best floor {2}, finished attacks: {3}','rp.l':'Research in the lab: {0}','rp.uk':'Tasks: {0}','rp.na':'Playing without an account','rp.e':'Error in version {1} {2}: {0}',
 'o.more':'MORE','o.how':'How to play','o.howd':'A short guide to the game.','o.open':'Open',
 'o.ins':'Install the game','o.insd':'Opens like an app and works offline too.','o.add':'Add','o.dev':'TEST MODE','o.exp':'Progress code',
@@ -1375,7 +1388,8 @@ resume:'Resume',pause:'Pause','n.h':'WHAT’S NEW IN {0}','n.v':'VERSION {0}',
 'm.30':'For the guard ships you’ve already destroyed you have <b>{0} {1}</b>. Build <b>prototypes</b> from them in the Lab.',
 'm.22':'Some <b>Workshop</b> upgrades now unlock for good with crystals.','m.22b':' What you had in your last attack stays unlocked: {0}.',
 'm.mig':'Welcome to the space version. For your progress in the older version you get <b>{0} {1}</b>.',
-news:[{v:'5.0.0',l:['<b>A game without an end.</b> Beyond the Great Tower a new galaxy begins, with ten new sectors and another Great Tower. And so on, forever.',
+news:[{v:'5.1.0',l:['<b>Screen rotation.</b> On Android phones you can choose in Settings whether the game turns with the phone or always stays in portrait or landscape.','<b>Full screen.</b> On Android, the game opened from its icon will run without the top bar and its clock, just like other games. Your phone will switch to it by itself within a few days.']},
+{v:'5.0.0',l:['<b>A game without an end.</b> Beyond the Great Tower a new galaxy begins, with ten new sectors and another Great Tower. And so on, forever.',
 '<b>New towers.</b> In the second galaxy each one does two things at once, from the third galaxy on it’s three.',
 '<b>Ships of a new generation.</b> Every new galaxy lets you build them for cores. They are 2× stronger and tougher right away and have 25 more levels.',
 '<b>Your journey.</b> The Overview shows which towers you’ve taken and what comes next. Tap a tower to see what it does.']},
@@ -1470,7 +1484,7 @@ news:[{v:'5.0.0',l:['<b>A game without an end.</b> Beyond the Great Tower a new 
 const $=i=>document.getElementById(i);
 const cv=$('cv'),cx=cv.getContext('2d'),field=$('field');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const KP='dobyj-vez-p2',KR='dobyj-vez-r2',KOLD='dobyj-vez-p1',VER='5.0.0';
+const KP='dobyj-vez-p2',KR='dobyj-vez-r2',KOLD='dobyj-vez-p1',VER='5.1.0';
 // Poslední tři chyby hry zůstanou v zařízení, ať je hráč může poslat v hlášení i po novém načtení stránky.
 const KE='dobyj-vez-err',errs=()=>{try{const l=JSON.parse(localStorage.getItem(KE)||'[]');return Array.isArray(l)?l:[]}catch(e){return []}};
 const eLog=m=>{m=String(m||'').slice(0,200);if(!m||/^(Script error|ResizeObserver)/.test(m))return;try{localStorage.setItem(KE,JSON.stringify([{m,at:Date.now(),v:VER}].concat(errs().filter(x=>x.m!==m)).slice(0,3)))}catch(e){}};
@@ -1478,11 +1492,11 @@ addEventListener('error',e=>{if(e.message)eLog(e.message+(e.lineno?' ('+e.lineno
 addEventListener('unhandledrejection',e=>{const x=e.reason;if(x instanceof Error)eLog(x.name+': '+x.message)});
 /* ---------- jazyk: texty jsou ve slovnících TXT v bloku nad hrou ---------- */
 let LG='cs',D=TXT.cs,nf=new Intl.NumberFormat('cs-CZ'),PR=new Intl.PluralRules('cs-CZ');
-const t=(k,...a)=>{let s=D[k];if(s==null)s=TXT.en[k];if(s==null)s=TXT.cs[k];if(s==null)return k;return a.length?String(s).replace(/\{(\d)\}/g,(m,i)=>a[i]):s};
+const t=(k,...a)=>{let s=D[k];if(s==null)s=TXT.en[k];if(s==null)s=TXT.cs[k];if(s==null)return k;return a.length?String(s).replace(/\{(\d)\}/g,(m,i)=>a[i]).replace(/(\p{L})\.\.(?!\.)/gu,'$1.'):s};  // zkratka na konci věty („108 tis.“) má jen jednu tečku
 const pw=(n,k)=>{const f=t('pl.'+k);return f[PR.select(n)]||f.other};
 const pc=n=>n+t('pc');
 const dec=(x,d=1)=>String(+x.toFixed(d)).replace('.',t('dc'));
-const fmt=n=>{n=Math.floor(n);const B=t('big');if(n<1e5)return nf.format(n);if(n<1e6)return nf.format(Math.round(n/1e3))+B[0];for(let i=1,z=1e6;i<B.length;i++,z*=1e3)if(n<z*1e3)return dec(n/z)+B[i];return n.toExponential(1).replace('.',t('dc'))};
+const fmt=n=>{n=Math.floor(n);const B=t('big');if(n<1e5)return nf.format(n);if(n<999500)return nf.format(Math.round(n/1e3))+B[0];for(let i=1,z=1e6;i<B.length;i++,z*=1e3)if(n<z*999.95)return dec(n/z)+B[i];return n.toExponential(1).replace('.',t('dc'))};
 // Dvojice čísel: společnou jednotku napíše jen jednou („10,9 / 11,1 mil.“), ať se vejde na řádek.
 const fmt2=(a,b)=>{const x=fmt(a),y=fmt(b),u=t('big').find(v=>y.endsWith(v));return(u&&x.endsWith(u)?x.slice(0,-u.length):x)+' / '+y};
 const nb=x=>x.replace(/ /g,'\xa0');  // údaj, který se nesmí rozdělit na dva řádky
@@ -2068,7 +2082,11 @@ function pickLang(){
 /* ---------- aplikace na plochu ---------- */
 let insEv=null;
 const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+// Nová ikona otevírá hru přes celý displej, starší jako obyčejnou aplikaci. Když se stránka načte znovu z karty zvětšené na celý displej,
+// prohlížeč ještě chvíli hlásí totéž co u ikony, proto si hra pamatuje, odkud byla (dv-fs).
+const mm=x=>matchMedia('('+x+')').matches;
+const standalone=(()=>{let b='';try{b=sessionStorage.getItem('dv-fs')||'';sessionStorage.removeItem('dv-fs')}catch(e){}return b?b==='a':mm('display-mode: standalone')||navigator.standalone===true||mm('display-mode: fullscreen')&&(mm('pointer: coarse')||/Apple/.test(navigator.vendor))})();
+addEventListener('pagehide',()=>{if(document.fullscreenElement)try{sessionStorage.setItem('dv-fs',standalone?'a':'w')}catch(e){}});
 const inTop=(()=>{try{return window.self===window.top}catch(e){return false}})();
 // Odkaz otevřený v Messengeru nebo na Instagramu běží v prohlížeči té aplikace. Google v něm přihlášení nepovolí a hra se z něj nedá dát na plochu.
 const inApp=!standalone&&/FBAN|FBAV|FB_IAB|Instagram|Messenger|; wv\)|Snapchat|TikTok|musical_ly|Bytedance|\bLine\//i.test(navigator.userAgent);
@@ -2168,6 +2186,57 @@ function wake(on){
   }else if(wl){const l=wl;wl=null;l.release().catch(()=>{})}
 }
 addEventListener('click',()=>{wlAt=0},true); // Safari dovolí první žádost jen po klepnutí
+
+/* ---------- otáčení displeje ---------- */
+// Volba platí jen pro tenhle přístroj (a zvlášť pro ikonu a pro prohlížeč), proto není v postupu, který přenáší účet.
+// Zamknout displej smí jen hra přes celou obrazovku. Nová ikona tak běží pořád, stará ikona a karta v prohlížeči se na ni přepnou prvním klepnutím.
+// iPhone a iPad to hrám nedovolí vůbec, tam otáčení řídí jen Ovládací centrum.
+const KO='dobyj-vez-otoc'+(standalone?'':'-web'),ORL={auto:'any',port:'portrait',land:'landscape'};
+const canOri=!isIOS&&inTop&&!inApp&&!window.claude&&mm('pointer: coarse')&&!!(screen.orientation&&screen.orientation.lock);
+const oriB=standalone?'port':'auto';  // jak se hra otáčí sama od sebe
+let ori=(k=>ORL[k]?k:oriB)((()=>{try{return localStorage.getItem(KO)}catch(e){return ''}})()),oriOn=0,oriF=0,oriNo=0,oriT=-1e9;
+const oriUI=()=>{
+  const d=$('o-otd');if(!d)return;
+  d.textContent=isIOS?t('or.ios'):oriNo?t('or.no'):t('or.d'+ori)+(ori===oriB||mm('display-mode: fullscreen')&&!document.fullscreenElement?'':' '+t(standalone?'or.tap':'or.web'));
+  document.querySelectorAll('[data-ot]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.ot===ori);b.disabled=!!oriNo});
+};
+// tap = volá se z klepnutí, takže hra smí zabrat celý displej
+async function oriGo(tap){
+  if(!canOri||oriNo)return;
+  const o=screen.orientation,k=ori,el=document.documentElement,no=e=>{if(e&&e.name==='AbortError')return;oriOn=0;if(e&&e.name==='NotSupportedError'){oriNo=1;if(oriF&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}};
+  if(k===oriB){
+    if(oriOn)try{o.unlock()}catch(e){}
+    if(oriF&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+    oriOn=oriF=0;return;
+  }
+  oriOn=1;  // už od žádosti, ať jde vrátit i otáčení, které ještě neskončilo
+  try{await o.lock(ORL[k])}
+  catch(e){
+    no(e);
+    if(!e||e.name!=='SecurityError'||!tap||ori!==k||document.fullscreenElement||!el.requestFullscreen)return;
+    try{await el.requestFullscreen({navigationUI:'hide'});oriF=1;if(ori===oriB){oriGo();return}oriOn=1;await o.lock(ORL[ori])}catch(x){no(x)}
+  }finally{oriUI()}
+}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)oriOn=oriF=0;oriUI()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)oriGo()});
+// Otočením se stránka posune: přepínač, na který hráč právě klepl, zůstane vidět.
+addEventListener('resize',()=>{const e=$('o-ot');if(e&&performance.now()-oriT<4000)e.scrollIntoView({block:'center'})});
+// Sdílení a kopírování potřebují klepnutí pro sebe a při psaní by celý displej překážel.
+addEventListener('click',e=>{if(ori!==oriB&&!oriOn&&e.target.closest&&!e.target.closest('[data-ot],[data-sh],#rp-a,#po-a,a,input,textarea'))oriGo(1)});
+oriGo();
+
+/* ---------- klávesnice ---------- */
+// Přes celý displej Chrome políčko nad klávesnici sám neposune a hráč by psal naslepo. Okno se proto zkrátí o výšku klávesnice
+// a políčko se posune do toho, co je vidět. iPhone si to řídí sám.
+const vv=window.visualViewport;
+const kbUI=()=>{
+  const a=document.activeElement,h=!vv||isIOS||!a||!a.matches('.full input,.full textarea')||a.readOnly?0:Math.round(innerHeight-vv.height*vv.scale-vv.offsetTop),on=h>100;
+  document.body.classList.toggle('kb',on);if(!on)return;
+  document.body.style.setProperty('--kb',h+'px');
+  const r=a.getBoundingClientRect();if(r.top<vv.offsetTop||r.bottom>vv.offsetTop+vv.height)a.scrollIntoView({block:'center'});
+};
+if(vv)vv.addEventListener('resize',kbUI);
+document.addEventListener('focusin',kbUI);document.addEventListener('focusout',()=>setTimeout(kbUI));
 
 /* ---------- stav kreslení ---------- */
 let parts=[],texts=[],wait=[],sh=[],ar=[],bms=[],rings=[],stars=[],met=null,shake=0,flash=0,tNow=0;
@@ -3412,6 +3481,7 @@ function buildList(){
      +(canAcc?'<div id="acc">'+accHtml()+'</div>':'')
      +'<h3>'+t('o.sound')+'</h3>'+opt('o-snd',t('o.snd'),t('o.sndd'))+(navigator.vibrate?opt('o-vib',t('o.vib'),t('o.vibd')):'')
      +'<h3>'+t('o.game')+'</h3>'+opt('o-auto',t('o.auto'),t('o.autod'))+(lb('aut')>=4?opt('o-next',t('o.next'),t('o.nextd')):'')+(RM?'':opt('o-fly',t('o.fly'),t('o.flyd')))+(canWake?opt('o-wake',t('o.wake'),t('o.waked')):'')
+     +(canOri||isIOS?'<div class="opt sc" id="o-ot"><span><b>'+t('or.h')+'</b><small id="o-otd"></small></span>'+(isIOS?'':'<span class="lgb ot" role="group" aria-label="'+t('or.h')+'">'+Object.keys(ORL).map(k=>'<button data-ot="'+k+'">'+t('or.'+k)+'</button>').join('')+'</span>')+'</div>':'')
      +'<h3>'+t('o.look')+'</h3><div class="skins">'+Object.keys(SK).map(k=>'<button class="skin" data-skin="'+k+'" aria-pressed="'+(P.skin===k)+'"'+(skOk(k)?'>':' disabled>')+swatch(k)+'<span>'+SK[k].n+(skOk(k)?'':'<small>'+t('gt.lock')+'</small>')+'</span></button>').join('')+'</div>'
      +opt('o-crt',t('o.crt'),t('o.crtd'))
      +(canAcc?'<div id="acc2">'+accHtml2()+'</div>':'')
@@ -3444,6 +3514,7 @@ function opts(){
   if(K){own(opts);return}
   tg('o-crt',!!P.crt);tg('o-auto',!!P.auto);tg('o-wake',P.wake!==0);tg('o-next',P.an!==0);tg('o-fly',P.fly!==0);tg('o-snd',P.snd!==0);tg('o-vib',P.vib!==0);
   const r=$('o-insrow');if(r)r.hidden=!canIns();
+  oriUI();
 }
 function away(secs){
   if(!(secs>=60)||!S)return;
@@ -3788,6 +3859,7 @@ $('side').addEventListener('click',e=>{
   if(t.closest('#o-fly')){P.fly=P.fly===0?1:0;opts();saveP();return}
   if(t.closest('#o-next')){P.an=P.an===0?1:0;opts();saveP();return}
   if(t.closest('#o-wake')){P.wake=P.wake===0?1:0;opts();saveP();return}
+  if((b=t.closest('[data-ot]'))){ori=b.dataset.ot;oriT=performance.now();try{localStorage.setItem(KO,ori)}catch(e){}oriUI();oriGo(1);return}
   if(t.closest('#blk')){const v=bulkV(),n=v===1?10:v===10?0:v===0&&lb('aut')?-1:1;if(K)bkW=n;else P.bulk=n;bulkUI();refresh();saveP();return}
   if((b=t.closest('[data-ts]'))){sfShow(+b.dataset.ts,0,1);return}
   if((b=t.closest('[data-mx]'))){const k=b.dataset.mx;mxO[k]=b.getAttribute('aria-expanded')!=='true';refresh();const n=document.querySelector('[data-mx="'+k+'"]');if(n)n.focus({preventScroll:true});return}
@@ -3922,7 +3994,7 @@ async function repDev(){
 const repOn=x=>t(x===0?'offv':'on').toLowerCase();
 const repInf=()=>[t('rp.v',VER,t(standalone?'rp.app':'rp.web'),new Date().toLocaleString(nf.resolvedOptions().locale,{dateStyle:'medium',timeStyle:'short'})),
   repDv+(inApp?', '+t('rp.in'):''),t('rp.d',innerWidth,innerHeight,screen.width,screen.height,dec(devicePixelRatio||1,2))+(fpA?t('rp.f',Math.round(1/fpA)):''),
-  t('rp.s',repOn(P.snd),speed,(SK[P.skin]||SK.vektor).n)+(navigator.vibrate?t('rp.vb',repOn(P.vib)):'')+(RM?t('rp.rm'):''),
+  t('rp.s',repOn(P.snd),speed,(SK[P.skin]||SK.vektor).n)+(navigator.vibrate?t('rp.vb',repOn(P.vib)):'')+(RM?t('rp.rm'):'')+(canOri?t('rp.ot',t('or.'+ori).toLowerCase()):''),
   t('rp.p',(s=>gt(s)?gtN(s)+', '+gtP(s):cap(secN(s)))((S0||S).s),(S0||S).f,bestOf(P),fmt(P.st.runs)),t('rp.m',fmt(S.gold),fmt(P.cr))+(labOpen()?t('rp.mj',fmt(P.co||0)):''),K?t('rp.w',wkR(S.w).n,S.f,cnt(wkLeft())):'',P.lb.j.length?t('rp.l',P.lb.j.length):'',ukL().length?t('rp.uk',ukL().map(q=>ukT(q)+' '+fmt(q.c)+'/'+fmt(q.n)).join(' · ')):'',!canAcc?'':aOn()?aStTxt():t('rp.na')]
   .concat(errs().map(e=>t('rp.e',e.m,e.v,agoT(e.at)))).filter(Boolean);
 const repTxt=()=>{const v=$('rp-c').value.trim();return repAll?v:[t('rp.sub'),'',v||t('rp.no'),''].concat(repInf()).join('\n')};
