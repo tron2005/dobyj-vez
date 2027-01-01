@@ -40,6 +40,7 @@ Všechny texty jsou ve slovnících `TXT` na začátku `index.html` (blok nad k�
 - **Zrychlení hry** (až 5×) si odemknete za krystaly na Základně v části Vylepšení. Rychlost se přepíná tlačítkem vpravo nahoře.
 - **Výzva týdne** (v hlavní nabídce nahoře, otevře se po prvním útoku): pětiminutový útok s půjčenou flotilou, která je pro všechny stejná. Každé pondělí platí jiné pravidlo. Za dobytá patra jsou krystaly, každá odměna jednou za týden. Přihlášení hráči s přezdívkou se porovnají v **žebříčku**.
 - **Úkoly na den** (v hlavní nabídce, otevřou se s Laboratoří): každý den tři krátké úkoly za jádra, za třetí je odměna dvojnásobná. Stačí na ně jeden až dva útoky a odměna se připíše sama. Když má hráč dobývat bez jedné superzbraně, samočinná střelba ji v tom sektoru nechá stranou.
+- **Úkoly na týden** (ve stejném okně, od 3. sektoru): tři větší za jádra i krystaly, nové každé pondělí. Chtějí asi tolik, co hráč zvládne za šest průměrných útoků, takže na ně nemusí hrát každý den.
 - **Pochlubit se** (tlačítko u rekordu po útoku a ve výzvě týdne) pošle výsledek s odkazem na hru. Kdo otevře odkaz z výzvy, uvidí výsledek, který má překonat. Pozvat do hry bez výsledku jde z Nastavení.
 - **Denní zásoby:** každý den, kdy hru otevřete, dostanete krystaly. Sedmý den nejvíc. Vynechaný den nevadí.
 - V **Dílně** jde kupovat po jedné úrovni, po deseti nebo kolik stačí kredity (tlačítko „kupovat“ vedle částí dílny).
@@ -144,6 +145,7 @@ Podle simulací z prosince 2026 a ledna 2027 se sektor 2 otevře zhruba po 3 až
 ## Úkoly na den
 
 - `P.uk` je `{d, v, t}`: den, jestli je hráč už viděl, a tři úkoly (k tomu někdy `b`, viz níž). Úkol má `k` druh, `n` kolik je potřeba, `c` kolik už je, `r` odměnu, `u` = 1, když je odměna v krystalech, `x` vylepšení nebo superzbraň a `s` sektor.
+- `P.uw` je `{d, v, t}` pro úkoly na týden: číslo týdne (`wkNow`, mění se spolu s výzvou týdne) a tři úkoly. Ty mají navíc `w` = 1 a `y` = krystaly, `r` jsou vždycky jádra. Losuje je `uwWeek` ze skupin `UWT`, velikost počítá `UWM` a odměnu určují `UWC` (jádra krát nejvyšší sektor) a `UWY` (za kolik běžných útoků je krystalů, jeden útok počítá `crRun`). Otevřou se se sektorem `UWS`. Počítají se stejnými `ukAdd` a `ukSet` jako denní.
 - Losuje je `ukDay` podle data, takže na všech zařízeních stejného účtu vyjdou stejně. Z každé skupiny v `UKT` je jeden a včerejší druh se neopakuje. Jak velký úkol bude, počítá `UKM` z toho, kam hráč došel. Když by ho dnes splnit nemohl, vrátí nic a vezme se jiný.
 - Nové úkoly přijdou s novým dnem v nabídce nebo s dalším útokem. Kdo hraje přes půlnoc, dokončí ty rozdělané. Otevřené okno úkolů se přitom samo přepíše na nové (`ukDay`).
 - Počítá se přes `ukAdd` a `ukSet` přímo tam, kde se to ve hře stane. Nový druh úkolu znamená: přidat ho do `UKT`, velikost do `UKM`, text `uk.<druh>` do obou slovníků a zavolat `ukAdd` na správném místě.

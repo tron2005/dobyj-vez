@@ -2,6 +2,11 @@
 
 Czech version with older releases: [CHANGELOG.md](CHANGELOG.md).
 
+## 5.3.0 — 1 Jan 2027
+
+- **Weekly tasks.** Next to the daily tasks there are now three bigger ones that last the whole week. A few days of play are enough, so it’s fine if you don’t open the game every day. Each one gives you cores plus about as many crystals as one whole attack, added automatically.
+- You’ll find them in the main menu under Tasks. Switch between Daily and Weekly at the top of the window. They open with sector 3 and new ones come every Monday.
+
 ## 5.2.0 — 1 Jan 2027
 
 - **All-out attack.** A new power you save for the right moment. It charges as you take floors, not over time, and it never fires by itself. There are three kinds: Breach (for 8 seconds the fleet hits several times harder), Reinforcements (more ships arrive, morale is full again and the crews get some rest) and Bypass (one floor falls at once and the next one starts with less health, but you can’t bypass a guard ship). Unlock them at the Base under Superweapons. You can own all three. One is selected at a time and you can switch it at the Base whenever you like. The button counts down how long Breach will last.

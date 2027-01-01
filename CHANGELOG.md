@@ -2,6 +2,11 @@
 
 Anglicky: [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## 5.3.0 — 1. 1. 2027
+
+- **Úkoly na týden.** Vedle denních úkolů jsou teď tři větší, které platí celý týden. Stačí na ně pár dní hraní, takže nevadí, když hru každý den neotevřeš. Za každý dostaneš jádra a k tomu krystaly asi jako za jeden celý útok, připíšou se samy.
+- Najdeš je v hlavní nabídce pod Úkoly, v okně nahoře přepneš Na den a Na týden. Otevřou se se 3. sektorem a nové přijdou každé pondělí.
+
 ## 5.2.0 — 1. 1. 2027
 
 - **Generální útok.** Nová síla do boje, kterou si šetříš na správnou chvíli. Nabíjí se za dobytá patra, ne časem, a nikdy se nespustí sama. Má tři druhy: Průlom (flotila 8 sekund střílí několikrát silněji), Druhá vlna (přiletí další lodě, morálka je zase plná a posádky si odpočinou) a Obchvat (jedno patro padne hned a další začne s menším životem, jen strážní loď obejít nejde). Odemkneš je na Základně mezi Superzbraněmi. Můžeš mít všechny, vybraný je vždycky jeden a na Základně ho kdykoli vyměníš. Jak dlouho Průlom ještě poběží, odpočítává tlačítko.

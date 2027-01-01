@@ -256,6 +256,17 @@ Jak dlouho teď vydrží jedna galaxie, v závorce verze 5.1.0 změřená stejn�
 - Na jedné věži se hráč zdrží nejvíc pět útoků, dřív to bylo až třináct.
 - Generální útok vydá asi za jedno až čtyři patra navíc, podle druhu, úrovně a chvíle, kdy ho hráč pustí. Nejvíc se vyplatí počkat s Průlomem, až některé patro nejde srazit. Spuštěný hned po nabití pomůže asi jen z poloviny.
 
+## 5.3 – Úkoly na týden (hotovo ve verzi 5.3.0)
+
+Podnět: hráči chyběl cíl na delší dobu a chtěl za něj jádra i krystaly.
+
+- Tři větší úkoly ve stejném okně jako denní, nahoře se přepíná Na den a Na týden. V nabídce tak nepřibylo žádné další tlačítko. Otevřou se se 3. sektorem, o sektor později než denní a o sektor dřív než Generální útok, aby toho nebylo moc naráz.
+- Jde je splnit i bez hraní každý den: chtějí asi tolik, co hráč zvládne za šest svých průměrných útoků. Mění se v pondělí spolu s výzvou týdne.
+- První jde skoro sám (patra, strážní lodě), druhý chce něco konkrétního (superzbraně, útrata, Generální útok), třetí je těžší (šest denních úkolů, dlouhý útok). Druh se ve skupině nikdy neopakuje dva týdny po sobě.
+- Odměna za jeden úkol: jádra třikrát nejvyšší sektor a krystaly jako za jeden běžný útok. První pokus, polovina „běžné kořisti“ z denních úkolů, dával jen 0,3 až 0,9 % příjmu krystalů a nebyl by skoro znát.
+- Změřeno simulací pěti hráčů, každý 50 až 100 dní: tempo zůstalo stejné. Dva útoky denně 25 a 26 dní na galaxii (v 5.2 to bylo 24 a 26), od 110. dne 19, 22 a 23 (20, 21 a 23), pět útoků denně 17 (19), nový hráč 18, 24 a 26 (18, 25 a 25). Jeden útok denně vyšel jednou na 56 a podruhé na 70 dní (58), tak velký je u něj rozptyl simulace.
+- Z úkolů na týden je 2 až 4 % krystalů a 3 až 5 % jader, u jednoho útoku denně 11 % krystalů. Simulovaný hráč, který si úkolů vůbec nevšímá, jich splnil asi čtyři z pěti. Nejčastěji mu chyběl dlouhý útok a Generální útok, a to jsou ty, na které si má člověk vzpomenout sám.
+
 ## Účet a přenos postupu podle hráče (hotovo ve verzi 2.6.0)
 
 Hotovo 24. 12. 2026: přihlášení přes Google, ukládání do Supabase, volba při rozporu, zálohy, odhlášení a smazání účtu, zásady ochrany údajů. Vrácení zálohy přímo ve hře je hotové ve verzi 2.7.0 (Volby, část Účet, Zálohy postupu). Přihlášení na iPhonu funguje v Chromu (25. 12. 2026). Zbývá vyzkoušet ho ve hře přidané na plochu.

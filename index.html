@@ -293,6 +293,9 @@ aside{background:var(--bg);height:42%;max-height:400px;display:flex;flex-directi
 .card .uki b{font-weight:400;font-size:23px;line-height:1.05}
 .uki em{display:flex;align-items:center;justify-content:flex-end;gap:4px;font-style:normal;font-size:23px;color:var(--gold)}
 .uki em svg{width:18px;height:18px}
+/* dvě odměny pod sebou: jádra a krystaly (úkoly na týden) */
+.uki em.dve{flex-direction:column;align-items:flex-end;gap:0}.uki em span{display:flex;align-items:center;gap:4px}.uki em .y{color:var(--cry)}
+.ukg{margin:0 0 10px}
 .uki .bar{display:block;margin:0;--c:var(--acc)}
 .uki small{font-size:18px;color:var(--dim);font-variant-numeric:tabular-nums;text-align:right}
 #i-t .uki p{grid-column:1/-1;margin:0;font-size:18px;line-height:1.1;color:var(--dim)}
@@ -751,6 +754,9 @@ ok:'Rozumím',close:'Zavřít',
 'dz.h':'DENNÍ ZÁSOBY','dz.t':'Každý den, kdy hru otevřeš, přiletí zásobovací loď s krystaly. Sedmý den veze nejvíc.',
 'dz.n':'Když den vynecháš, nic se neztratí: příště pokračuješ dalším dnem.',
 'dz.d7':'7. den · nejvíc','dz.d':'{0}. den','dz.go':'Vyzvednout +{0}',
+'uk.all':'Úkoly','uk.allh':'ÚKOLY','uw.d':'Na den {0}/{1}','uw.w':'Na týden {0}/{1}','uw.t':'Každé pondělí tři nové a větší. Stačí na ně pár dní hraní.',
+'uw.z':'Počítá se každý útok i výzva týdne. Nové úkoly za {0}.','uw.zd':'Na tenhle týden máš hotovo. Nové úkoly za {0}.','uw.m':'Dnes {0}/{1} · týden {2}/{3}','uw.md':'Všechno hotovo · nové za {0}','uw.done':'ÚKOL NA TÝDEN SPLNĚN','uw.od':'<b>Úkoly na týden</b>: tři větší, odměnou jsou jádra i krystaly. Najdeš je vedle denních.',
+'uk.zbv':'Použij superzbraně, celkem {0}×','uk.gu':'Pusť {0}× Generální útok','uk.ukd':'Splň {0} denních úkolů','uw.gud':'V boji je to první tlačítko vlevo, musí se nabít.','uw.ukdd':'Počítají se úkoly z vedlejší karty Na den.',
 'uk.n':'Úkoly na den','uk.h':'ÚKOLY NA DEN','uk.t':'Každý den tři nové. Odměnou jsou jádra, ze kterých v Laboratoři sestavíš prototypy.','uk.tk':'Každý den tři nové. Odměna se ti připíše sama.',
 'uk.w':'Počítá se celý den, v útoku i ve výzvě týdne. Nové úkoly za {0}.','uk.wd':'Dnes máš hotovo. Nové úkoly za {0}.',
 'uk.mn':'Tři úkoly s odměnou','uk.m':'Hotové {0} ze {1} · zbývá {2}','uk.md':'Dnes hotovo · nové za {0}',
@@ -999,12 +1005,11 @@ resume:'Pokračovat',pause:'Pozastavit','n.h':'NOVINKY VE VERZI {0}','n.v':'VERZ
 'm.30':'Za strážní lodě zničené už dřív máš <b>{0} {1}</b>. Sestavíš z nich <b>prototypy</b> v Laboratoři.',
 'm.22':'Některá vylepšení v <b>Dílně</b> se teď odemykají natrvalo za krystaly.','m.22b':' Co jsi měl v posledním útoku, zůstává odemčené: {0}.',
 'm.mig':'Vítej ve vesmírné verzi. Za postup ze starší verze dostáváš <b>{0} {1}</b>.',
-news:[{v:'5.2.0',l:['<b>Generální útok.</b> Nabíjí se za dobytá patra a ty vybereš chvíli, kdy ho pustit. Umí zesílit palbu, přivolat další lodě, nebo srazit celé patro. Odemkneš ho na Základně mezi Superzbraněmi.',
+news:[{v:'5.3.0',l:['<b>Úkoly na týden.</b> Vedle denních úkolů máš teď i tři větší na celý týden. Stačí na ně pár dní hraní a odměnou jsou jádra i krystaly.','Najdeš je v hlavní nabídce pod Úkoly. Otevřou se se 3. sektorem.']},{v:'5.2.0',l:['<b>Generální útok.</b> Nabíjí se za dobytá patra a ty vybereš chvíli, kdy ho pustit. Umí zesílit palbu, přivolat další lodě, nebo srazit celé patro. Odemkneš ho na Základně mezi Superzbraněmi.',
 '<b>Čtyři nové věci do Dílny.</b> Soustředěná palba, Trhliny, Záchranné čluny a Deflektory. Odemkneš je na Základně mezi Vylepšeními.',
 'Obojí se otevře se 4. sektorem.',
 '<b>Krystaly v boji.</b> Nahoře je teď vidíš hned pod kredity.',
 'Věže od 2. galaxie mají víc života, aby je nové zbraně nesmetly hned.']},
-{v:'5.1.0',l:['<b>Otáčení displeje.</b> Na telefonu s Androidem si v Nastavení vybereš, jestli se hra otáčí s ním, nebo zůstane pořád na výšku či na šířku.','<b>Celý displej.</b> Hra z ikony na Androidu poběží bez horní lišty s hodinami, stejně jako jiné hry. Telefon ji na to přepne sám během pár dnů.']},
 {v:'5.0.0',l:['<b>Hra bez konce.</b> Za Velkou věží začíná další galaxie s deseti novými sektory a další Velkou věží. A tak pořád dál.',
 '<b>Nové věže.</b> Ve druhé galaxii umí každá dvě věci naráz, ve třetí a dalších tři.',
 '<b>Lodě nové generace.</b> V každé další galaxii jdou postavit za jádra. Jsou hned 2× silnější i odolnější a mají o 25 úrovní víc.',
@@ -1178,6 +1183,9 @@ ok:'Got it',close:'Close',
 'dz.h':'DAILY SUPPLIES','dz.t':'Every day you open the game, a supply ship arrives with crystals. Day seven brings the most.',
 'dz.n':'Miss a day and you lose nothing: next time you simply carry on with the next day.',
 'dz.d7':'Day 7 · best','dz.d':'Day {0}','dz.go':'Collect +{0}',
+'uk.all':'Tasks','uk.allh':'TASKS','uw.d':'Daily {0}/{1}','uw.w':'Weekly {0}/{1}','uw.t':'Three new, bigger ones every Monday. A few days of play are enough.',
+'uw.z':'Every attack counts, and so does the weekly challenge. New tasks in {0}.','uw.zd':'All done for this week. New tasks in {0}.','uw.m':'Today {0}/{1} · week {2}/{3}','uw.md':'All done · new in {0}','uw.done':'WEEKLY TASK COMPLETE','uw.od':'<b>Weekly tasks</b>: three bigger ones, the reward is cores and crystals. You’ll find them next to the daily ones.',
+'uk.zbv':'Use superweapons {0} times','uk.gu':'Use the All-out attack {0}×','uk.ukd':'Complete {0} daily tasks','uw.gud':'In battle it’s the first button on the left. It has to charge first.','uw.ukdd':'Tasks from the Daily tab count.',
 'uk.n':'Daily tasks','uk.h':'DAILY TASKS','uk.t':'Three new ones every day. The reward is cores, which you turn into prototypes in the Lab.','uk.tk':'Three new ones every day. The reward is added for you.',
 'uk.w':'The whole day counts, in attacks and in the weekly challenge. New tasks in {0}.','uk.wd':'All done for today. New tasks in {0}.',
 'uk.mn':'Three tasks with rewards','uk.m':'{0} of {1} done · {2} left','uk.md':'Done for today · new in {0}',
@@ -1425,12 +1433,11 @@ resume:'Resume',pause:'Pause','n.h':'WHAT’S NEW IN {0}','n.v':'VERSION {0}',
 'm.30':'For the guard ships you’ve already destroyed you have <b>{0} {1}</b>. Build <b>prototypes</b> from them in the Lab.',
 'm.22':'Some <b>Workshop</b> upgrades now unlock for good with crystals.','m.22b':' What you had in your last attack stays unlocked: {0}.',
 'm.mig':'Welcome to the space version. For your progress in the older version you get <b>{0} {1}</b>.',
-news:[{v:'5.2.0',l:['<b>All-out attack.</b> It charges as you take floors, and you choose the moment to use it. It can boost your fire, call in more ships or bring down a whole floor. Unlock it at the Base under Superweapons.',
+news:[{v:'5.3.0',l:['<b>Weekly tasks.</b> Next to the daily tasks there are now three bigger ones for the whole week. A few days of play are enough, and the reward is cores and crystals.','You’ll find them in the main menu under Tasks. They open with sector 3.']},{v:'5.2.0',l:['<b>All-out attack.</b> It charges as you take floors, and you choose the moment to use it. It can boost your fire, call in more ships or bring down a whole floor. Unlock it at the Base under Superweapons.',
 '<b>Four new things in the Workshop.</b> Focused fire, Cracks, Escape pods and Deflectors. Unlock them at the Base under Upgrades.',
 'Both open with sector 4.',
 '<b>Crystals in battle.</b> You can now see them at the top, right below your credits.',
 'Towers from galaxy 2 on have more health, so the new weapons don’t sweep them away.']},
-{v:'5.1.0',l:['<b>Screen rotation.</b> On Android phones you can choose in Settings whether the game turns with the phone or always stays in portrait or landscape.','<b>Full screen.</b> On Android, the game opened from its icon will run without the top bar and its clock, just like other games. Your phone will switch to it by itself within a few days.']},
 {v:'5.0.0',l:['<b>A game without an end.</b> Beyond the Great Tower a new galaxy begins, with ten new sectors and another Great Tower. And so on, forever.',
 '<b>New towers.</b> In the second galaxy each one does two things at once, from the third galaxy on it’s three.',
 '<b>Ships of a new generation.</b> Every new galaxy lets you build them for cores. They are 2× stronger and tougher right away and have 25 more levels.',
@@ -1526,7 +1533,7 @@ news:[{v:'5.2.0',l:['<b>All-out attack.</b> It charges as you take floors, and y
 const $=i=>document.getElementById(i);
 const cv=$('cv'),cx=cv.getContext('2d'),field=$('field');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const KP='dobyj-vez-p2',KR='dobyj-vez-r2',KOLD='dobyj-vez-p1',VER='5.2.0';
+const KP='dobyj-vez-p2',KR='dobyj-vez-r2',KOLD='dobyj-vez-p1',VER='5.3.0';
 // Poslední tři chyby hry zůstanou v zařízení, ať je hráč může poslat v hlášení i po novém načtení stránky.
 const KE='dobyj-vez-err',errs=()=>{try{const l=JSON.parse(localStorage.getItem(KE)||'[]');return Array.isArray(l)?l:[]}catch(e){return []}};
 const eLog=m=>{m=String(m||'').slice(0,200);if(!m||/^(Script error|ResizeObserver)/.test(m))return;try{localStorage.setItem(KE,JSON.stringify([{m,at:Date.now(),v:VER}].concat(errs().filter(x=>x.m!==m)).slice(0,3)))}catch(e){}};
@@ -1979,6 +1986,7 @@ function wkDone(){
 // Losují se podle data, takže na všech zařízeních stejného účtu vyjdou stejně. První jde skoro sám, druhý chce něco konkrétního, třetí je těžší a dá dvojnásobek.
 const UKT=[['pat','str','nak'],['zbr','utr','lab','vyz'],['sek','bez','jed']],UKW={pat:'fl',jed:'fl',sek:'fl',bez:'fl',str:'gua',utr:'cry'};
 const r5=(v,a,b)=>Math.max(a,Math.min(b,Math.round(v/5)*5)),one=(r,a)=>a[Math.floor(r()*a.length)],perA=k=>1.5*P.st[k]/Math.max(1,P.st.runs);
+const rd2=v=>{const z=10**Math.max(0,Math.floor(Math.log10(v))-1);return Math.round(v/z)*z},cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 const ukS=()=>secL().filter(k=>!gt(k)&&k<secMax()).slice(-SECN);  // dobyté sektory, nejvýš deset posledních
 // Jak velký úkol hráči dát, podle toho, co zvládne za jeden až dva útoky. Vrátí 0, když by ho dnes splnit nemohl. r = náhoda pro tenhle den.
 const UKM={
@@ -1986,20 +1994,46 @@ const UKM={
   str:()=>({n:Math.max(2,Math.min(6,Math.round(perA('guards'))))}),
   nak:r=>{const o=one(r,ruVis().filter(o=>!o.max&&!o.up));return {n:Math.min(30,rMax(o)),x:o.id}},
   zbr:r=>{const x=one(r,SW.filter(swOn)).id;return {n:x==='oprava'?3:10,x}}, // opravná vlna sama střílí jen při nízké morálce
-  utr:()=>{const v=crB()*2,z=10**Math.max(0,Math.floor(Math.log10(v))-1),n=Math.max(20,Math.round(v/z)*z);return P.cr>=n&&{n}},
+  utr:()=>{const n=Math.max(20,rd2(crB()*2));return P.cr>=n&&{n}},
   lab:()=>labCan()&&{n:1},
   vyz:()=>wkOpen()&&!wkMine().n&&{n:1},
   sek:r=>({n:20,s:one(r,ukS())}),
   bez:r=>({n:15,s:one(r,ukS()),x:one(r,SW.filter(swOn)).id}),
   jed:()=>({n:r5(.6*P.best,15,40)})
 };
+// Úkoly na týden: tři větší, počítají se stejně jako denní. Otevřou se s UWS. sektorem a mění se v pondělí spolu s výzvou týdne.
+// P.uw = {d týden, v 1 = hráč je už viděl, t úkoly}. Úkol má navíc w 1 a y = krystaly, r jsou vždycky jádra (0, když už nejsou potřeba).
+// Kolik toho chtějí, vychází z průměru hráče krát asi šest útoků. Stačí na ně pár dní a víkend taky.
+// Krystalů je za každý jako za UWY běžných útoků. crRun sčítá patra stejným vzorcem jako boj (floorDown), bez prvních dobytí a trofejí.
+const crRun=()=>{let b=0;for(let k=1,m=secMax();k<=m;k++){const f=P.bs[k]||0;b=Math.max(b,(.7*f+f*f/8)*secCr(k))}return Math.max(1,b)*crMul()*(1+TRB.cr/100)*crLab()};
+const UWS=3,UWC=3,UWY=1,UWT=[['pat','str'],['zbr','utr','gu'],['ukd','jed']];
+const UWM={
+  pat:()=>({n:cl(rd2(perA('floors')*4),60,600)}),
+  str:()=>({n:cl(rd2(perA('guards')*4),6,60)}),
+  zbr:()=>SW.some(swOn)&&{n:cl(rd2(perA('sw')*4),30,900)},
+  utr:()=>({n:Math.max(50,rd2(crRun()*3))}),
+  gu:()=>guAny()&&{n:cl(Math.round(perA('floors')*.7/guN()),3,6)},
+  ukd:()=>({n:6}),
+  jed:()=>({n:r5(.8*P.best,20,80)})
+};
+const uwOpen=()=>secMax()>=UWS,uwL=()=>P.uw?P.uw.t:[],uwN=()=>uwL().filter(q=>q.c>=q.n).length,ukA=()=>ukL().concat(uwL());
 // Jádra už nejsou na nic potřeba: prototypy jsou nejlepší a všechny lodě mají nejnovější generaci
 const coFull=()=>XP.every(x=>pv('x_'+x.id)>=XM)&&!UL.some(o=>gnNx(o.k));
 const ukL=()=>P.uk?P.uk.t:[],ukN=()=>ukL().filter(q=>q.c>=q.n).length,ukIn=()=>!!P.uk&&P.uk.d===today();
 const ukEnds=()=>{const d=new Date();return Math.max(6e4,new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)-d)};
 // Nové úkoly přijdou s novým dnem, ale až v nabídce nebo s dalším útokem. Kdo hraje přes půlnoc, svoje rozdělané dokončí.
+function uwWeek(){
+  const d=wkNow();if(!ready||!uwOpen()||P.uw&&P.uw.d===d)return;
+  own(()=>{
+    const o=uwL(),r=rng(d*31+7),u=coFull()?1:0,T=[];
+    UWT.forEach((L,i)=>{for(const [,k] of L.map(k=>[r()+(o[i]&&o[i].k===k?1:0),k]).sort((a,b)=>a[0]-b[0])){const q=UWM[k](r);if(!q)continue;T.push(Object.assign({k,c:0,r:u?0:UWC*secMax(),y:Math.max(1,rd2(crRun()*UWY*(u+1))),w:1},q));break}});
+    P.uw={d,v:0,t:T};
+  });
+  saveP();
+  if(infoOpen&&infoF===ukShow&&!$('info').hidden)ukShow();
+}
 function ukDay(){
-  if(!ready||!labOpen()||ukIn())return;
+  uwWeek();if(!ready||!labOpen()||ukIn())return;
   own(()=>{
     const o=ukL(),[y,m,d]=today().split('-').map(Number),r=rng(y*400+m*31+d),u=coFull()?1:0,T=[];
     UKT.forEach((L,i)=>{
@@ -2014,8 +2048,8 @@ function ukDay(){
   saveP();
   if(infoOpen&&infoF===ukShow&&!$('info').hidden)ukShow();  // okno otevřené přes půlnoc hned ukáže nové
 }
-const ukT=q=>t('uk.'+q.k,fmt(q.n),UKW[q.k]?pw(q.n,UKW[q.k]):q.x?RU.concat(SW).find(o=>o.id===q.x).n:'',q.s&&sNo(q.s),q.k==='bez'?t('uk.b')[q.x]:'');
-function ukSet(k,f,x,s){for(const q of ukL())if(q.k===k&&q.c<q.n&&(!q.x||q.x===x)&&(!q.s||q.s===s)){q.c=Math.min(q.n,f(q.c));if(q.c>=q.n)ukDone(q)}}
+const ukT=q=>t('uk.'+(q.w&&q.k==='zbr'?'zbv':q.k),fmt(q.n),UKW[q.k]?pw(q.n,UKW[q.k]):q.x?RU.concat(SW).find(o=>o.id===q.x).n:'',q.s&&sNo(q.s),q.k==='bez'?t('uk.b')[q.x]:'');
+function ukSet(k,f,x,s){for(const q of ukA())if(q.k===k&&q.c<q.n&&(!q.x||q.x===x)&&(!q.s||q.s===s)){q.c=Math.min(q.n,f(q.c));if(q.c>=q.n)ukDone(q)}}
 const ukAdd=(k,m,x,s)=>ukSet(k,c=>c+m,x,s),ukSpend=c=>{if(P.cr<c)ukAdd('utr',c-P.cr)};
 // Dobyté patro
 function ukFl(){
@@ -2025,22 +2059,25 @@ function ukFl(){
 // Superzbraň, bez které se má v tomhle sektoru dobývat. Sama nevystřelí, ručně ji hráč spustit může, ale patra se pak do úkolu počítají až v dalším útoku. S.uz = co už v tomhle útoku vystřelilo.
 const ukNo=id=>!K&&!(S.uz||{})[id]&&ukL().some(q=>q.k==='bez'&&q.c<q.n&&q.s===S.s&&q.x===id);
 function ukDone(q){
-  const run=tab==='run'&&!S.over,a=t('uk.done',fmt(q.r),pw(q.r,q.u?'cry':'core')),b=ukT(q),g=S.got;
-  if(q.u){P.cr+=q.r;P.st.cr+=q.r}else{P.co=(P.co||0)+q.r;P.st.co+=q.r}
+  const run=tab==='run'&&!S.over,c=q.w?q.y:q.u?q.r:0,j=q.u?0:q.r,g=S.got;
+  const a=q.w?t('uw.done'):t('uk.done',fmt(q.r),pw(q.r,q.u?'cry':'core')),b=q.w?(j?'+'+fmt(j)+' '+pw(j,'core')+', ':'')+'+'+fmt(c)+' '+pw(c,'cry'):ukT(q);
+  P.cr+=c;P.st.cr+=c;P.co=(P.co||0)+j;P.st.co+=j;
   if(q.s&&q.s===P.sec&&P.uk.b>0){P.sec=Math.min(secMax(),P.uk.b);P.uk.b=0}
   if(q.k==='bez'){texts=texts.filter(o=>o.k!=='ub');wait=wait.filter(a=>a[6].k!=='ub')}  // připomínka na začátku útoku už neplatí
-  P.st.uk++;if(run&&!K){g.uk=(g.uk||0)+1;if(q.u)g.cr+=q.r;else g.co=(g.co||0)+q.r}
-  if(run)text(TX,CY-84,a,C.ok,4,23,{d:[b,Math.min(19,Math.floor((W-24)/b.length/.4))],r:1});else{const e=$('toast');say((e.hidden?'':e.textContent+' · ')+a,C.ok,3.5)}
-  snd('coin');vib([40,30,40]);saveP();
+  P.st.uk++;if(run&&!K){g.uk=(g.uk||0)+1;g.cr+=c;g.co=(g.co||0)+j}
+  if(run)text(TX,CY-84,a,C.ok,4,23,{d:[b,Math.min(19,Math.floor((W-24)/b.length/.4))],r:1});else{const e=$('toast');say((e.hidden?'':e.textContent+' · ')+a+(q.w?': '+b:''),C.ok,3.5)}
+  snd('coin');vib([40,30,40]);if(!q.w)ukAdd('ukd',1);saveP();
 }
-const ukZ=()=>t(ukN()<ukL().length?'uk.w':'uk.wd',tim(ukEnds()));
+let ukTab='d';const uwTab=()=>ukTab==='w'&&uwL().length>0;  // která karta okna je otevřená: d na den, w na týden
+const ukZ=()=>uwTab()?t(uwN()<uwL().length?'uw.z':'uw.zd',tim(wkEnds())):t(ukN()<ukL().length?'uk.w':'uk.wd',tim(ukEnds()));
 function ukShow(){
-  ukDay();if(P.uk&&!P.uk.v){P.uk.v=1;saveP()}
+  ukDay();const W=uwTab(),U=W?P.uw:P.uk,wn=uwL().length;if(U&&!U.v){U.v=1;saveP()}
   // Do dobytého sektoru vede od úkolu rovnou tlačítko. Rozehraný útok jinde se musí nejdřív dohrát.
-  const L=ukL(),go=idle(),h={utr:'uk.utrd',vyz:'uk.vyzd',bez:P.auto&&'uk.beza',jed:'uk.jedd'};
-  showInfo(t('uk.h'),'<p>'+t(L.some(q=>q.u)?'uk.tk':'uk.t')+'</p>'+L.map(q=>{
+  const L=W?uwL():ukL(),go=idle(),h={gu:'uw.gud',ukd:'uw.ukdd',utr:'uk.utrd',vyz:'uk.vyzd',bez:P.auto&&'uk.beza',jed:'uk.jedd'};
+  const sg=(k,n,m,v)=>'<button data-ut="'+k+'" aria-pressed="'+(W===(k==='w'))+'"'+(v?'':' class="nw"')+'>'+t('uw.'+k,n,m)+'</button>';
+  showInfo(t(wn?'uk.allh':'uk.h'),(wn?'<div class="seg ukg">'+sg('d',ukN(),ukL().length,P.uk&&P.uk.v)+sg('w',uwN(),wn,P.uw.v)+'</div>':'')+'<p>'+t(W?'uw.t':L.some(q=>q.u)?'uk.tk':'uk.t')+'</p>'+L.map(q=>{
     const g=q.c>=q.n,d=!g&&(q.s&&!go&&S.s!==q.s?'uk.wait':q.k==='bez'&&!go&&(S.uz||{})[q.x]?'uk.used':h[q.k]);
-    return '<div class="uki'+(g?' got':'')+'"><b>'+ukT(q)+'</b><em>'+(g?'✓':'+'+fmt(q.r)+(q.u?ICO.cry:ICO.core))+'</em>'
+    return '<div class="uki'+(g?' got':'')+'"><b>'+ukT(q)+'</b><em'+(W&&!g?' class="dve"':'')+'>'+(g?'✓':W?(q.r?'<span>+'+fmt(q.r)+ICO.core+'</span>':'')+'<span class="y">+'+fmt(q.y)+ICO.cry+'</span>':'+'+fmt(q.r)+(q.u?ICO.cry:ICO.core))+'</em>'
       +(g||q.n<2?'':'<span class="bar"><i style="width:'+(q.c/q.n*100).toFixed(1)+'%"></i></span><small>'+t('st.of',fmt(q.c),fmt(q.n))+'</small>')+(d?'<p>'+t(d)+'</p>':'')+(!g&&q.s&&go?'<button class="sec" data-uk="'+q.s+'">'+t('uk.at',sNo(q.s))+'</button>':'')+'</div>';
   }).join('')+'<p class="mut" id="uk-z">'+ukZ()+'</p>',0,ukShow);
 }
@@ -2048,6 +2085,7 @@ function ukShow(){
 const setSec=n=>{P.sec=n;if(P.uk)P.uk.b=0};
 $('i-t').addEventListener('click',e=>{
   const a=e.target.closest('[data-at]');if(a&&idle()){setSec(+a.dataset.at);infoOpen=false;$('info').hidden=true;nextRun();return}  // z mapy cesty
+  const u=e.target.closest('[data-ut]');if(u){ukTab=u.dataset.ut;ukShow();return}  // karty Na den a Na týden
   const b=e.target.closest('[data-uk]'),n=b&&+b.dataset.uk;if(!n||!idle())return;
   if(!ukIn()){ukShow();return}  // půlnoc přišla přesně teď a úkoly už jsou jiné
   if(P.sec!==n){P.uk.b=P.sec;P.sec=n}infoOpen=false;$('info').hidden=true;nextRun();
@@ -2543,7 +2581,7 @@ function guAdd(){
 function guGo(){
   const o=guK();if(!o||S.over||S.wn>0||(S.gn||0)<guN())return;
   if(o.id==='obchvat'&&isG(S.f)){text(TX,CY-48,t('gu.no'),C.dim,2.4,21,{r:1,k:'g',now:1});return}
-  const p=guP(o),R=Math.hypot(W,H)/2;S.gn=0;P.st.gu++;
+  const p=guP(o),R=Math.hypot(W,H)/2;S.gn=0;P.st.gu++;ukAdd('gu',1);
   text(TX,CY-48,(o.n+'!').toLocaleUpperCase(LG),C.gold,2,28,{r:1,k:'g',now:1});shake=RM?0:.5;snd('gu');vib([50,40,90]);
   if(o.id==='prulom')S.fx.gu=GUS;
   else if(o.id==='posily'){for(let i=0;i<p;i++)spawn();S.mor=maxMor();S.ft=Math.min(S.ft,tireAt(S.f)*GUR);S.tw=0}
@@ -3394,7 +3432,7 @@ function menuUI(){
   const row=(id,ic,x,y,e,k)=>{h+='<button class="mi'+(k?' '+k:'')+'" id="t-'+id+'">'+ic+'<span><b>'+x+'</b><small>'+y+'</small></span>'+(e?'<em>'+e+'</em>':'')+'</button>'};
   row('wk',ICO.zeb,t('wk.n'),n<1?c?t('iv.wait'):t('hm.lock'):c&&m.b<=c?t('iv.c',wkSum(c)):m.n?t('hm.best',f,pw(f,'fl'),tim(wkEnds())):t('hm.left',R.n,tim(wkEnds())),n&&!m.n?t('hm.new'):'',n?'':'lk');
   if(labOpen()){ukDay();const uz=$('uk-z');if(uz&&infoOpen){const z=ukZ();if(uz.textContent!==z)uz.textContent=z}
-    const n=ukN(),L=ukL().length,z=ukEnds(),x=z<36e5?tim(z):Math.floor(z/36e5)+' h',w=ukIn()&&(P.uk.v||n);row('uk',ICO.ukol,t('uk.n'),!w?t('uk.mn'):n<L?t('uk.m',n,L,x):t('uk.md',x),w||!ukIn()?'':t('hm.new'))}
+    const n=ukN(),L=ukL().length,z=ukEnds(),x=z<36e5?tim(z):Math.floor(z/36e5)+' h',w=ukIn()&&(P.uk.v||n),wl=uwL().length,wn=uwN();row('uk',ICO.ukol,t(wl?'uk.all':'uk.n'),wl?n<L||wn<wl?t('uw.m',n,L,wn,wl):t('uw.md',x):!w?t('uk.mn'):n<L?t('uk.m',n,L,x):t('uk.md',x),(w||!ukIn())&&(!wl||P.uw.v||wn)?'':t('hm.new'))}
   if(n){const q=shopN(),z=q>=SHM;row('base',ICO.base,t('tab.base'),GA?t('hm.gn'):z?t('hm.cann',fmt(q),pw(q,'buy')):t(BN?'hm.can':n<2?'hm.base1':'hm.base'),nw('base'),GA||z||BN?'hot':'')}
   if(labOpen()){const J=jobs(),fr=J.length<P.lb.s;row('lab',ICO.lab,t('tab.lab'),LN?t('hm.pro'):fr&&labAny()?t('hm.free'):!J.length?t('hm.labx'):t('hm.run',tim(Math.max(6e4,Math.min(...J.map(x=>x.b))-Date.now()))),nw('lab'),LN||fr&&labCan()?'hot':'')}
   if(n>2)row('ovw',ICO.ovw,t('tab.ovw'),t('hm.ovw'),nw('ovw'));
@@ -3413,7 +3451,7 @@ function menuUI(){
 $('menu').addEventListener('click',e=>{
   const b=e.target.closest('.mi'),k=b&&b.id.slice(2);if(!b||!ready)return;
   if(k==='wk'){if(wkOpen())wkShow();else say(t(cil()?'iv.wait':'hm.lock'),C.ink)}
-  else if(k==='uk')ukShow();
+  else if(k==='uk'){ukTab=ukN()>=ukL().length&&uwN()<uwL().length?'w':'d';ukShow()}
   else if(k==='acc')aIn();
   else setTab(k);
 });
@@ -3973,7 +4011,7 @@ function showEnd(first){
   if(!$('e-y').hidden)$('e-yt').textContent=t('end.w'+w,S.f,pc(Math.max(1,Math.ceil((G?G.hp/G.mx:S.hp/S.mx)*100))));
   endTips();
   // Co se po tomhle útoku novému hráči odkrylo
-  const nL=(S.od?t('od.'+S.od):[]).concat(S.got.sec===2?t('uk.od'):S.got.sec===UPS?t('gu.od'):[]),nT=Object.keys(P.tr).length;
+  const nL=(S.od?t('od.'+S.od):[]).concat(S.got.sec===2?t('uk.od'):S.got.sec===UWS?t('uw.od'):S.got.sec===UPS?t('gu.od'):[]),nT=Object.keys(P.tr).length;
   $('e-nw').hidden=!nL.length;$('e-nw').innerHTML='<b>'+t('od.h')+'</b><ul>'+nL.map(x=>'<li>'+x.replace('{0}',nT?t('od.tr',nT):'')+'</li>').join('')+'</ul>';
   // Sektor se vybírá v hlavní nabídce. Tady jen ve chvíli, kdy se otevřel nový.
   $('e-secrow').hidden=!S.got.sec||gt(S.got.sec)||v;endSec();
@@ -4131,7 +4169,7 @@ const repOn=x=>t(x===0?'offv':'on').toLowerCase();
 const repInf=()=>[t('rp.v',VER,t(standalone?'rp.app':'rp.web'),new Date().toLocaleString(nf.resolvedOptions().locale,{dateStyle:'medium',timeStyle:'short'})),
   repDv+(inApp?', '+t('rp.in'):''),t('rp.d',innerWidth,innerHeight,screen.width,screen.height,dec(devicePixelRatio||1,2))+(fpA?t('rp.f',Math.round(1/fpA)):''),
   t('rp.s',repOn(P.snd),speed,(SK[P.skin]||SK.vektor).n)+(navigator.vibrate?t('rp.vb',repOn(P.vib)):'')+(RM?t('rp.rm'):'')+(canOri?t('rp.ot',t('or.'+ori).toLowerCase()):''),
-  t('rp.p',(s=>gt(s)?gtN(s)+', '+gtP(s):cap(secN(s)))((S0||S).s),(S0||S).f,bestOf(P),fmt(P.st.runs)),t('rp.m',fmt(S.gold),fmt(P.cr))+(labOpen()?t('rp.mj',fmt(P.co||0)):''),K?t('rp.w',wkR(S.w).n,S.f,cnt(wkLeft())):'',P.lb.j.length?t('rp.l',P.lb.j.length):'',ukL().length?t('rp.uk',ukL().map(q=>ukT(q)+' '+fmt(q.c)+'/'+fmt(q.n)).join(' · ')):'',!canAcc?'':aOn()?aStTxt():t('rp.na')]
+  t('rp.p',(s=>gt(s)?gtN(s)+', '+gtP(s):cap(secN(s)))((S0||S).s),(S0||S).f,bestOf(P),fmt(P.st.runs)),t('rp.m',fmt(S.gold),fmt(P.cr))+(labOpen()?t('rp.mj',fmt(P.co||0)):''),K?t('rp.w',wkR(S.w).n,S.f,cnt(wkLeft())):'',P.lb.j.length?t('rp.l',P.lb.j.length):'',ukA().length?t('rp.uk',ukA().map(q=>ukT(q)+' '+fmt(q.c)+'/'+fmt(q.n)).join(' · ')):'',!canAcc?'':aOn()?aStTxt():t('rp.na')]
   .concat(errs().map(e=>t('rp.e',e.m,e.v,agoT(e.at)))).filter(Boolean);
 const repTxt=()=>{const v=$('rp-c').value.trim();return repAll?v:[t('rp.sub'),'',v||t('rp.no'),''].concat(repInf()).join('\n')};
 const repUI=()=>{$('rp-l').innerHTML='<b>'+t('rp.add')+'</b><br>'+repInf().map(x=>escH(x).replace(/(\d[.,]|[A-Z][a-z]{2}) (?=\d)/g,'$1\u00a0')).join('<br>')};
@@ -4735,6 +4773,7 @@ function start(d){
   labCalc();
   P.dz=Object.assign({d:'',n:0},P.dz);speed=P.spd||1;
   if(P.uk&&!(Array.isArray(P.uk.t)&&P.uk.t.every(q=>q&&UKM[q.k]&&q.n>0&&(!q.x||RU.concat(SW).some(o=>o.id===q.x)))))delete P.uk;
+  if(P.uw&&!(Array.isArray(P.uw.t)&&P.uw.t.every(q=>q&&q.w&&UWM[q.k]&&q.n>0)))delete P.uw;
   // Kdo 25. patro posledního sektoru dobyl už ve starší verzi, uvidí v nabídce rovnou Velkou věž. Jen jednou, pak si vybírá sám.
   if(!P.gv&&gt(secMax())){P.gv=1;if(P.sec===SECN&&!(okRun(r)&&!r.over))P.sec=SECN+1}
   let wr=null,nov=0;
