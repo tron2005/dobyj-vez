@@ -2,6 +2,15 @@
 
 Czech version with older releases: [CHANGELOG.md](CHANGELOG.md).
 
+## 5.2.0 — 1 Jan 2027
+
+- **All-out attack.** A new power you save for the right moment. It charges as you take floors, not over time, and it never fires by itself. There are three kinds: Breach (for 8 seconds the fleet hits several times harder), Reinforcements (more ships arrive, morale is full again and the crews get some rest) and Bypass (one floor falls at once and the next one starts with less health, but you can’t bypass a guard ship). Unlock them at the Base under Superweapons. You can own all three. One is selected at a time and you can switch it at the Base whenever you like. The button counts down how long Breach will last.
+- **Four new things in the Workshop.** Focused fire (the longer ships fight for one floor, the harder they hit), Cracks (the next floor starts with less health), Escape pods (lost ships and fatigue cost less morale) and Deflectors (some shots bounce back at the tower). Unlock them at the Base under Upgrades.
+- Both open with sector 4. None of it applies in the Weekly challenge, so everyone plays on equal terms.
+- **Crystals in battle.** You can see them at the top, right below your credits.
+- Finished upgrades now move to the end of the list in the Workshop, so you can see at once what’s left to buy.
+- Towers from galaxy 2 on have more health, so the new weapons don’t sweep them away. Nothing changes for towers in galaxy 1.
+
 ## 5.1.0 — 27 Dec 2026
 
 - **Screen rotation.** On Android phones, Settings now has three choices: Automatic (the game turns with your phone), Portrait or Landscape. The choice applies to that one phone only.

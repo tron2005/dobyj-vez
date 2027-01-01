@@ -2,6 +2,15 @@
 
 Anglicky: [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## 5.2.0 — 1. 1. 2027
+
+- **Generální útok.** Nová síla do boje, kterou si šetříš na správnou chvíli. Nabíjí se za dobytá patra, ne časem, a nikdy se nespustí sama. Má tři druhy: Průlom (flotila 8 sekund střílí několikrát silněji), Druhá vlna (přiletí další lodě, morálka je zase plná a posádky si odpočinou) a Obchvat (jedno patro padne hned a další začne s menším životem, jen strážní loď obejít nejde). Odemkneš je na Základně mezi Superzbraněmi. Můžeš mít všechny, vybraný je vždycky jeden a na Základně ho kdykoli vyměníš. Jak dlouho Průlom ještě poběží, odpočítává tlačítko.
+- **Čtyři nové věci do Dílny.** Soustředěná palba (čím déle lodě bojují o jedno patro, tím větší dávají ránu), Trhliny (další patro začne s menším životem), Záchranné čluny (ztracené lodě i únava berou méně morálky) a Deflektory (část střel se odrazí zpátky do věže). Odemkneš je na Základně mezi Vylepšeními.
+- Obojí se otevře se 4. sektorem. Ve Výzvě týdne nic z toho neplatí, aby měli všichni stejné podmínky.
+- **Krystaly v boji.** Nahoře je vidíš hned pod kredity.
+- V Dílně jdou hotová vylepšení na konec seznamu, takže hned vidíš, co jde ještě koupit.
+- Věže od 2. galaxie mají víc života, aby je nové zbraně nesmetly hned. V 1. galaxii se síla věží nemění.
+
 ## 5.1.0 — 27. 12. 2026
 
 - **Otáčení displeje.** Na telefonu s Androidem si v Nastavení vybereš jednu ze tří možností: Automaticky (hra se otáčí s telefonem), Na výšku, nebo Na šířku. Volba platí jen pro ten jeden telefon.

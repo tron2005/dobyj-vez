@@ -231,6 +231,31 @@ Podnět: hru spuštěnou z ikony nešlo otočit na šířku, uměla to jen v pro
 - Zkouška na telefonu ukázala, že klávesnice na celém displeji zakrývá políčko, do kterého hráč píše. Okno se proto při psaní zkrátí a políčko je vždycky vidět, i na šířku, kde nad klávesnicí zbývá jen úzký proužek.
 - Protože bude pohled na šířku vidět častěji, jsou v něm okna širší a na malém telefonu se celá nabídka vejde bez posouvání.
 
+## 5.2 – Generální útok a nové věci do Dílny (hotovo ve verzi 5.2.0)
+
+Podnět: kdo má skoro všechno koupené, střídá v boji už jen sílu zbraní, pancíř a morálku a nemá za co utrácet krystaly. Chybělo mu něco nového přímo do boje a taky vidět tam krystaly.
+
+- **Generální útok** se nabíjí za dobytá patra, ne časem. Hráč ho tak má jen několikrát za útok a rozhoduje se, kdy ho pustit. Nikdy se nespustí sám, ani s Autopilotem.
+- Tři druhy se hodí pokaždé na něco jiného. Průlom na strážní loď a na patro, které skoro padá. Druhá vlna, když dochází morálka. Obchvat na obyčejné patro, které nejde srazit, nebo těsně před strážní lodí, protože další patro začne poškozené. Vybraný je jen jeden.
+- **Čtyři nové věci do Dílny**: Soustředěná palba, Trhliny, Záchranné čluny a Deflektory. První tři nemají strop, takže v dlouhém útoku je pořád co kupovat.
+- Všechno se odemyká natrvalo za krystaly, od 10 tisíc výš. Otevře se to až se 4. sektorem, začátečník o tom do té doby neví. Ve výzvě týdne nic z toho neplatí.
+- Krystaly jsou v boji vidět hned pod kredity. Dřív byly vidět jen v nabídce a na stránkách z ní.
+- Hotová vylepšení se v Dílně řadí na konec, aby bylo hned vidět, co jde ještě koupit.
+
+Kdy na to hráč dosáhne (simulace dne po dni, nový hráč, dva útoky denně): první věc odemkne 10. den, poslední 21. den. Úrovně Generálního útoku pak kupuje ještě další měsíc a půl. Kdo už je ve druhé galaxii, odemkne všechno během prvních dvou dnů a poslední úroveň koupí při dvou útocích denně 46. den, při pěti 31. den.
+
+Jak dlouho teď vydrží jedna galaxie, v závorce verze 5.1.0 změřená stejným způsobem:
+
+| Útoků denně | 1. galaxie | 2. galaxie | 3. galaxie | 4. galaxie | 7. a 8. galaxie |
+|---|---|---|---|---|---|
+| 1 | – | 58 dní (60) | – | – | – |
+| 2 | 18 dní (22) | 24 až 25 dní (30) | 25 až 26 dní (23 až 26) | 24 dní (27) | 21 až 23 dní (26) |
+| 5 | – | 19 dní (23) | – | – | – |
+
+- Nové věci flotilu dohromady zesílí asi třikrát až čtyřikrát. Bez další změny by druhá galaxie trvala místo 30 dní jen 20, proto mají věže od druhé galaxie 1,7× víc života než v 5.1.0. Koho čeká první galaxie, toho se to netýká.
+- Na jedné věži se hráč zdrží nejvíc pět útoků, dřív to bylo až třináct.
+- Generální útok vydá asi za jedno až čtyři patra navíc, podle druhu, úrovně a chvíle, kdy ho hráč pustí. Nejvíc se vyplatí počkat s Průlomem, až některé patro nejde srazit. Spuštěný hned po nabití pomůže asi jen z poloviny.
+
 ## Účet a přenos postupu podle hráče (hotovo ve verzi 2.6.0)
 
 Hotovo 24. 12. 2026: přihlášení přes Google, ukládání do Supabase, volba při rozporu, zálohy, odhlášení a smazání účtu, zásady ochrany údajů. Vrácení zálohy přímo ve hře je hotové ve verzi 2.7.0 (Volby, část Účet, Zálohy postupu). Přihlášení na iPhonu funguje v Chromu (25. 12. 2026). Zbývá vyzkoušet ho ve hře přidané na plochu.
