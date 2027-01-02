@@ -2,6 +2,10 @@
 
 Czech version with older releases: [CHANGELOG.md](CHANGELOG.md).
 
+## 5.3.1 — 2 Jan 2027
+
+- **Tasks in landscape.** With your phone held sideways, all three tasks sit next to each other and the whole window fits without scrolling. This goes for both daily and weekly tasks, and for smaller tablets too. Nothing changes in portrait.
+
 ## 5.3.0 — 1 Jan 2027
 
 - **Weekly tasks.** Next to the daily tasks there are now three bigger ones that last the whole week. A few days of play are enough, so it’s fine if you don’t open the game every day. Each one gives you cores plus about as many crystals as one whole attack, added automatically.

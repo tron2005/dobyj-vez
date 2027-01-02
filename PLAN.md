@@ -267,6 +267,8 @@ Podnět: hráči chyběl cíl na delší dobu a chtěl za něj jádra i krystaly
 - Změřeno simulací pěti hráčů, každý 50 až 100 dní: tempo zůstalo stejné. Dva útoky denně 25 a 26 dní na galaxii (v 5.2 to bylo 24 a 26), od 110. dne 19, 22 a 23 (20, 21 a 23), pět útoků denně 17 (19), nový hráč 18, 24 a 26 (18, 25 a 25). Jeden útok denně vyšel jednou na 56 a podruhé na 70 dní (58), tak velký je u něj rozptyl simulace.
 - Z úkolů na týden je 2 až 4 % krystalů a 3 až 5 % jader, u jednoho útoku denně 11 % krystalů. Simulovaný hráč, který si úkolů vůbec nevšímá, jich splnil asi čtyři z pěti. Nejčastěji mu chyběl dlouhý útok a Generální útok, a to jsou ty, na které si má člověk vzpomenout sám.
 
+Ve verzi 5.3.1 jsou na šířku tři úkoly vedle sebe (`.ukw`, `.ukl`), a to na displejích širokých aspoň 600 a vysokých nejvýš 760 bodů. Pod sebou by se do takové výšky nevešly. Okno se tak vejde bez posouvání od displeje 667 × 375 výš, i s nejdelšími texty, s rozehraným útokem a na iPhonu s výřezem. Na 640 × 360 taky, jen anglicky při rozehraném útoku zbývá posunout asi 40 bodů. Do výšky 520 bodů se vynechá úvodní věta, do 405 bodů i poznámka nad tlačítkem do sektoru.
+
 ## Účet a přenos postupu podle hráče (hotovo ve verzi 2.6.0)
 
 Hotovo 24. 12. 2026: přihlášení přes Google, ukládání do Supabase, volba při rozporu, zálohy, odhlášení a smazání účtu, zásady ochrany údajů. Vrácení zálohy přímo ve hře je hotové ve verzi 2.7.0 (Volby, část Účet, Zálohy postupu). Přihlášení na iPhonu funguje v Chromu (25. 12. 2026). Zbývá vyzkoušet ho ve hře přidané na plochu.

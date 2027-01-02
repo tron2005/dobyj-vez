@@ -460,6 +460,28 @@ aside{background:var(--bg);height:42%;max-height:400px;display:flex;flex-directi
 @media(max-height:480px){#rep .stk{position:static}#rep .stk::before{display:none}#help .stk{display:flex;flex-wrap:wrap;gap:0 8px}#help .stk p{flex-basis:100%}#help .stk button{flex:1;width:auto}}
 /* telefon na šířku: širší okna, ať se vejdou celá bez posouvání, a v návodu jazyk vedle nadpisu */
 @media(max-height:480px) and (min-width:600px){#info .card,#vyz .card,#nak .card,#rep .card,#baks .card,#end .card{max-width:720px;padding-top:11px}}
+/* Úkoly na šířku: přepínač vedle nadpisu a tři karty vedle sebe, ať se okno vejde bez posouvání (pod sebou chce až 730 bodů na výšku). Na telefonu se vynechá úvodní věta, na nejnižších displejích i poznámka nad tlačítkem. */
+@media(max-height:760px) and (min-width:600px){
+#info.ukw .card{max-width:900px;padding-top:9px}
+#info.ukw h2{float:left;margin:0 16px 0 0;line-height:44px}
+.ukw #i-t>.mut{margin:0;font-size:18px;line-height:1.1}
+.ukw .ukg{margin-bottom:7px}
+.ukl{display:flex;gap:8px;clear:both;margin-bottom:6px}
+.ukl .uki{flex:1 1 0;min-width:0;margin:0;padding:6px 10px;gap:4px 10px;grid-template-rows:auto auto auto 1fr}
+.card .ukl .uki b,.ukl .uki em{font-size:21px}
+.ukl .uki:not(.got) b,.ukl .uki:not(.got) em{grid-column:1/-1}
+.ukl .uki:not(.got) em{flex-direction:row;justify-content:flex-start}.ukl .uki em.dve{gap:12px}
+#i-t .ukl .uki p{align-self:start}.ukl .uki .sec{align-self:end;min-height:42px;padding:0 2px;font-size:20px}
+#info.ukw .stk{margin-top:4px;padding-bottom:calc(8px + max(12px,env(safe-area-inset-bottom)))}
+#info.ukw .stk .pri{min-height:46px;margin-top:4px}
+}
+@media(max-height:520px) and (min-width:600px){.ukw #i-t>p:not(.mut){display:none}}
+@media(max-height:405px) and (min-width:600px){
+.ukl .uka{display:none}
+#info.ukw .card{padding-top:7px}#info.ukw h2{line-height:40px}.ukw .ukg{margin-bottom:5px}.ukw .ukg button{min-height:40px}
+.ukl .uki{row-gap:3px;padding:5px 9px}.card .ukl .uki b,.ukl .uki em{font-size:20px}.ukl .uki .sec{min-height:40px;margin-top:1px}
+.ukw #i-t>.mut{font-size:17px}#info.ukw .stk .pri{min-height:42px;margin-top:2px}
+}
 @media(max-height:480px) and (min-width:520px){#help .card{max-width:640px;position:relative}#help h2{margin-bottom:16px}#help .lgr{position:absolute;top:10px;right:18px;margin:0}}
 @media(max-height:300px){#h-acct{display:none}}
 /* přihlášený hráč už větu o jménu hry viděl a na malém displeji by zakryla konec návodu */
@@ -1005,7 +1027,7 @@ resume:'Pokračovat',pause:'Pozastavit','n.h':'NOVINKY VE VERZI {0}','n.v':'VERZ
 'm.30':'Za strážní lodě zničené už dřív máš <b>{0} {1}</b>. Sestavíš z nich <b>prototypy</b> v Laboratoři.',
 'm.22':'Některá vylepšení v <b>Dílně</b> se teď odemykají natrvalo za krystaly.','m.22b':' Co jsi měl v posledním útoku, zůstává odemčené: {0}.',
 'm.mig':'Vítej ve vesmírné verzi. Za postup ze starší verze dostáváš <b>{0} {1}</b>.',
-news:[{v:'5.3.0',l:['<b>Úkoly na týden.</b> Vedle denních úkolů máš teď i tři větší na celý týden. Stačí na ně pár dní hraní a odměnou jsou jádra i krystaly.','Najdeš je v hlavní nabídce pod Úkoly. Otevřou se se 3. sektorem.']},{v:'5.2.0',l:['<b>Generální útok.</b> Nabíjí se za dobytá patra a ty vybereš chvíli, kdy ho pustit. Umí zesílit palbu, přivolat další lodě, nebo srazit celé patro. Odemkneš ho na Základně mezi Superzbraněmi.',
+news:[{v:'5.3.1',l:['<b>Úkoly na šířku.</b> S telefonem na šířku vidíš všechny tři úkoly vedle sebe a okno se vejde bez posouvání.']},{v:'5.3.0',l:['<b>Úkoly na týden.</b> Vedle denních úkolů máš teď i tři větší na celý týden. Stačí na ně pár dní hraní a odměnou jsou jádra i krystaly.','Najdeš je v hlavní nabídce pod Úkoly. Otevřou se se 3. sektorem.']},{v:'5.2.0',l:['<b>Generální útok.</b> Nabíjí se za dobytá patra a ty vybereš chvíli, kdy ho pustit. Umí zesílit palbu, přivolat další lodě, nebo srazit celé patro. Odemkneš ho na Základně mezi Superzbraněmi.',
 '<b>Čtyři nové věci do Dílny.</b> Soustředěná palba, Trhliny, Záchranné čluny a Deflektory. Odemkneš je na Základně mezi Vylepšeními.',
 'Obojí se otevře se 4. sektorem.',
 '<b>Krystaly v boji.</b> Nahoře je teď vidíš hned pod kredity.',
@@ -1433,7 +1455,7 @@ resume:'Resume',pause:'Pause','n.h':'WHAT’S NEW IN {0}','n.v':'VERSION {0}',
 'm.30':'For the guard ships you’ve already destroyed you have <b>{0} {1}</b>. Build <b>prototypes</b> from them in the Lab.',
 'm.22':'Some <b>Workshop</b> upgrades now unlock for good with crystals.','m.22b':' What you had in your last attack stays unlocked: {0}.',
 'm.mig':'Welcome to the space version. For your progress in the older version you get <b>{0} {1}</b>.',
-news:[{v:'5.3.0',l:['<b>Weekly tasks.</b> Next to the daily tasks there are now three bigger ones for the whole week. A few days of play are enough, and the reward is cores and crystals.','You’ll find them in the main menu under Tasks. They open with sector 3.']},{v:'5.2.0',l:['<b>All-out attack.</b> It charges as you take floors, and you choose the moment to use it. It can boost your fire, call in more ships or bring down a whole floor. Unlock it at the Base under Superweapons.',
+news:[{v:'5.3.1',l:['<b>Tasks in landscape.</b> With your phone held sideways, all three tasks sit next to each other and the window fits without scrolling.']},{v:'5.3.0',l:['<b>Weekly tasks.</b> Next to the daily tasks there are now three bigger ones for the whole week. A few days of play are enough, and the reward is cores and crystals.','You’ll find them in the main menu under Tasks. They open with sector 3.']},{v:'5.2.0',l:['<b>All-out attack.</b> It charges as you take floors, and you choose the moment to use it. It can boost your fire, call in more ships or bring down a whole floor. Unlock it at the Base under Superweapons.',
 '<b>Four new things in the Workshop.</b> Focused fire, Cracks, Escape pods and Deflectors. Unlock them at the Base under Upgrades.',
 'Both open with sector 4.',
 '<b>Crystals in battle.</b> You can now see them at the top, right below your credits.',
@@ -1533,7 +1555,7 @@ news:[{v:'5.3.0',l:['<b>Weekly tasks.</b> Next to the daily tasks there are now 
 const $=i=>document.getElementById(i);
 const cv=$('cv'),cx=cv.getContext('2d'),field=$('field');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const KP='dobyj-vez-p2',KR='dobyj-vez-r2',KOLD='dobyj-vez-p1',VER='5.3.0';
+const KP='dobyj-vez-p2',KR='dobyj-vez-r2',KOLD='dobyj-vez-p1',VER='5.3.1';
 // Poslední tři chyby hry zůstanou v zařízení, ať je hráč může poslat v hlášení i po novém načtení stránky.
 const KE='dobyj-vez-err',errs=()=>{try{const l=JSON.parse(localStorage.getItem(KE)||'[]');return Array.isArray(l)?l:[]}catch(e){return []}};
 const eLog=m=>{m=String(m||'').slice(0,200);if(!m||/^(Script error|ResizeObserver)/.test(m))return;try{localStorage.setItem(KE,JSON.stringify([{m,at:Date.now(),v:VER}].concat(errs().filter(x=>x.m!==m)).slice(0,3)))}catch(e){}};
@@ -2075,11 +2097,11 @@ function ukShow(){
   // Do dobytého sektoru vede od úkolu rovnou tlačítko. Rozehraný útok jinde se musí nejdřív dohrát.
   const L=W?uwL():ukL(),go=idle(),h={gu:'uw.gud',ukd:'uw.ukdd',utr:'uk.utrd',vyz:'uk.vyzd',bez:P.auto&&'uk.beza',jed:'uk.jedd'};
   const sg=(k,n,m,v)=>'<button data-ut="'+k+'" aria-pressed="'+(W===(k==='w'))+'"'+(v?'':' class="nw"')+'>'+t('uw.'+k,n,m)+'</button>';
-  showInfo(t(wn?'uk.allh':'uk.h'),(wn?'<div class="seg ukg">'+sg('d',ukN(),ukL().length,P.uk&&P.uk.v)+sg('w',uwN(),wn,P.uw.v)+'</div>':'')+'<p>'+t(W?'uw.t':L.some(q=>q.u)?'uk.tk':'uk.t')+'</p>'+L.map(q=>{
-    const g=q.c>=q.n,d=!g&&(q.s&&!go&&S.s!==q.s?'uk.wait':q.k==='bez'&&!go&&(S.uz||{})[q.x]?'uk.used':h[q.k]);
+  showInfo(t(wn?'uk.allh':'uk.h'),(wn?'<div class="seg ukg">'+sg('d',ukN(),ukL().length,P.uk&&P.uk.v)+sg('w',uwN(),wn,P.uw.v)+'</div>':'')+'<p>'+t(W?'uw.t':L.some(q=>q.u)?'uk.tk':'uk.t')+'</p><div class="ukl">'+L.map(q=>{
+    const g=q.c>=q.n,at=!g&&q.s&&go,d=!g&&(q.s&&!go&&S.s!==q.s?'uk.wait':q.k==='bez'&&!go&&(S.uz||{})[q.x]?'uk.used':h[q.k]);
     return '<div class="uki'+(g?' got':'')+'"><b>'+ukT(q)+'</b><em'+(W&&!g?' class="dve"':'')+'>'+(g?'✓':W?(q.r?'<span>+'+fmt(q.r)+ICO.core+'</span>':'')+'<span class="y">+'+fmt(q.y)+ICO.cry+'</span>':'+'+fmt(q.r)+(q.u?ICO.cry:ICO.core))+'</em>'
-      +(g||q.n<2?'':'<span class="bar"><i style="width:'+(q.c/q.n*100).toFixed(1)+'%"></i></span><small>'+t('st.of',fmt(q.c),fmt(q.n))+'</small>')+(d?'<p>'+t(d)+'</p>':'')+(!g&&q.s&&go?'<button class="sec" data-uk="'+q.s+'">'+t('uk.at',sNo(q.s))+'</button>':'')+'</div>';
-  }).join('')+'<p class="mut" id="uk-z">'+ukZ()+'</p>',0,ukShow);
+      +(g||q.n<2?'':'<span class="bar"><i style="width:'+(q.c/q.n*100).toFixed(1)+'%"></i></span><small>'+t('st.of',fmt(q.c),fmt(q.n))+'</small>')+(d?'<p'+(at?' class="uka"':'')+'>'+t(d)+'</p>':'')+(at?'<button class="sec" data-uk="'+q.s+'">'+t('uk.at',sNo(q.s))+'</button>':'')+'</div>';
+  }).join('')+'</div><p class="mut" id="uk-z">'+ukZ()+'</p>',0,ukShow);
 }
 // P.uk.b = sektor, ze kterého hráč tlačítkem odešel. Po splnění úkolu se výběr vrátí tam (ukDone), když si ho mezitím nezmění sám (setSec).
 const setSec=n=>{P.sec=n;if(P.uk)P.uk.b=0};
@@ -3929,7 +3951,7 @@ function pzUI(){
 const vNum=v=>{const a=String(v||'').split('.').map(Number);return (a[0]||0)*1e6+(a[1]||0)*1e3+(a[2]||0)};
 // acc = nabídnout i volbu jiného účtu, f = jak okno napsat znovu, když se změní jazyk
 let infoF=null;
-function showInfo(h,x,acc,f){infoF=f||null;$('i-h').textContent=h;$('i-t').innerHTML=x;$('i-acc').hidden=!acc;infoOpen=true;$('info').hidden=false;hist()}
+function showInfo(h,x,acc,f){infoF=f||null;$('info').classList.toggle('ukw',f===ukShow);$('i-h').textContent=h;$('i-t').innerHTML=x;$('i-acc').hidden=!acc;infoOpen=true;$('info').hidden=false;hist()}
 // Čím si proti věži nejvíc pomoct v Dílně. Když to hráč ještě nemá odemčené, řekne se mu to a po útoku je to první rada.
 const SFU={pas:'stit',vyh:'opravy',let:'pochod'},sfUn=k=>{const o=SFU[k]&&RU.find(x=>x.id===SFU[k]);return o&&!ruOk(o)?' '+t('sf.un',o.n):''};
 // Tlačítko s názvem věže, v hlavní nabídce i v pauze. Klepnutím se ukáže, co věž umí a co na ni platí, v posledním sektoru i co umí právě teď (f = patro).

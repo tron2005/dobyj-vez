@@ -2,6 +2,10 @@
 
 Anglicky: [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## 5.3.1 — 2. 1. 2027
+
+- **Úkoly na šířku.** S telefonem na šířku jsou všechny tři úkoly vedle sebe a okno se vejde celé, bez posouvání. Platí to pro úkoly na den i na týden a taky na menších tabletech. Na výšku se nic nemění.
+
 ## 5.3.0 — 1. 1. 2027
 
 - **Úkoly na týden.** Vedle denních úkolů jsou teď tři větší, které platí celý týden. Stačí na ně pár dní hraní, takže nevadí, když hru každý den neotevřeš. Za každý dostaneš jádra a k tomu krystaly asi jako za jeden celý útok, připíšou se samy.
