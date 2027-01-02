@@ -2,6 +2,11 @@
 
 Anglicky: [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## 5.3.2 — 2. 1. 2027
+
+- **Plynulejší hra.** Na starších a pomalejších telefonech je boj výrazně plynulejší, nejvíc s velkou flotilou. Hra se při ní na nich i zpomalovala, teď běží správnou rychlostí. Všechno vypadá stejně jako dřív.
+- **Okno úkolů na šířku.** Na displejích se zaoblenými rohy je vidět celý rámeček.
+
 ## 5.3.1 — 2. 1. 2027
 
 - **Úkoly na šířku.** S telefonem na šířku jsou všechny tři úkoly vedle sebe a okno se vejde celé, bez posouvání. Platí to pro úkoly na den i na týden a taky na menších tabletech. Na výšku se nic nemění.

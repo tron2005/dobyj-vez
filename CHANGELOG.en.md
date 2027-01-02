@@ -2,6 +2,11 @@
 
 Czech version with older releases: [CHANGELOG.md](CHANGELOG.md).
 
+## 5.3.2 — 2 Jan 2027
+
+- **Smoother game.** On older and slower phones the battle runs much more smoothly, most of all with a big fleet. The game also used to slow down there, and now it runs at the right speed. Everything looks the same as before.
+- **Tasks window in landscape.** On displays with rounded corners you can see the whole frame.
+
 ## 5.3.1 — 2 Jan 2027
 
 - **Tasks in landscape.** With your phone held sideways, all three tasks sit next to each other and the whole window fits without scrolling. This goes for both daily and weekly tasks, and for smaller tablets too. Nothing changes in portrait.

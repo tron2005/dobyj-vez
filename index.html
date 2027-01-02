@@ -475,6 +475,8 @@ aside{background:var(--bg);height:42%;max-height:400px;display:flex;flex-directi
 #info.ukw .stk{margin-top:4px;padding-bottom:calc(8px + max(12px,env(safe-area-inset-bottom)))}
 #info.ukw .stk .pri{min-height:46px;margin-top:4px}
 }
+/* Širší okraj, ať zaoblený roh displeje neukousne rámeček. Kratší displeje (16 : 9) rohy zaoblené nemají a potřebují každý bod. */
+@media(max-height:760px) and (min-width:700px){#info.ukw{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}}
 @media(max-height:520px) and (min-width:600px){.ukw #i-t>p:not(.mut){display:none}}
 @media(max-height:405px) and (min-width:600px){
 .ukl .uka{display:none}
@@ -1027,7 +1029,7 @@ resume:'Pokračovat',pause:'Pozastavit','n.h':'NOVINKY VE VERZI {0}','n.v':'VERZ
 'm.30':'Za strážní lodě zničené už dřív máš <b>{0} {1}</b>. Sestavíš z nich <b>prototypy</b> v Laboratoři.',
 'm.22':'Některá vylepšení v <b>Dílně</b> se teď odemykají natrvalo za krystaly.','m.22b':' Co jsi měl v posledním útoku, zůstává odemčené: {0}.',
 'm.mig':'Vítej ve vesmírné verzi. Za postup ze starší verze dostáváš <b>{0} {1}</b>.',
-news:[{v:'5.3.1',l:['<b>Úkoly na šířku.</b> S telefonem na šířku vidíš všechny tři úkoly vedle sebe a okno se vejde bez posouvání.']},{v:'5.3.0',l:['<b>Úkoly na týden.</b> Vedle denních úkolů máš teď i tři větší na celý týden. Stačí na ně pár dní hraní a odměnou jsou jádra i krystaly.','Najdeš je v hlavní nabídce pod Úkoly. Otevřou se se 3. sektorem.']},{v:'5.2.0',l:['<b>Generální útok.</b> Nabíjí se za dobytá patra a ty vybereš chvíli, kdy ho pustit. Umí zesílit palbu, přivolat další lodě, nebo srazit celé patro. Odemkneš ho na Základně mezi Superzbraněmi.',
+news:[{v:'5.3.2',l:['<b>Plynulejší hra.</b> Na starších a pomalejších telefonech je boj výrazně plynulejší, nejvíc s velkou flotilou. Vypadá stejně jako dřív.','Okno úkolů na šířku má celý rámeček i na displejích se zaoblenými rohy.']},{v:'5.3.1',l:['<b>Úkoly na šířku.</b> S telefonem na šířku vidíš všechny tři úkoly vedle sebe a okno se vejde bez posouvání.']},{v:'5.3.0',l:['<b>Úkoly na týden.</b> Vedle denních úkolů máš teď i tři větší na celý týden. Stačí na ně pár dní hraní a odměnou jsou jádra i krystaly.','Najdeš je v hlavní nabídce pod Úkoly. Otevřou se se 3. sektorem.']},{v:'5.2.0',l:['<b>Generální útok.</b> Nabíjí se za dobytá patra a ty vybereš chvíli, kdy ho pustit. Umí zesílit palbu, přivolat další lodě, nebo srazit celé patro. Odemkneš ho na Základně mezi Superzbraněmi.',
 '<b>Čtyři nové věci do Dílny.</b> Soustředěná palba, Trhliny, Záchranné čluny a Deflektory. Odemkneš je na Základně mezi Vylepšeními.',
 'Obojí se otevře se 4. sektorem.',
 '<b>Krystaly v boji.</b> Nahoře je teď vidíš hned pod kredity.',
@@ -1455,7 +1457,7 @@ resume:'Resume',pause:'Pause','n.h':'WHAT’S NEW IN {0}','n.v':'VERSION {0}',
 'm.30':'For the guard ships you’ve already destroyed you have <b>{0} {1}</b>. Build <b>prototypes</b> from them in the Lab.',
 'm.22':'Some <b>Workshop</b> upgrades now unlock for good with crystals.','m.22b':' What you had in your last attack stays unlocked: {0}.',
 'm.mig':'Welcome to the space version. For your progress in the older version you get <b>{0} {1}</b>.',
-news:[{v:'5.3.1',l:['<b>Tasks in landscape.</b> With your phone held sideways, all three tasks sit next to each other and the window fits without scrolling.']},{v:'5.3.0',l:['<b>Weekly tasks.</b> Next to the daily tasks there are now three bigger ones for the whole week. A few days of play are enough, and the reward is cores and crystals.','You’ll find them in the main menu under Tasks. They open with sector 3.']},{v:'5.2.0',l:['<b>All-out attack.</b> It charges as you take floors, and you choose the moment to use it. It can boost your fire, call in more ships or bring down a whole floor. Unlock it at the Base under Superweapons.',
+news:[{v:'5.3.2',l:['<b>Smoother game.</b> On older and slower phones the battle runs much more smoothly, most of all with a big fleet. It looks the same as before.','In landscape, the tasks window shows its whole frame even on displays with rounded corners.']},{v:'5.3.1',l:['<b>Tasks in landscape.</b> With your phone held sideways, all three tasks sit next to each other and the window fits without scrolling.']},{v:'5.3.0',l:['<b>Weekly tasks.</b> Next to the daily tasks there are now three bigger ones for the whole week. A few days of play are enough, and the reward is cores and crystals.','You’ll find them in the main menu under Tasks. They open with sector 3.']},{v:'5.2.0',l:['<b>All-out attack.</b> It charges as you take floors, and you choose the moment to use it. It can boost your fire, call in more ships or bring down a whole floor. Unlock it at the Base under Superweapons.',
 '<b>Four new things in the Workshop.</b> Focused fire, Cracks, Escape pods and Deflectors. Unlock them at the Base under Upgrades.',
 'Both open with sector 4.',
 '<b>Crystals in battle.</b> You can now see them at the top, right below your credits.',
@@ -1555,7 +1557,7 @@ news:[{v:'5.3.1',l:['<b>Tasks in landscape.</b> With your phone held sideways, a
 const $=i=>document.getElementById(i);
 const cv=$('cv'),cx=cv.getContext('2d'),field=$('field');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const KP='dobyj-vez-p2',KR='dobyj-vez-r2',KOLD='dobyj-vez-p1',VER='5.3.1';
+const KP='dobyj-vez-p2',KR='dobyj-vez-r2',KOLD='dobyj-vez-p1',VER='5.3.2';
 // Poslední tři chyby hry zůstanou v zařízení, ať je hráč může poslat v hlášení i po novém načtení stránky.
 const KE='dobyj-vez-err',errs=()=>{try{const l=JSON.parse(localStorage.getItem(KE)||'[]');return Array.isArray(l)?l:[]}catch(e){return []}};
 const eLog=m=>{m=String(m||'').slice(0,200);if(!m||/^(Script error|ResizeObserver)/.test(m))return;try{localStorage.setItem(KE,JSON.stringify([{m,at:Date.now(),v:VER}].concat(errs().filter(x=>x.m!==m)).slice(0,3)))}catch(e){}};
@@ -2369,7 +2371,7 @@ document.addEventListener('focusin',kbUI);document.addEventListener('focusout',(
 /* ---------- stav kreslení ---------- */
 let parts=[],texts=[],wait=[],sh=[],ar=[],bms=[],rings=[],stars=[],met=null,shake=0,flash=0,tNow=0;
 let W=400,H=600,sc=1,dpr=1,TX=200,CY=260;
-let sv=null,sg=null,bgL=null,b1,b2,b3,g1,g2,g3;
+let sv=null,sg=null,bgL=null,glw=[];
 let speed=1,ready=0,autoT=0,dailyOpen=false,quitT=0,paused=false,autoP=0,pzH=0,helpOpen=false,awayOpen=false,infoOpen=false,msSec=0,tab='home',lastF='',last=0,saveT=3,hudT=0,migB=0,quitArm=0;
 const sub={run:'utok',base:'lode',lab:'vyz',ovw:'max',opt:'nast'};
 const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -2974,9 +2976,8 @@ function resize(){
   dpr=Math.min(2,devicePixelRatio||1);
   cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);
   sv=mk(cv.width,cv.height);sg=sv.getContext('2d');
-  b1=mk(cv.width>>1,cv.height>>1);g1=b1.getContext('2d');
-  b2=mk(cv.width>>2,cv.height>>2);g2=b2.getContext('2d');
-  b3=mk(cv.width>>3,cv.height>>3);g3=b3.getContext('2d');
+  // Vrstvy záře: polovina, čtvrtina a osmina plochy. Plátno má vždy aspoň 200 × 200 bodů, i když se z něj použije jen roh: menší počítá Android mimo grafický čip a hra by na něj u každého snímku čekala.
+  glw=[1,2,3].map(i=>{const w=Math.max(1,cv.width>>i),h=Math.max(1,cv.height>>i),c=mk(Math.max(200,w),Math.max(200,h));return{c,g:c.getContext('2d'),w,h}});
   sc=Math.min(r.width/400,r.height/560);
   W=r.width/sc;H=r.height/sc;TX=W/2;CY=H*.47;recen();hmH=$('hm').offsetHeight||hmH;
   const sr=rng(7);stars=[];
@@ -3020,22 +3021,38 @@ const TWG=[10,5],twS=s=>gt(s)?TWG:TW[(gi(s)+3*gx(s))%TW.length],twN=()=>K?TW[S.w
 // Od druhé galaxie obíhají kolem jádra body: kolik jich je, tolikátá je to galaxie (nejvýš osm).
 const gxDots=(s,r,a,f)=>{const g=K?0:gx(s),n=g?Math.min(8,g+1):0;for(let i=0;i<n;i++){const q=a+i*6.2832/n;f(Math.cos(q)*r,Math.sin(q)*r)}};
 function ngon(g,x,y,r,rot,n){g.beginPath();for(let i=0;i<n;i++){const a=rot+i*6.2832/n;g[i?'lineTo':'moveTo'](x+Math.cos(a)*r,y+Math.sin(a)*r)}g.closePath()}
-function drawShip(g,u){
-  const T=UT[u.k],s=1.15;
-  g.save();g.translate(u.x,u.y);g.rotate(u.a);g.scale(s,s);
-  const par=S.fx.par>0;
-  g.strokeStyle=par?C.dim:S.fx.gu>0?C.gold:C.fleet;g.lineWidth=(S.fx.gu>0?1.7:1.25)/s;
-  poly(g,SH[u.k]);const hf=shF(u.k);if(hf){g.fillStyle=g.strokeStyle;g.globalAlpha=hf;g.fill();g.globalAlpha=1}g.stroke();
-  const ex=SH2[u.k];
-  if(ex){g.beginPath();for(const l of ex){g.moveTo(l[0][0],l[0][1]);g.lineTo(l[1][0],l[1][1])}g.stroke()}
-  const fl=par?0:((S.fx.turbo>0?8:3.5)+Math.random()*3)*(1+.3*Math.min(4,shG(u.k)));
-  g.globalAlpha=.7;g.beginPath();
-  for(const t of TAIL[u.k]){g.moveTo(t[0],t[1]);g.lineTo(t[0]-fl,t[1])}
-  g.stroke();g.globalAlpha=1;
-  if(u.at>0&&T.wp==='las'){g.beginPath();g.arc(9,0,1.6,0,6.283);g.stroke()}
-  if(u.k==='vel'){g.globalAlpha=.55;g.lineWidth=1;g.setLineDash([3,5]);g.lineDashOffset=-tNow*14;g.beginPath();g.arc(0,0,24,0,6.283);g.stroke();g.setLineDash([]);g.globalAlpha=1}
+// Lodě se nekreslí u každého snímku čáru po čáře, ale jako hotové obrázky z jednoho plátna. Se stovkou lodí je to na slabém telefonu znát.
+// Plátno se připraví znovu, jen když se změní barva, tloušťka čáry, velikost nebo generace lodí. Navíc pro jistotu po deseti vteřinách a po návratu do hry: když systém mezitím uvolní grafickou paměť, zůstalo by prázdné.
+// Políčka: každý druh lodě a nakonec stíhačka ve chvíli, kdy střílí.
+const SPS=1.15,SPK=[...Object.keys(SH),'las'],SPI=Object.fromEntries(SPK.map((n,i)=>[n,i]));
+let spA=null,spK='',spZ=0;
+function shipPics(col,lw,k){
+  const q=k*SPS*2,key=[col,lw,q,Math.floor(tNow/10),...Object.keys(SH).map(n=>shF(n))].join();
+  if(key===spK)return;
+  spK=key;spZ=Math.max(56,Math.ceil(40*q));
+  if(!spA||spA.height!==spZ)spA=mk(spZ*SPK.length,spZ);
+  const g=spA.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,spA.width,spA.height);
+  g.lineJoin=g.lineCap='round';g.strokeStyle=g.fillStyle=col;g.lineWidth=lw/SPS;
+  SPK.forEach((n,i)=>{
+    const o=n==='las'?'stih':n,hf=shF(o);g.setTransform(q,0,0,q,(i+.5)*spZ,spZ/2);
+    poly(g,SH[o]);if(hf){g.globalAlpha=hf;g.fill();g.globalAlpha=1}g.stroke();
+    if(SH2[o]){g.beginPath();for(const l of SH2[o]){g.moveTo(l[0][0],l[0][1]);g.lineTo(l[1][0],l[1][1])}g.stroke()}
+    if(n==='las'){g.beginPath();g.arc(9,0,1.6,0,6.283);g.stroke()}
+  });
+}
+function drawShips(g,k){
+  const par=S.fx.par>0,gu=S.fx.gu>0,col=par?C.dim:gu?C.gold:C.fleet,lw=gu?1.7:1.25,at=u=>{const c=Math.cos(u.a)*k,s=Math.sin(u.a)*k;g.setTransform(c,s,-s,c,u.x*k,u.y*k)};
+  shipPics(col,lw,k);
+  const d=spZ/(k*2);
+  g.save();
+  for(const u of S.u){at(u);g.drawImage(spA,spZ*SPI[u.at>0&&UT[u.k].wp==='las'?'las':u.k],0,spZ,spZ,-d/2,-d/2,d,d)}
+  // plameny za loděmi; rovná čára je nejrychlejší jako obdélník
+  if(!par){g.fillStyle=col;g.globalAlpha=.7;for(const u of S.u){at(u);const fl=((S.fx.turbo>0?8:3.5)+Math.random()*3)*(1+.3*Math.min(4,shG(u.k)))*SPS;for(const t of TAIL[u.k])g.fillRect(t[0]*SPS-fl-lw*.4,t[1]*SPS-lw/2,fl+lw*.8,lw)}}
+  for(const u of S.u)if(u.k==='vel'){at(u);g.scale(SPS,SPS);g.globalAlpha=.55;g.strokeStyle=col;g.lineWidth=1;g.setLineDash([3,5]);g.lineDashOffset=-tNow*14;g.beginPath();g.arc(0,0,24,0,6.283);g.stroke();g.setLineDash([])}
+  // život poškozených lodí
+  g.setTransform(k,0,0,k,0,0);g.globalAlpha=.8;g.fillStyle=C.ok;
+  for(const u of S.u)if(u.hp<u.mx&&u.hp>0){const z=UT[u.k].sz,w=10+8*z;g.fillRect(u.x-w/2-.5,u.y-9-6*z-.65,w*u.hp/u.mx+1,1.3)}
   g.restore();
-  if(u.hp<u.mx&&u.hp>0){const w=10+8*T.sz,y=u.y-9-6*T.sz;g.globalAlpha=.8;g.strokeStyle=C.ok;g.lineWidth=1.3;g.beginPath();g.moveTo(u.x-w/2,y);g.lineTo(u.x-w/2+w*u.hp/u.mx,y);g.stroke();g.globalAlpha=1}
 }
 function drawCit(g,now){
   const x=TX,y=CY,emp=S.fx.emp>0,[n1,n2]=twN();
@@ -3309,7 +3326,7 @@ function draw(now){
   }
   if(S.g)for(const q of gAll(S.g))drawGuard(g,q,S.g,now);
   if(xb('son'))drawProbe(g,now);
-  for(const u of S.u)drawShip(g,u);
+  drawShips(g,k);
   g.strokeStyle=S.fx.gu>0?C.gold:C.fleet;g.lineWidth=S.fx.gu>0?2.4:1.5;g.beginPath();
   for(const a of ar){if(a.k)continue;const t=Math.min(1,a.t),t2=Math.max(0,t-.2);g.moveTo(a.x0+(a.x1-a.x0)*t2,a.y0+(a.y1-a.y0)*t2);g.lineTo(a.x0+(a.x1-a.x0)*t,a.y0+(a.y1-a.y0)*t)}
   g.stroke();
@@ -3357,12 +3374,10 @@ function draw(now){
   cx.fillStyle=C.bg;cx.fillRect(0,0,cv.width,cv.height);
   cx.drawImage(sv,ox,oy);
   if(P.crt){
-    g1.clearRect(0,0,b1.width,b1.height);g1.drawImage(sv,0,0,b1.width,b1.height);
-    g2.clearRect(0,0,b2.width,b2.height);g2.drawImage(b1,0,0,b2.width,b2.height);
-    g3.clearRect(0,0,b3.width,b3.height);g3.drawImage(b2,0,0,b3.width,b3.height);
+    let a=sv,w=sv.width,h=sv.height;
+    for(const b of glw){b.g.clearRect(0,0,b.w,b.h);b.g.drawImage(a,0,0,w,h,0,0,b.w,b.h);a=b.c;w=b.w;h=b.h}
     cx.globalCompositeOperation='lighter';
-    cx.globalAlpha=.6;cx.drawImage(b2,ox,oy,cv.width,cv.height);
-    cx.globalAlpha=.85;cx.drawImage(b3,ox,oy,cv.width,cv.height);
+    for(const [b,z] of [[glw[1],.6],[glw[2],.85]]){cx.globalAlpha=z;cx.drawImage(b.c,0,0,b.w,b.h,ox,oy,cv.width,cv.height)}
     cx.globalCompositeOperation='source-over';cx.globalAlpha=1;
   }
 }
@@ -4725,6 +4740,7 @@ function swUp(){if(wUpd)setTimeout(()=>{if(wUpd&&wOk)swGo()},300)}
 addEventListener('visibilitychange',()=>{
   usCl=0;
   if(document.hidden){if(K){if(!vyzOpen)setPause(true)}else if(!paused&&!winUp())setPause(true,1);usBack(0);saveRun();aHide();hideAt=Date.now();wN++;wCb=0;if(wOk){wMark(0);wOk=0}return}
+  spK='';drawBg();  // kdyby systém mezitím uvolnil grafickou paměť
   const w={us:usAt,ok:okAt,un:unT,here:1};inAt=Date.now();usBack(inAt);
   wBack(()=>{
     if(wUpd){wUpd=0;if(swGo())return}

@@ -269,6 +269,14 @@ Podnět: hráči chyběl cíl na delší dobu a chtěl za něj jádra i krystaly
 
 Ve verzi 5.3.1 jsou na šířku tři úkoly vedle sebe (`.ukw`, `.ukl`), a to na displejích širokých aspoň 600 a vysokých nejvýš 760 bodů. Pod sebou by se do takové výšky nevešly. Okno se tak vejde bez posouvání od displeje 667 × 375 výš, i s nejdelšími texty, s rozehraným útokem a na iPhonu s výřezem. Na 640 × 360 taky, jen anglicky při rozehraném útoku zbývá posunout asi 40 bodů. Do výšky 520 bodů se vynechá úvodní věta, do 405 bodů i poznámka nad tlačítkem do sektoru.
 
+Ve verzi 5.3.2 je rychlejší kreslení. Měřeno střídavě na stejném starém telefonu (2 GB paměti, Android 12, vestavěný prohlížeč Androidu):
+
+- Začátek hry 20 → 52 snímků za vteřinu, flotila se 113 loděmi 8 → 45. Hra při ní dřív běžela na 0,4 své rychlosti, protože snímek delší než 50 ms se ořízne. Teď běží naplno. Když se telefon zahřeje a procesor se přibrzdí asi na třetinu, je to na začátku 21 → 45 a s velkou flotilou 9 → 28.
+- Největší brzda byla záře. Její nejmenší vrstvy měly jen pár tisíc bodů a tak malé plátno počítá prohlížeč mimo grafický čip, takže na ně hra u každého snímku čekala. Teď má každá vrstva (`glw`) plátno aspoň 200 × 200 bodů a kreslí se jen do jeho rohu.
+- Lodě se berou z hotových obrázků (`shipPics`, `drawShips`), dřív se každá kreslila čáru po čáře. Obrázky se připraví znovu při změně barvy, velikosti nebo generace, po návratu do hry a pro jistotu každých deset vteřin. Kdyby systém uvolnil grafickou paměť, nebyly by lodě vidět.
+- Nepomohla nižší jemnost obrazu ani složení záře jedním položením.
+- Chrome jsem takhle neměřil. Důležité je to hlavně pro obchod, kdyby v něm hra běžela ve vestavěném prohlížeči Androidu.
+
 ## Účet a přenos postupu podle hráče (hotovo ve verzi 2.6.0)
 
 Hotovo 24. 12. 2026: přihlášení přes Google, ukládání do Supabase, volba při rozporu, zálohy, odhlášení a smazání účtu, zásady ochrany údajů. Vrácení zálohy přímo ve hře je hotové ve verzi 2.7.0 (Volby, část Účet, Zálohy postupu). Přihlášení na iPhonu funguje v Chromu (25. 12. 2026). Zbývá vyzkoušet ho ve hře přidané na plochu.
@@ -298,4 +306,37 @@ Cíl: postup patří hráči, ne telefonu. Hráč se přihlásí na telefonu i n
 ## Nápady na později
 
 - Aliance: hráči se spojí do skupiny. Otevřou se až na určité úrovni, ne hned na začátku; na které, se teprve rozhodne. Zatím jen zapsaný nápad (26. 12. 2026), nic z toho není navržené ani začaté.
-- Obchod Google Play: doporučené pořadí je nejdřív 5.0, potom obchod.
+- Výzbroj lodí: každá loď má místo na střelivo a na ochranu. Otevřela by se nejspíš až se druhou galaxií, spolu s lodí druhé generace. Výzbroj má měnit, jak loď bojuje, ne jen přidat procenta. Nic se nelosuje a kdo nechce přemýšlet, nechá si ji na danou věž doporučit. Zatím jen zapsaný nápad (2. 1. 2027), nic z toho není navržené ani začaté.
+- Prototypy: míst pro ně přibývá až na šest a prototypů je taky šest, takže po 9. části Velké věže svítí všechny a není z čeho vybírat. Přidat nové prototypy, ne další místa. Zatím jen zapsaný nápad (2. 1. 2027).
+
+### Google Play a placení (jen plán, 2. 1. 2027)
+
+Ve hře z toho zatím není nic.
+
+Rozhodnuté:
+
+- Hra vyjde nejdřív zdarma jako beta.
+- Později v ní budou platby, reklamy a dokoupení krystalů.
+- Reklama je jen dobrovolná: hráč si pustí krátké video, když chce, a dostane za něj odměnu. Sama do hry nikdy neskočí.
+- Jednorázová platba odemkne hru bez reklam a přidá k tomu bonus. Jaký, se teprve rozhodne.
+
+Doporučené, zatím nerozhodnuté:
+
+- Pořadí: doladit hru a krystaly, beta zdarma, vydání zdarma, teprve potom reklamy a nákupy.
+- Beta má všechny funkce, nic se v ní neomezuje.
+- Jednorázová platba platí navždy, roční varianta nebude.
+- Hru jde hrát celou i bez placení, koupené krystaly ji jen zrychlí.
+- Videí za odměnu jde pustit jen několik za den, ať krystaly neztratí cenu.
+- Kdo má zaplaceno, dostane odměnu za video hned, bez přehrávání. Jinak by o odměny přišel.
+- Bonus k platbě: třeba vlastní vzhled a jednorázová zásoba krystalů.
+- Koupené věci se pamatují u účtu hráče na serveru, ne jen v telefonu. Kdo nakoupí, musí tedy být přihlášený.
+- Krystaly musí mít po celou hru cenu, jinak je nikdo nekoupí (viz 4.1).
+- Výzva týdne zůstane pro všechny stejná, koupené krystaly v ní nepomůžou.
+
+Zjistit, než se začne:
+
+- Čím webovou hru zabalit pro obchod a jaké reklamy v kterém řešení jdou. Rozhoduje to o výběru, proto dřív než samotné balení.
+- Jak v zabalené hře fungují platby přes Google a jaký podíl si Google bere.
+- Co s hrou v prohlížeči a na iPhonu, kde platby přes Google Play nejsou.
+
+Před veřejným vydáním musí proběhnout uzavřená zkouška: aspoň 12 lidí, 14 dní v kuse.
