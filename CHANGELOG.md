@@ -2,6 +2,13 @@
 
 Anglicky: [CHANGELOG.en.md](CHANGELOG.en.md).
 
+## 5.4.0 — 2. 1. 2027
+
+- **Samonákup.** Hra za tebe umí nakupovat ze všech tří částí Dílny: z Útoku, Odolnosti i Hospodaření. Spustíš ho tlačítkem nahoře v Dílně. Zaplatíš krystaly a 10 minut kupuje vždycky to nejlevnější. Spustit ho můžeš, kolikrát chceš, i několikrát dopředu. Poprvé je zdarma.
+- Čas ubývá jen během útoku. V pauze, v nabídce a po konci útoku stojí a co zbude, platí v dalším útoku. Cena roste s tím, jak daleko jsi.
+- Výzkum Autopilot v Laboratoři se teď jmenuje Samonákup. Tlačítko otevře hned jeho první úroveň, druhá a třetí za stejnou cenu prodlouží čas na 15 a 20 minut a čtvrtá jako dřív začne i další útok sama. Dřív první úroveň kupovala jen Útok a útok tím spíš kazila.
+- Tlačítko „kupovat“ vedle částí Dílny přepíná už jen ×1, ×10 a Max.
+
 ## 5.3.2 — 2. 1. 2027
 
 - **Plynulejší hra.** Na starších a pomalejších telefonech je boj výrazně plynulejší, nejvíc s velkou flotilou. Hra se při ní na nich i zpomalovala, teď běží správnou rychlostí. Všechno vypadá stejně jako dřív.

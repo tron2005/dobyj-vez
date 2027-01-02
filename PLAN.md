@@ -277,6 +277,21 @@ Ve verzi 5.3.2 je rychlejší kreslení. Měřeno střídavě na stejném staré
 - Nepomohla nižší jemnost obrazu ani složení záře jedním položením.
 - Chrome jsem takhle neměřil. Důležité je to hlavně pro obchod, kdyby v něm hra běžela ve vestavěném prohlížeči Androidu.
 
+## 5.4 – Samonákup za krystaly (hotovo ve verzi 5.4.0)
+
+Podnět: samonákup kupoval jen v části Útok, jinde ne, a vypadalo to jako chyba. Další části přidávaly až vyšší úrovně výzkumu Autopilot, což ze hry nebylo poznat.
+
+- Místo přepínače „kupuje sama“ je nahoře v Dílně jedno tlačítko. Stojí krystaly a 10 minut kupuje ze všech tří částí. Jde ho spustit, kolikrát hráč chce, čas se sčítá. Poprvé je zdarma, ať si ho každý vyzkouší.
+- Čas ubývá ve skutečných minutách a jen během útoku. V pauze, v nabídce a po konci útoku stojí a zbytek platí dál.
+- Výzkum zůstal, jmenuje se Samonákup. První úroveň tlačítko otevře, druhá a třetí za stejnou cenu prodlouží čas na 15 a 20 minut, čtvrtá začne i další útok. Kdo úrovně už měl, o nic z nich nepřijde.
+- Ve výzvě týdne samonákup není, aby měli všichni stejné podmínky.
+
+Co ukázalo měření:
+
+- Nakupovat jen v Útoku útok hodně zhoršilo: ve 2. až 7. sektoru padlo asi o 25 pater míň (třeba 50 → 21) a v 10. sektoru 19 místo 30.
+- Kupovat vždycky to nejlevnější ze všech částí je stejně dobré jako chytřejší pravidla. Přestat po 8., 12., 16. nebo 20. patře kupovat vylepšení, která jen vydělávají, pater nepřidalo, ve 4. sektoru jich naopak ubylo.
+- Cena je jedna „hodina těžby“ (`crB`), to jsou asi 3 až 13 % krystalů, které hráč za těch deset minut získá. Tempo hry se s ní nezměnilo, ani když ji zkušební hráč platil pořád a dvojnásobnou: nový hráč otevřel 10. sektor 6. až 7. den a druhá galaxie padla 23. až 24. den, skoro stejně jako bez placení.
+
 ## Účet a přenos postupu podle hráče (hotovo ve verzi 2.6.0)
 
 Hotovo 24. 12. 2026: přihlášení přes Google, ukládání do Supabase, volba při rozporu, zálohy, odhlášení a smazání účtu, zásady ochrany údajů. Vrácení zálohy přímo ve hře je hotové ve verzi 2.7.0 (Volby, část Účet, Zálohy postupu). Přihlášení na iPhonu funguje v Chromu (25. 12. 2026). Zbývá vyzkoušet ho ve hře přidané na plochu.

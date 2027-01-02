@@ -2,6 +2,13 @@
 
 Czech version with older releases: [CHANGELOG.md](CHANGELOG.md).
 
+## 5.4.0 — 2 Jan 2027
+
+- **Auto-buy.** The game can now shop for you in all three parts of the Workshop: Attack, Defense and Economy. Start it with the button at the top of the Workshop. Pay crystals and for 10 minutes it always buys the cheapest upgrade. You can start it as often as you like, even several times in advance. The first time is free.
+- Time only runs during an attack. It stops while the game is paused, in the menu and after the attack ends, and whatever is left carries over to the next attack. The price grows with your progress.
+- The Autopilot research in the Lab is now called Auto-buy. Its first level already unlocks the button, the second and third extend the time to 15 and 20 minutes for the same price, and the fourth still starts the next attack on its own. The first level used to buy only Attack, which did the attack more harm than good.
+- The “buy” button next to the Workshop parts now only switches between ×1, ×10 and Max.
+
 ## 5.3.2 — 2 Jan 2027
 
 - **Smoother game.** On older and slower phones the battle runs much more smoothly, most of all with a big fleet. The game also used to slow down there, and now it runs at the right speed. Everything looks the same as before.

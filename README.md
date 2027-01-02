@@ -34,7 +34,7 @@ Všechny texty jsou ve slovnících `TXT` na začátku `index.html` (blok nad k�
 - **Základna** se v nabídce zvýrazní, když máte krystaly na něco nového. Od deseti nákupů výš tam jde **nakoupit naráz**: hra ukáže seznam a cenu a po potvrzení koupí všechno od nejlevnějšího.
 - **Laboratoř** se otevře s druhým sektorem. Výzkumy platíte krystaly a běží ve skutečném čase, i když je hra zavřená. Na začátku běží jeden naráz a tři můžou čekat ve frontě, další dvě pracoviště se dají koupit.
 - **Prototypy** (Laboratoř → Prototypy) jsou vzácné kusy výbavy, které změní boj. Sestavíte je z **jader**. Ta dávají zničené strážní lodě a úkoly na den a jdou za ně vyměnit i krystaly, každá další výměna ten den zdraží. Zapnuté můžou být dva, od šestého sektoru tři a další tři místa dá Velká věž.
-- Výzkum **Autopilot** naučí Dílnu nakupovat sama a nakonec začne i další útok.
+- **Samonákup:** tlačítko nahoře v Dílně, po kterém hra 10 minut nakupuje za hráče ze všech tří částí, vždycky to nejlevnější. Stojí krystaly, poprvé je zdarma a jde spustit, kolikrát hráč chce. Čas ubývá jen během útoku. Otevře ho stejnojmenný výzkum v Laboratoři, jeho další úrovně čas prodlouží a poslední začne i další útok.
 - **Milníky** (10., 25., 50. patro a dál) dají jednou hodně krystalů.
 - **Trofeje:** v každém sektoru šest, za strážní lodě a milníky. Každá dává trvalý bonus. Sbírka i milníky jsou v Přehledu v části Trofeje.
 - **Zrychlení hry** (až 5×) si odemknete za krystaly na Základně v části Vylepšení. Rychlost se přepíná tlačítkem vpravo nahoře.
@@ -115,6 +115,7 @@ Bez přihlášení se postup ukládá jen v tom zařízení a prohlížeči, kde
 - `OVC`: kolikrát zdraží každá úroveň v Dílně nad stropem. Strop počítá `rMax`, cenu i s přirážkou `rCost`. Ve výzvě týdne je strop napevno (`rLim`).
 - `FOC`, `FOT`, `TRH`, `CLU`, `DFL` a `DFM`: síla čtyř vylepšení Dílny, která se otevírají až od sektoru `UPS` (v `RU` mají `up:1`). Trhliny ukládají do `S.ck`, s jakou částí života patro začalo. Nad ni se věž neopraví, jinak by z nich opravami skoro nic nezbylo. Ve výzvě týdne tahle vylepšení neplatí (`ruOk`).
 - `GU`, `GUN`, `GUS`, `GUR`, `GUA` a `GUB`: druhy Generálního útoku, kolik pater ho nabije, jak dlouho trvá Průlom, kolik únavy nechá Druhá vlna a ceny síly a rychlejšího nabití. Dobytá patra počítá `guAdd` do `S.gn`, spouští ho jen `guGo` z tlačítka. Koupené druhy jsou v `P.un['q_…']`, vybraný v `P.gu`. Ve výzvě týdne není.
+- `SAM` a `SAC`: kolik minut dá jedno spuštění samonákupu podle úrovně výzkumu a kolik hodin těžby (`crB`) stojí. Zbývající vteřiny drží `P.sa` (dokud není nastavené, je spuštění zdarma), ubírá je `samTick` ve smyčce hry ve skutečném čase, nakupuje `autoShop`. Ve výzvě týdne neplatí.
 - `SHM`: od kolika možných nákupů se nabízí Nakoupit naráz. Seznam počítá `shopPlan` na kopii úrovní, takže sám nic nekoupí.
 - `HPL` a `DML`: jak věži roste život a síla střel s každým patrem.
 - `TRAITS`: na kterém patře se věž naučí novou schopnost. Do 32. patra to jsou schopnosti důležité pro postup sektory, další (37., 43., 54., 66., 84., 97.) jsou pro lov milníků v nižších sektorech.
